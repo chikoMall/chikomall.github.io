@@ -1,9 +1,9 @@
 {
- "version": "1.10.7",
- "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.7.exe",
- "sha256": "957e76a8af60e6e8a503f78e4aa662418051f9ef25d66d493a51189cde6cf2bf",
- "size": 5907201,
+ "version": "1.10.8",
+ "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.8.exe",
+ "sha256": "de8a0a5a61a16e126091de584778351ca323d276d41c07ab1740c4586964089c",
+ "size": 5906840,
  "date": "2026-12-15",
- "notes": "Chiko Molds 1.10.7\n• Yeni sürüm çıkınca program açıkken de ekranda bildirim çıkar (Güncelle düğmesiyle)\n• Eski sürümü açanlara açılışta güncelleme uyarısı gösterilir",
- "notes_en": "Chiko Molds 1.10.7"
+ "notes": "Chiko Molds 1.10.8\n• Güncelleme sistemi denemesi (kalıp hesaplarında değişiklik yok)",
+ "notes_en": "Chiko Molds 1.10.8"
 }
