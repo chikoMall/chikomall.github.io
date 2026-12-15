@@ -1,0 +1,253 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chiko CAD Studio Pro – User guide</title><style>body{font:15px/1.6 system-ui,'Segoe UI',sans-serif;color:#1f2633;max-width:920px;margin:0 auto;padding:24px 28px 60px;background:#fff}
+h1{font-size:28px;margin:8px 0 4px}h2{font-size:21px;margin:34px 0 8px;padding-top:10px;border-top:1px solid #e3e6ee}h3{font-size:17px;margin:20px 0 6px}
+a{color:#1d6fd8}code{background:#f1f3f8;padding:1px 5px;border-radius:4px;font-size:13px}
+table{border-collapse:collapse;margin:10px 0}td,th{border:1px solid #dde1ea;padding:6px 10px;text-align:left;vertical-align:top}th{background:#f4f6fa}
+img{max-width:340px;border-radius:8px;border:1px solid #dde1ea;float:right;margin:0 0 12px 18px}
+.toc{background:#f6f8fc;border:1px solid #e3e6ee;border-radius:8px;padding:10px 18px;margin:14px 0}.toc ul{margin:4px 0;padding-left:18px}.toc>ul>li>ul{display:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:3px solid #f28c1b;padding-bottom:8px}
+.brand{font-weight:800;letter-spacing:.5px}.lang a{font-weight:600;text-decoration:none}h2::after{content:'';display:block;clear:both}
+@media print{img{max-width:240px}.lang{display:none}}</style></head>
+<body><div class="top"><span class="brand">CHIKO CAD STUDIO PRO</span><span class="lang"><a href="tr.html">Türkçe</a></span></div><h1 id="chiko-cad-studio-pro-user-guide">Chiko CAD Studio Pro – User guide</h1>
+<p>An STL editing and CAD program that works the SolidWorks way. Built for resin / FDM print preparation, silicone-mold master models and designing parts from scratch. Open this guide from <strong>Help → User guide</strong> or press <strong>F1</strong>.</p>
+<div class="toc">
+<ul>
+<li><a href="#start">Getting started</a><ul>
+<li><a href="#installation">Installation</a></li>
+<li><a href="#first-launch">First launch</a></li>
+<li><a href="#interface">Interface</a></li>
+</ul>
+</li>
+<li><a href="#license">License and account</a></li>
+<li><a href="#files">Files</a></li>
+<li><a href="#backup">Automatic backup and recovery</a></li>
+<li><a href="#history">History and model tree</a></li>
+<li><a href="#mesh">Mesh tab – analysis and repair</a></li>
+<li><a href="#modeling">Modeling tab – solid operations</a></li>
+<li><a href="#sketch">Sketch tab</a></li>
+<li><a href="#features">Features tab – solid modeling</a></li>
+<li><a href="#surface">Surface tab – STL surface editing</a></li>
+<li><a href="#convert">Convert tab – STL to CAD</a></li>
+<li><a href="#parametric">Parametric tab</a></li>
+<li><a href="#production">Production tab – 3D printing and manufacturing</a></li>
+<li><a href="#keys">Keyboard shortcuts</a></li>
+<li><a href="#updates">Updates</a></li>
+<li><a href="#support">Troubleshooting and support</a></li>
+<li><a href="#videos">Training videos</a></li>
+<li><a href="#licenses">Licenses</a></li>
+</ul>
+</div>
+<h2 id="start">Getting started</h2>
+<h3 id="installation">Installation</h3>
+<ul>
+<li>Run <code>ChikoCADStudioPro-Kurulum-1.0.0.exe</code>. Windows 10 and 11 (64-bit) are supported. Desktop and Start menu shortcuts are created.</li>
+<li>The program uses the Microsoft Edge <strong>WebView2</strong> component. It ships with Windows 11; on Windows 10 setup downloads and installs it if missing (internet required).</li>
+<li><code>.ccsp</code> project files are associated with the program. Right-click → <strong>Open with</strong> lists it for STL, OBJ, 3MF, STEP and IGES files.</li>
+<li>No installation needed? Run the EXE in the <strong>Tasinabilir</strong> (portable) folder.</li>
+<li>The browser version (Tarayici-Surumu folder) works the same in Chrome / Edge.</li>
+</ul>
+<h3 id="first-launch">First launch</h3>
+<ol>
+<li>Click the orange <strong>No license</strong> badge at the top right. Chiko Molds members <strong>sign in</strong> with the same e-mail and password; others <strong>sign up</strong>.</li>
+<li>Open an STL with <strong>File → Open</strong> (Ctrl+O) or drag the file onto the window.</li>
+<li>Pick a command from the ribbon tabs. Hover any button for half a second to see an animated tip showing what it does.</li>
+</ol>
+<h3 id="interface">Interface</h3>
+<ul>
+<li><strong>Title bar:</strong> menus (File, Edit, View, Tools, Help), the open file name, license badge, language (TR / EN) and theme buttons.</li>
+<li><strong>Ribbon:</strong> Modeling, Sketch, Features, Mesh, Surface, Convert, Parametric, Analysis, Production tabs.</li>
+<li><strong>Model tree (top left):</strong> planes, sketches, parts and each part's operation history.</li>
+<li><strong>Property panel (bottom left):</strong> settings and results of the active command.</li>
+<li><strong>Viewport:</strong> left-drag rotates, middle / right-drag pans, the wheel zooms toward the cursor. The small bar at the top right has fit, view directions, display style and grid.</li>
+<li><strong>Status bar:</strong> state, last backup time, triangle count, unit (mm), camera type.</li>
+</ul>
+<h2 id="license">License and account</h2>
+<ul>
+<li>You can try <strong>every command without a license</strong>. <strong>Saving projects</strong> and <strong>exporting STL / 3MF / STEP</strong> (and sending to Chiko Molds) need a license. Automatic backups work without one.</li>
+<li><strong>Account:</strong> shared with Chiko Molds. The seller adds your purchased license to your account; no key to type. Click the badge to open <strong>Account</strong>: license status, saves left, end date, password change, sign out and account deletion.</li>
+<li><strong>With a key:</strong> enter the 16-character key from the seller (e.g. <code>ABCD-EFGH-JKMN-PQRS</code>).</li>
+<li><strong>License types:</strong> time-limited trials (1, 7, 30 days…) and perpetual licenses. Short trials may have a limited number of exports; each STL / 3MF / STEP export uses one, project (.ccsp) saves do not. Trials work on one device, perpetual licenses on two.</li>
+<li><strong>Offline:</strong> modeling never needs the internet. After a license is verified once, a perpetual license can save offline for 30 days, a trial for 2 days; it renews automatically when you are back online.</li>
+<li>Changed computers? Ask the seller to reset your devices.</li>
+</ul>
+<h2 id="files">Files</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Formats</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open</td>
+<td>STL (binary, ASCII), OBJ, 3MF (with object names and colors), STEP (.step / .stp – editable solid), IGES (as mesh), project (.ccsp)</td>
+</tr>
+<tr>
+<td>Save</td>
+<td>Project (.ccsp): models, sketches, history, variables, configurations in one file</td>
+</tr>
+<tr>
+<td>Export</td>
+<td>Binary STL (selected or all visible parts), 3MF, STEP (solid bodies with real surfaces, AP242)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Units are millimetres. A part without operations is exported with exactly the same coordinates.</li>
+<li><strong>Measure (M):</strong> click two points; points snap to nearby vertices. Distance and ΔX / ΔY / ΔZ are shown.</li>
+</ul>
+<h2 id="backup">Automatic backup and recovery</h2>
+<ul>
+<li>Unsaved changes are <strong>backed up automatically</strong> every few minutes (desktop: <code>%LOCALAPPDATA%\ChikoCADStudioPro\Yedekler</code>, last 20; browser: browser storage, last 5). The last backup time is shown in the status bar.</li>
+<li>If the program crashes, the power fails or it is closed without saving, the next start shows <strong>"Unsaved work found"</strong>; press <strong>Restore</strong> to continue, then save.</li>
+<li><strong>File → Backups…</strong> lists all backups; restore any of them, <strong>Back up now</strong> or open the folder.</li>
+<li>Automatic backup can be turned off in <strong>Tools → Settings</strong>.</li>
+</ul>
+<h2 id="history">History and model tree</h2>
+<p>Each part keeps its operations in order: Import, Move-1, Extrude-1, Auto repair-1… Click an operation and change its value; later operations recompute. Right-click → <strong>Suppress</strong> disables an operation temporarily; <strong>Delete</strong> removes it. An operation that cannot be computed is marked with a red ⚠ and suppressed; the rest of the chain keeps working. <strong>Ctrl+Z / Ctrl+Y</strong> undo / redo.</p>
+<h2 id="mesh">Mesh tab – analysis and repair</h2>
+<p><img alt="Mesh analysis" src="../ipuclari/analyze.gif" /></p>
+<ul>
+<li><strong>Mesh analysis (A):</strong> open edges (red), non-manifold edges (purple) and flipped faces (orange) are marked; holes, duplicate / degenerate triangles and shells are listed.</li>
+<li><strong>Auto repair:</strong> weld vertices → clean degenerate triangles → remove dangling flaps → orient faces outward → fill holes.</li>
+<li><strong>Fill holes:</strong> with "Follow curvature" the patch continues the surrounding surface.</li>
+<li><strong>Remesh</strong>, <strong>Decimate</strong> (ratio and max deviation), <strong>Subdivide</strong>, <strong>Smooth</strong> (Taubin keeps volume), <strong>Separate shells</strong>.</li>
+<li>After each operation a <strong>Result report</strong> shows triangle count, X / Y / Z size and volume before → after; size changes above 0.01 mm are highlighted.</li>
+</ul>
+<h2 id="modeling">Modeling tab – solid operations</h2>
+<ul>
+<li><strong>Primitive:</strong> box, cylinder, cone, sphere, prism, tube. Change dimensions later from the "Import" row in the tree.</li>
+<li><strong>Union / Subtract / Intersect:</strong> Ctrl + click at least two parts; the first selected is the target.</li>
+<li><strong>Cut / Split:</strong> with X / Y / Z or a reference plane, position and tilt angle. Cut removes one side, Split makes two parts; the cut face is capped.</li>
+<li><strong>Mirror</strong>, <strong>Drill hole</strong>, <strong>Linear / Circular pattern</strong>, <strong>Lay face flat (L)</strong>, <strong>Align</strong>, <strong>Plane</strong>.</li>
+</ul>
+<h2 id="sketch">Sketch tab</h2>
+<p><img alt="Sketch" src="../ipuclari/skline.gif" /></p>
+<ul>
+<li><strong>Sketch:</strong> pick the Top / Front / Right plane, a reference plane or a flat model face; the camera turns normal to it.</li>
+<li><strong>Tools:</strong> Line (L), Rectangle (R), Circle (C), Arc (A), Ellipse (E), Polygon (P), Spline (S), Point (N), Offset (O), Trim (T), Construction.</li>
+<li><strong>Smart dimension (D):</strong> line → length, circle → diameter, arc → radius, two points → distance, two lines → angle. Double-click a dimension to change it; expressions such as <code>=Diameter/2</code> are allowed (shown with Σ).</li>
+<li><strong>Relations:</strong> horizontal, vertical, parallel, perpendicular, equal, collinear, tangent, concentric, coincident, on entity, midpoint, symmetric, fix.</li>
+<li><strong>Colors:</strong> blue under-defined, black fully defined, red over-defined, dashed orange construction.</li>
+</ul>
+<h2 id="features">Features tab – solid modeling</h2>
+<p><img alt="Extrude" src="../ipuclari/c-extrude.gif" /></p>
+<p>The workflow matches SolidWorks: draw a sketch → pick a command in the Features tab → choose the sketch and values in the panel (orange preview) → <strong>Apply</strong>.</p>
+<ul>
+<li><strong>Extrude</strong>, <strong>Revolve</strong> (vases, pots, bowls), <strong>Sweep</strong>, <strong>Loft</strong>, <strong>Extruded cut / Revolved cut</strong>.</li>
+<li><strong>Fillet / Chamfer:</strong> click edges or "All edges". <strong>Shell:</strong> click the face to open. <strong>Draft</strong>, <strong>Rib</strong>.</li>
+<li><strong>Hole wizard:</strong> simple, counterbore, countersink, tapped; ISO M2–M12 or custom diameter.</li>
+<li><strong>STEP open / save:</strong> solid bodies open in SolidWorks with real surfaces.</li>
+<li>Extrude, cut, revolve, sweep, loft, rib and hole also work on STL parts.</li>
+</ul>
+<h2 id="surface">Surface tab – STL surface editing</h2>
+<p><img alt="Surface texture" src="../ipuclari/s-texture.gif" /></p>
+<ul>
+<li><strong>Region selection:</strong> Face (with slope tolerance), Brush (radius) or All. The selected region is orange.</li>
+<li><strong>Move surface</strong>, <strong>Inflate</strong>, <strong>Local deform</strong>, <strong>Local smooth</strong>, <strong>Delete and heal</strong>, <strong>Mesh fillet</strong>.</li>
+<li><strong>Hollow:</strong> closed, open top (vase / pot) or open bottom. For resin prints add Production → Drain hole afterwards.</li>
+<li><strong>SDF offset</strong>, <strong>Flatten base</strong>, <strong>Emboss / engrave text</strong> (fonts with Turkish characters), <strong>Surface texture</strong> (flutes, rings, knurl, wave, honeycomb, brick, dots).</li>
+</ul>
+<h2 id="convert">Convert tab – STL to CAD</h2>
+<p><img alt="Convert to solid" src="../ipuclari/r-solid.gif" /></p>
+<ul>
+<li><strong>Recognize surfaces:</strong> triangles are classified as plane, cylinder, cone, sphere and freeform.</li>
+<li><strong>Detect holes:</strong> diameter, depth, counterbore / countersink sizes and the nearest ISO size.</li>
+<li><strong>Sketch from section:</strong> the section becomes an editable sketch of lines, arcs, circles and splines.</li>
+<li><strong>Convert to solid / STEP:</strong> layered extrusion, revolve + holes or faceted solid. Report: method, volume difference, deviation.</li>
+</ul>
+<h2 id="parametric">Parametric tab</h2>
+<p><img alt="Parametric pot" src="../ipuclari/p-eq.gif" /></p>
+<ul>
+<li><strong>Parametric pot</strong> sample: a pot driven by Çap (diameter) 100, Yükseklik (height) 120, Duvar (wall) 5, DrenajDeliği (drain) 10.</li>
+<li><strong>Equations:</strong> global variables and every model dimension in one table. Type <code>=</code> to link: <code>=Çap/2</code>, <code>=Yükseklik-Duvar*2</code>, <code>=max(3, Çap*0.05)</code>, <code>=if(Çap&gt;120, 8, 5)</code>. Invalid expressions and circular references are marked ⚠; the model stays intact.</li>
+<li><strong>Reset to default dimensions</strong> / <strong>Make current default</strong>.</li>
+<li><strong>Configurations:</strong> dimension sets of one model (Small / Medium / Large); suppression states are stored per configuration too.</li>
+<li><strong>Roll back / Roll forward:</strong> moves the rollback bar; new features can be inserted in between. <strong>Dependencies</strong>, <strong>Rebuild (Ctrl+B)</strong>.</li>
+</ul>
+<h2 id="production">Production tab – 3D printing and manufacturing</h2>
+<p><img alt="Wall thickness" src="../ipuclari/pr-thick.gif" /></p>
+<ul>
+<li><strong>Wall thickness:</strong> color map; thinnest point and thin-area percentage.</li>
+<li><strong>Draft analysis:</strong> pull direction, minimum angle and optional parting plane; undercuts are red.</li>
+<li><strong>Volume and weight:</strong> volume, surface area, weight per material; cast weight of the same volume in concrete, plaster, Jesmonite, epoxy.</li>
+<li><strong>Cost:</strong> material, price (₺/kg), quantity, waste, printer (Anycubic Photon Mono M7 Max, Creality Hi Combo, custom), machine hour. Values are estimates; use your slicer for exact times.</li>
+<li><strong>Tolerance:</strong> select two parts (body with the socket first); measures interference and applies clearance.</li>
+<li><strong>Shrink compensation:</strong> X/Y and Z percentage; calibration by measuring.</li>
+<li><strong>Split with pins</strong>, <strong>Split to bed:</strong> pins are placed inside the section automatically.</li>
+<li><strong>Drain hole:</strong> for hollow resin parts; automatic or by clicking.</li>
+<li><strong>Save 3MF</strong>, <strong>Send to Chiko Molds:</strong> the model opens in Chiko Molds to make the mold there.</li>
+</ul>
+<h2 id="keys">Keyboard shortcuts</h2>
+<table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ctrl+O / Ctrl+S / Ctrl+Shift+S</td>
+<td>Open / Save / Save as</td>
+</tr>
+<tr>
+<td>Ctrl+E</td>
+<td>Export STL</td>
+</tr>
+<tr>
+<td>Ctrl+Z / Ctrl+Y</td>
+<td>Undo / Redo</td>
+</tr>
+<tr>
+<td>Ctrl+A / Del / H / F2</td>
+<td>Select all / Delete / Hide / Rename</td>
+</tr>
+<tr>
+<td>T / R / S</td>
+<td>Move / Rotate / Scale</td>
+</tr>
+<tr>
+<td>M / I / A / L</td>
+<td>Measure / Model info / Mesh analysis / Lay face flat</td>
+</tr>
+<tr>
+<td>F / 1–7</td>
+<td>Fit / Front, back, left, right, top, bottom, isometric</td>
+</tr>
+<tr>
+<td>P / D / W / G</td>
+<td>Perspective–orthographic / Display style / Wireframe / Grid</td>
+</tr>
+<tr>
+<td>Ctrl+B</td>
+<td>Rebuild the model</td>
+</tr>
+<tr>
+<td>F1</td>
+<td>This guide</td>
+</tr>
+</tbody>
+</table>
+<h2 id="updates">Updates</h2>
+<p>The desktop version checks for a new version at start. If one exists you are asked, with release notes: <strong>Download and install</strong> first backs up your open work, downloads the installer, verifies it (SHA-256) and starts setup. Check manually with <strong>Help → Check for updates</strong>. The browser version is always up to date.</p>
+<h2 id="support">Troubleshooting and support</h2>
+<ul>
+<li>After an unexpected error a <strong>Send error report</strong> button appears at the bottom right. The report contains technical details and system info; you may attach the open project. You receive a <strong>ticket number</strong>.</li>
+<li>Use <strong>Help → Report a problem / support</strong> any time for questions, problems or suggestions.</li>
+<li>If a model looks broken, try <strong>Mesh → Mesh analysis</strong> and <strong>Auto repair</strong> first.</li>
+<li>For very large models (over 5 million triangles) reduce the count with <strong>Decimate</strong> first. <strong>Tools → Performance test</strong> measures your computer.</li>
+<li>If a solid command fails (e.g. too large a fillet radius) the feature is marked ⚠; reduce the value.</li>
+</ul>
+<h2 id="videos">Training videos</h2>
+<p>Open them from <strong>Help → Training videos</strong> (internet needed); they are also in the <strong>Egitim-Videolari</strong> folder of the package.</p>
+<ol>
+<li>Interface, opening files, views and measuring</li>
+<li>Sketch, constraints and extrude</li>
+<li>STL repair, surface editing and cutting</li>
+<li>Parametric pot: equations and configurations</li>
+<li>Print prep: thickness, drain, pinned split, 3MF</li>
+</ol>
+<h2 id="licenses">Licenses</h2>
+<p>three.js, three-mesh-bvh, meshoptimizer, replicad, opentype.js and @noble/curves (MIT), earcut (ISC), Manifold (Apache-2.0), Poppins, Archivo Black, Anton, Cardo fonts (SIL OFL 1.1), occt-import-js and replicad-opencascadejs / Open CASCADE (LGPL-2.1), go-webview2 (MIT). License texts are in the <code>lisanslar</code> folder of the installation. Open CASCADE libraries can be replaced with files placed in the <code>lib</code> folder next to the program (as required by the LGPL).</p>
+<p>© 2026 Chiko Mall</p></body></html>
