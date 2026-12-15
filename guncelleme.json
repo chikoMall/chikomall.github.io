@@ -1,9 +1,9 @@
 {
- "version": "1.10.3",
- "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.3.exe",
- "sha256": "43b7f18b2948b30858d8da41e5e34b2e3a265d0f46d86be6f47f479b8dfe4251",
- "size": 5902300,
+ "version": "1.10.4",
+ "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.4.exe",
+ "sha256": "5a97f95e6975f3e7c1b101ced9386de6a134fab44731ffdd6ab42f4fd8f112d3",
+ "size": 5904226,
  "date": "2026-12-15",
- "notes": "Chiko Molds 1.10.3\n• Otomatik güncelleme: yeni sürüm çıkınca üst çubukta “⬇ Yeni sürüm” düğmesi görünür\n• Açılışta bir an eski arayüzün görünmesi giderildi\n\n1.10.0–1.10.2: pürüzsüz kaide ve kaide seçenekleri, tabla ızgarası, parçaları kırlangıç + pimle bölme, yeni lisans sunucusu ve web adresi",
- "notes_en": "Chiko Molds 1.10.3\n• Automatic updates\n• Fixed the old interface flashing at startup"
+ "notes": "Chiko Molds 1.10.4\n• Yeni: Maça – alt kulaksız ceket (Kalıp › Kalıp tipine özel › Maça)\n• Düzeltme: Master'a sabit kaide bazı modellerde master ile birleşmiyordu",
+ "notes_en": "Chiko Molds 1.10.4"
 }
