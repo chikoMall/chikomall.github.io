@@ -1,9 +1,9 @@
 {
- "version": "1.10.12",
- "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.12.exe",
- "sha256": "2fa647234c54431f29da11a7731b91eb0b105a1f106cd901b40d59a3bfcbdd0f",
- "size": 5907716,
+ "version": "1.10.13",
+ "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.13.exe",
+ "sha256": "cf40b5ebc69c9ad44794ee2f651d5f9bb25fa462cd27252196f3aefff88a7b92",
+ "size": 5911003,
  "date": "2026-12-15",
- "notes": "Chiko Molds 1.10.12\n• Ceket alt iç kenarındaki dişler/çentikler giderildi",
- "notes_en": "Chiko Molds 1.10.12"
+ "notes": "Chiko Molds 1.10.13\n• Çıkışta kaydetme sorusu\n• Güncellemede açık çalışma otomatik kaydedilir ve geri yüklenebilir\n• Şişe ceketi: duvar–flanş birleşimi ve alt iç bant pürüzsüz",
+ "notes_en": "Chiko Molds 1.10.13"
 }
