@@ -1,9 +1,9 @@
 {
- "version": "1.10.10",
- "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.10.exe",
- "sha256": "d5f763b680457c825c78d5b85419c046249981ef321a515928d89ba13195d866",
- "size": 5906654,
+ "version": "1.10.11",
+ "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.11.exe",
+ "sha256": "06e8c5e52b4de6d2af00ee9f8f1a51a6c5c1e253a117f1b66cd8c6e5c41de224",
+ "size": 5906615,
  "date": "2026-12-15",
- "notes": "Chiko Molds 1.10.10\n• Güncelleme bildirimi denemesi (kalıp hesaplarında değişiklik yok)",
- "notes_en": "Chiko Molds 1.10.10"
+ "notes": "Chiko Molds 1.10.11\n• Ceket iç yüzeyindeki çentik ve yarıklar giderildi",
+ "notes_en": "Chiko Molds 1.10.11"
 }
