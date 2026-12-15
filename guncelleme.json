@@ -1,9 +1,9 @@
 {
- "version": "1.10.4",
- "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.4.exe",
- "sha256": "5a97f95e6975f3e7c1b101ced9386de6a134fab44731ffdd6ab42f4fd8f112d3",
- "size": 5904226,
+ "version": "1.10.5",
+ "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.5.exe",
+ "sha256": "efb7428e9aba0c3517b1f5ed7f5f268b973fd2a63a618c85fb32e26bf9d510de",
+ "size": 5906463,
  "date": "2026-12-15",
- "notes": "Chiko Molds 1.10.4\n• Yeni: Maça – alt kulaksız ceket (Kalıp › Kalıp tipine özel › Maça)\n• Düzeltme: Master'a sabit kaide bazı modellerde master ile birleşmiyordu",
- "notes_en": "Chiko Molds 1.10.4"
+ "notes": "Chiko Molds 1.10.5\n• Taban ve master: Yuvalı / Taban + master tek parça / Düz seçenekleri\n• Kaide master'a daha sağlam ekleniyor",
+ "notes_en": "Chiko Molds 1.10.5"
 }
