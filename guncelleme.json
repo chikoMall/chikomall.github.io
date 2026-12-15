@@ -1,9 +1,9 @@
 {
- "version": "1.10.16",
- "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.16.exe",
- "sha256": "ba7eca94fdb2331871a7e756ac904c267ab97660b394b760da4130230f2bd8f7",
- "size": 5912561,
+ "version": "1.10.17",
+ "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.17.exe",
+ "sha256": "6b162983b372ea97d5b49491332a965b82336ab3656b5bab470a2d44e2acf25c",
+ "size": 5913043,
  "date": "2026-12-16",
- "notes": "Chiko Molds 1.10.16\n• Şişe ceketi: duvar–alt kulakçık birleşimindeki tırtıklar giderildi\n• Güncelledikten sonra kalıbı yeniden oluşturun",
- "notes_en": "Chiko Molds 1.10.16"
+ "notes": "Chiko Molds 1.10.17\n• Şişe ceketi: alt birleşim artık İki parçalı ceketle aynı (temiz, dik)\n• Güncelledikten sonra kalıbı yeniden oluşturun (0,5 mm önerilir)",
+ "notes_en": "Chiko Molds 1.10.17"
 }
