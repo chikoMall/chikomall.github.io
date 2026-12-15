@@ -1,9 +1,9 @@
 {
- "version": "1.10.14",
- "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.14.exe",
- "sha256": "0b234a49b9c9fec19579a8ba8e328f7d9567a2d57407e825e8b404e48bb6582c",
- "size": 5912198,
- "date": "2026-12-15",
- "notes": "Chiko Molds 1.10.14\n• Şişe ceketi: flanş birleşimindeki dikenler giderildi\n• Pim delikleri temiz\n• Yüzeyler düzgün (çizgisiz) görünüyor",
- "notes_en": "Chiko Molds 1.10.14"
+ "version": "1.10.15",
+ "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.15.exe",
+ "sha256": "aa3d43989a3ecc8c871ece0533d105bf3c47604a8a0a668091a519f3f6c562df",
+ "size": 5912965,
+ "date": "2026-12-16",
+ "notes": "Chiko Molds 1.10.15\n• Şişe ceketi: kulakçık ve flanş kenarlarındaki çentikler giderildi\n• Duvar–flanş birleşimi pürüzsüz\n• Pim delikleri temiz",
+ "notes_en": "Chiko Molds 1.10.15"
 }
