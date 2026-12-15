@@ -1,9 +1,9 @@
 {
- "version": "1.10.6",
- "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.6.exe",
- "sha256": "6bc7df63b12a9635c0af8ba3741f2ff475727a9b829f71c7fe0ebbf381ab3cd5",
- "size": 5905380,
+ "version": "1.10.7",
+ "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.7.exe",
+ "sha256": "957e76a8af60e6e8a503f78e4aa662418051f9ef25d66d493a51189cde6cf2bf",
+ "size": 5907201,
  "date": "2026-12-15",
- "notes": "Chiko Molds 1.10.6\n• Şişe kalıbı: forma uyan ceket (omuzdan sonra dik), kulaklar ceketi izler",
- "notes_en": "Chiko Molds 1.10.6"
+ "notes": "Chiko Molds 1.10.7\n• Yeni sürüm çıkınca program açıkken de ekranda bildirim çıkar (Güncelle düğmesiyle)\n• Eski sürümü açanlara açılışta güncelleme uyarısı gösterilir",
+ "notes_en": "Chiko Molds 1.10.7"
 }
