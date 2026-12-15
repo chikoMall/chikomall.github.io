@@ -1,9 +1,9 @@
 {
- "version": "1.10.8",
- "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.8.exe",
- "sha256": "de8a0a5a61a16e126091de584778351ca323d276d41c07ab1740c4586964089c",
- "size": 5906840,
+ "version": "1.10.9",
+ "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.9.exe",
+ "sha256": "228938bf1983fbc8277bc95aecbc1f8586369d1ecd1461433842cc1848961163",
+ "size": 5906876,
  "date": "2026-12-15",
- "notes": "Chiko Molds 1.10.8\n• Güncelleme sistemi denemesi (kalıp hesaplarında değişiklik yok)",
- "notes_en": "Chiko Molds 1.10.8"
+ "notes": "Chiko Molds 1.10.9\n• Güncelleme bildirimi anında ve her ekranın üstünde\n• Şişe kalıbı: kaideli modda master görünümü düzeltildi",
+ "notes_en": "Chiko Molds 1.10.9"
 }
