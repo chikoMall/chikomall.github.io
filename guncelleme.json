@@ -1,9 +1,9 @@
 {
- "version": "1.10.26",
- "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.26.exe",
- "sha256": "3c61ee3d152283f6b113ccea932293c11125f771ef6e18cbe0145eb670e59ee4",
- "size": 5917771,
+ "version": "1.10.27",
+ "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.27.exe",
+ "sha256": "312ca2b948bb71526bb296cde2530bbbe272c41a4ddc3d6896f9ae7943485e8c",
+ "size": 5919759,
  "date": "2026-12-17",
- "notes": "Chiko Molds 1.10.26\n• Çekirdek kolları silikona değmiyor: Kol boşluğu (varsayılan 5 mm)\n• Güncelledikten sonra kalıbı yeniden oluşturun",
- "notes_en": "Chiko Molds 1.10.26"
+ "notes": "Chiko Molds 1.10.27\n• Çekirdek kolu ceketin dışına boşluksuz oturuyor\n• Pim yuvası ve flanş köşesindeki çökük giderildi\n• Güncelledikten sonra kalıbı yeniden oluşturun",
+ "notes_en": "Chiko Molds 1.10.27"
 }
