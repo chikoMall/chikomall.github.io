@@ -1,9 +1,9 @@
 {
- "version": "1.10.25",
- "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.25.exe",
- "sha256": "f14b247dac5016733c56a06fa605aec01876e7a65c9e35e2948931085f9d81f1",
- "size": 5915360,
+ "version": "1.10.26",
+ "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.26.exe",
+ "sha256": "3c61ee3d152283f6b113ccea932293c11125f771ef6e18cbe0145eb670e59ee4",
+ "size": 5917771,
  "date": "2026-12-17",
- "notes": "Chiko Molds 1.10.25\n• Maça artık şişe ceketi gibi formu izliyor (Maça formu ayarından Düz çerçeve de seçilebilir)",
- "notes_en": "Chiko Molds 1.10.25"
+ "notes": "Chiko Molds 1.10.26\n• Çekirdek kolları silikona değmiyor: Kol boşluğu (varsayılan 5 mm)\n• Güncelledikten sonra kalıbı yeniden oluşturun",
+ "notes_en": "Chiko Molds 1.10.26"
 }
