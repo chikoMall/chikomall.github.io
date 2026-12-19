@@ -1,9 +1,9 @@
 {
- "version": "1.10.29",
- "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.29.exe",
- "sha256": "ad4a7dfc9069f84b43dc781a6d8f2bd8a7580f1bdf588e10c4213561829663f4",
- "size": 5917683,
- "date": "2026-12-17",
- "notes": "Chiko Molds 1.10.29\n• Ceket iç yüzü modelin formunu tabana kadar izliyor\n• Güncelledikten sonra kalıbı yeniden oluşturun",
- "notes_en": "Chiko Molds 1.10.29"
+ "version": "1.10.30",
+ "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.30.exe",
+ "sha256": "d8698e77da90b2e205cbc379487252b1c0800f35068ce3ac7b76700e5ef39f95",
+ "size": 5920368,
+ "date": "2026-12-19",
+ "notes": "Chiko Molds 1.10.30\n• Yeni: 3MF dosyalarını açabilirsiniz (Aç, sürükle-bırak, toplu üretim)",
+ "notes_en": "Chiko Molds 1.10.30"
 }
