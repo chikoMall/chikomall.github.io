@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kalıp Hesap">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f3f4f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141917" media="(prefers-color-scheme: dark)">
+<title>Chiko Mall Kalıp Hesaplama</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: sol sütunda giriş grupları, sağda yapışkan sonuç fişi; teklif ekranı tam sayfa katman, yazdırırken yalnız A4 sayfa */
+:root{
+  --bg:#f3f4f2; --panel:#ffffff; --fg:#1d2321; --muted:#5f6b67; --line:#d9dedb;
+  --accent:#0f7a6c; --accent-soft:#e1f1ee; --resin:#c77b12; --resin-soft:#f8ecd9;
+  --sil:#6b52b8; --sil-soft:#ece7f8; --mac:#2f6fae; --mac-soft:#e2ecf7; --scrim:rgba(20,25,23,.45);
+  --display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --body:"Barlow","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",Consolas,ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141917; --panel:#1c2220; --fg:#e6ebe9; --muted:#97a39f; --line:#2e3734;
+  --accent:#3fb8a6; --accent-soft:#1d3531; --resin:#e2a24a; --resin-soft:#3a2d1a;
+  --sil:#a993ec; --sil-soft:#2c2640; --mac:#78aee6; --mac-soft:#1c2b3c; --scrim:rgba(0,0,0,.6); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --panel:#1c2220; --fg:#e6ebe9; --muted:#97a39f; --line:#2e3734;
+  --accent:#3fb8a6; --accent-soft:#1d3531; --resin:#e2a24a; --resin-soft:#3a2d1a;
+  --sil:#a993ec; --sil-soft:#2c2640; --mac:#78aee6; --mac-soft:#1c2b3c; --scrim:rgba(0,0,0,.6); color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.45;--active:var(--resin);--active-soft:var(--resin-soft)}
+body[data-mode="fdm"]{--active:var(--accent);--active-soft:var(--accent-soft)}
+body[data-mode="sil"]{--active:var(--sil);--active-soft:var(--sil-soft)}
+body[data-mode="mac"]{--active:var(--mac);--active-soft:var(--mac-soft)}
+.wrap{max-width:1180px;margin:0 auto;padding-block:24px 48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
+h1{font-family:var(--display);font-size:2.2rem;letter-spacing:.01em;margin:0;line-height:1;text-wrap:balance}
+header p{margin:6px 0 0;color:var(--muted);max-width:60ch}
+.brand{display:block;height:34px;width:auto;max-width:100%;margin-bottom:12px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand{filter:invert(1)}}
+:root[data-theme="dark"] .brand{filter:invert(1)}
+.sh-logo{display:block;height:40px;width:auto;margin-bottom:10px}
+.tabs{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:3px;background:var(--panel)}
+.tabs button{font:600 1rem var(--display);letter-spacing:.06em;text-transform:uppercase;border:0;background:none;color:var(--muted);padding:8px 18px;border-radius:7px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--active);color:#fff}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.models{grid-column:1/-1}
+.mtable{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.mtable th{font:600 .72rem var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);text-align:left;padding:4px 6px 6px}
+.mtable th.n{text-align:right}
+.mtable td{padding:3px 4px;vertical-align:middle}
+.mtable td.no{font:.8rem var(--mono);color:var(--muted);width:22px;text-align:right}
+.mtable .in input.txt{text-align:left;font-family:var(--body)}
+.mtable td.num{width:120px}
+.mtable td.del{width:34px}
+.mtable tfoot td{border-top:1px dashed var(--line);padding-top:8px;font:600 .9rem var(--mono)}
+.mtable tfoot td.n{text-align:right;padding-right:12px}
+.xbtn{width:30px;height:30px;border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:7px;cursor:pointer;font-size:1rem;line-height:1}
+.xbtn:hover{border-color:#b5534b;color:#b5534b}
+.addbtn{margin-top:10px;font:600 .85rem var(--body);border:1px dashed var(--active);background:var(--active-soft);color:var(--active);border-radius:7px;padding:8px 14px;cursor:pointer}
+@media (max-width:560px){.mtable td.num{width:84px}}
+fieldset{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:14px 16px 16px;margin:0;min-width:0}
+legend{font:700 .78rem var(--body);text-transform:uppercase;letter-spacing:.09em;color:var(--active);padding:0 6px}
+.f{display:grid;grid-template-columns:1fr 128px;align-items:center;gap:10px;padding:5px 0}
+.f label{font-size:.92rem;min-width:0}
+.f small{display:block;color:var(--muted);font-size:.76rem}
+.in{display:flex;align-items:center;border:1px solid var(--line);border-radius:7px;background:var(--bg);overflow:hidden}
+.in:focus-within{border-color:var(--active);box-shadow:0 0 0 2px var(--active-soft)}
+.in input{width:100%;min-width:0;border:0;background:none;color:var(--fg);font:500 .95rem var(--mono);padding:7px 8px;text-align:right;outline:none}
+.in span{font:.72rem var(--mono);color:var(--muted);padding-right:8px;white-space:nowrap}
+.in.linked{background:var(--active-soft);border-style:dashed}
+.in.linked input{color:var(--active);font-weight:600}
+.sw{display:flex;justify-content:flex-end}
+.sw button{position:relative;display:inline-flex;align-items:center;gap:8px;font:600 .85rem var(--body);color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px;cursor:pointer}
+.sw button i{width:30px;height:18px;border-radius:9px;background:var(--line);position:relative;transition:background .15s}
+.sw button i::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.sw button[aria-checked="true"]{color:var(--active);border-color:var(--active);background:var(--active-soft)}
+.sw button[aria-checked="true"] i{background:var(--active)}
+.sw button[aria-checked="true"] i::after{left:14px}
+.in.off{opacity:.45}
+.src{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted);margin-top:-2px}
+.src select{font:500 .82rem var(--body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 6px;flex:1;min-width:0}
+.src select:focus-visible{outline:2px solid var(--active);outline-offset:1px}
+.receipt{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--active);border-radius:10px;padding:18px}
+.receipt h2{font:700 1.2rem var(--display);letter-spacing:.05em;text-transform:uppercase;margin:0 0 12px}
+.rows{display:grid;gap:6px;font-variant-numeric:tabular-nums}
+.row{display:grid;grid-template-columns:10px 1fr auto;gap:8px;align-items:center;font-size:.9rem}
+.row i{width:10px;height:10px;border-radius:2px}
+.row b{font:500 .88rem var(--mono)}
+.row small{color:var(--muted)}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:14px 0;background:var(--line)}
+.tot{border-top:1px dashed var(--line);margin-top:6px;padding-top:10px;display:grid;gap:6px}
+.tot .row{grid-template-columns:1fr auto}
+.info{font-size:.82rem;color:var(--muted);background:var(--bg);border-radius:7px;padding:8px 10px;margin-top:10px;font-variant-numeric:tabular-nums}
+.info:empty{display:none}
+.big{background:var(--active-soft);border-radius:8px;padding:12px 14px;margin-top:12px;display:grid;gap:4px}
+.big .lbl{font:600 .74rem var(--body);text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+.big .val{font:700 2rem var(--mono);color:var(--active);line-height:1.1}
+.big .sub{font:.82rem var(--mono);color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{flex:1;font:600 .85rem var(--body);border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:7px;padding:9px 12px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--active)}
+.btn.primary{background:var(--active);border-color:var(--active);color:#fff}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--active);outline-offset:2px}
+.note{font-size:.78rem;color:var(--muted);margin-top:10px}
+.toast{min-height:1.2em;font-size:.8rem;color:var(--active);margin-top:6px}
+
+/* Teklif ekranı */
+.overlay{position:fixed;inset:0;background:var(--scrim);z-index:20;overflow:auto;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.hright{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.savedbtn{font:600 .85rem var(--body);border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:8px;padding:8px 14px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.savedbtn:hover{border-color:var(--active)}
+.savedbtn b{font:600 .78rem var(--mono);background:var(--active-soft);color:var(--active);border-radius:999px;padding:1px 8px}
+.current{font-size:.8rem;color:var(--muted)}
+.current b{color:var(--fg)}
+.sbox{max-width:760px;margin:0 auto;background:var(--bg);border-radius:12px;padding:18px;display:grid;gap:14px}
+.sbox h2{font:700 1.4rem var(--display);margin:0;letter-spacing:.03em}
+.snew{display:flex;flex-wrap:wrap;gap:8px}
+.snew input{flex:1;min-width:180px;font:500 .95rem var(--body);color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:8px 10px}
+.snew input:focus{outline:none;border-color:var(--active);box-shadow:0 0 0 2px var(--active-soft)}
+.slist{display:grid;gap:8px}
+.sitem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+.sitem.on{border-color:var(--active)}
+.sitem .nm{font-weight:600;overflow-wrap:anywhere}
+.sitem .mt{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.sitem .ac{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.sitem .ac button{font:600 .8rem var(--body);border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:6px;padding:6px 10px;cursor:pointer}
+.sitem .ac button:hover{border-color:var(--active)}
+.sitem .ac button.open{background:var(--active);border-color:var(--active);color:#fff}
+.sitem .ac button.danger:hover{border-color:#b5534b;color:#b5534b}
+.bk{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px}
+.bk h3{font:600 .78rem var(--body);text-transform:uppercase;letter-spacing:.09em;color:var(--active);margin:0}
+.bk textarea{font:.78rem var(--mono);color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:8px;width:100%;box-sizing:border-box;min-height:70px;resize:vertical}
+.bkrow{display:flex;flex-wrap:wrap;gap:8px}
+.bkrow .btn{flex:1 1 150px}
+.sempty{color:var(--muted);font-size:.9rem;background:var(--panel);border:1px dashed var(--line);border-radius:9px;padding:16px}
+.libnote{font-size:.78rem;color:var(--muted);margin-top:6px}
+@media (max-width:560px){.sitem{grid-template-columns:1fr}.sitem .ac{justify-content:flex-start}}
+.qbox{max-width:1180px;margin:0 auto;background:var(--bg);border-radius:12px;padding:18px;display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px}
+@media (max-width:900px){.qbox{grid-template-columns:1fr}}
+.qform{display:grid;gap:12px;align-content:start}
+.qform h2{font:700 1.4rem var(--display);margin:0;letter-spacing:.03em}
+.qf{display:grid;gap:4px}
+.qf label{font-size:.82rem;color:var(--muted);font-weight:600}
+.qf input,.qf textarea{font:500 .92rem var(--body);color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:7px 9px;width:100%;box-sizing:border-box;resize:vertical}
+.qf input:focus,.qf textarea:focus{outline:none;border-color:var(--active);box-shadow:0 0 0 2px var(--active-soft)}
+.qrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qcheck{display:flex;gap:8px;align-items:center;font-size:.88rem}
+.qsec{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.qsec h3{font:600 .78rem var(--body);text-transform:uppercase;letter-spacing:.09em;color:var(--active);margin:0}
+.qlines{display:grid;gap:8px}
+.qline{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px;display:grid;grid-template-columns:1fr 1fr 30px;gap:6px;align-items:end}
+.qline .full{grid-column:1/3}
+.qline label{font-size:.72rem;color:var(--muted);font-weight:600;display:block;margin-bottom:2px}
+.qline input{font:500 .88rem var(--body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:100%;box-sizing:border-box}
+.qline input[type=number]{font-family:var(--mono);text-align:right}
+.qline input:focus{outline:none;border-color:var(--active)}
+.qline .xbtn{grid-row:1;grid-column:3;align-self:start}
+.qline .sub{grid-column:1/-1;font:.78rem var(--mono);color:var(--muted);text-align:right}
+.qsaved{display:grid;gap:6px;max-height:220px;overflow:auto}
+.qsaved div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;font-size:.85rem;background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:6px 8px}
+.qsaved small{display:block;color:var(--muted);font:.74rem var(--mono)}
+.qsaved button{font:600 .78rem var(--body);border:1px solid var(--active);background:var(--active-soft);color:var(--active);border-radius:6px;padding:5px 9px;cursor:pointer;white-space:nowrap}
+.qbtns{display:flex;flex-wrap:wrap;gap:6px}
+.qbtns button{flex:1;font:600 .8rem var(--body);border:1px dashed var(--line);background:var(--bg);color:var(--fg);border-radius:6px;padding:7px 8px;cursor:pointer;white-space:nowrap}
+.qbtns button:hover{border-color:var(--active)}
+.sh-table td.i{font-family:var(--mono);color:var(--ink2);width:22px}
+.qscroll{overflow-x:auto;min-width:0}
+
+/* A4 teklif sayfası: her iki temada da kağıt beyazı */
+.sheet{--ink:#1b1f1e;--ink2:#5a6461;--rule:#d5dad8;background:#fff;color:var(--ink);width:794px;min-height:1060px;box-sizing:border-box;padding:56px 60px;font-family:var(--body);font-size:13px;box-shadow:0 2px 14px rgba(0,0,0,.12);margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.sh-top{display:flex;justify-content:space-between;gap:24px;border-bottom:3px solid var(--qa);padding-bottom:16px}
+.sh-firm{font:700 1.5rem var(--display);letter-spacing:.02em}
+.sh-firminfo{white-space:pre-line;color:var(--ink2);font-size:12px;margin-top:4px}
+.sh-title{text-align:right}
+.sh-title h3{font:700 1.9rem var(--display);margin:0;letter-spacing:.06em;color:var(--qa)}
+.sh-meta{font:12px var(--mono);color:var(--ink2);margin-top:4px;line-height:1.6}
+.sh-to{display:grid;gap:2px}
+.sh-to span{font:600 11px var(--body);text-transform:uppercase;letter-spacing:.09em;color:var(--ink2)}
+.sh-to b{font-size:15px}
+.sh-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.sh-table th{font:600 11px var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--ink2);text-align:left;border-bottom:1px solid var(--rule);padding:8px 6px}
+.sh-table td{padding:10px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
+.sh-table .n{text-align:right;font-family:var(--mono);white-space:nowrap}
+.sh-table td small{display:block;color:var(--ink2);font-size:11.5px;margin-top:2px}
+.sh-sum{margin-left:auto;width:300px;display:grid;gap:6px;font-variant-numeric:tabular-nums}
+.sh-sum div{display:flex;justify-content:space-between;gap:12px}
+.sh-sum b{font-family:var(--mono);font-weight:500}
+.sh-sum .g{border-top:2px solid var(--ink);padding-top:8px;font-weight:700;font-size:15px}
+.sh-sum .g b{font-weight:600;color:var(--qa)}
+.sh-notes{white-space:pre-line;color:var(--ink);font-size:12.5px;border-left:3px solid var(--rule);padding-left:12px}
+.sh-foot{margin-top:auto;display:flex;justify-content:space-between;gap:24px;color:var(--ink2);font-size:12px;border-top:1px solid var(--rule);padding-top:14px}
+.sh-sign{text-align:center;min-width:180px}
+.sh-sign div{height:46px}
+.sheet{--qa:#0f5f55}
+
+@page{size:A4;margin:0}
+@media print{
+  html,body{background:#fff!important}
+  :root{padding:0!important}
+  body *{visibility:hidden}
+  #sheet,#sheet *{visibility:visible}
+  #sheet{position:absolute;left:0;top:0;box-shadow:none;width:210mm;min-height:297mm;padding:18mm 17mm}
+  .overlay{position:static;background:none;padding:0;overflow:visible}
+  #app,.qform{display:none!important}
+  .qbox{display:block;padding:0;background:none}
+  .qscroll{overflow:visible}
+}
+@media (prefers-reduced-motion:no-preference){.btn,.tabs button{transition:background .15s,border-color .15s}}
+@media (max-width:700px){
+  input,select,textarea{font-size:16px!important}
+  .wrap{padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+  header{align-items:flex-start}
+  .hright{align-items:stretch;width:100%}
+  .tabs{display:flex}
+  .tabs button{flex:1;padding:8px 6px;font-size:.92rem}
+  .f{grid-template-columns:1fr 118px}
+  .mtable thead{display:none}
+  .mtable,.mtable tbody,.mtable tfoot{display:block}
+  .mtable tbody tr{display:grid;grid-template-columns:22px 1fr 1fr 34px;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+  .mtable td{padding:0;width:auto!important}
+  .mtable tbody td:nth-child(2){grid-column:2/4}
+  .mtable tbody td.del{grid-column:4;grid-row:1}
+  .mtable tbody td.num{grid-row:2}
+  .mtable tbody td.num:nth-of-type(3){grid-column:2}
+  .mtable tbody td.num:nth-of-type(4){grid-column:3}
+  .mtable tfoot tr{display:grid;grid-template-columns:1fr auto auto;gap:12px;padding-top:8px}
+  .mtable tfoot td:empty{display:none}
+  .mtable tfoot td{border-top:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <header>
+    <div>
+      <img class="brand" id="brandLogo" alt="Chiko Mall">
+      <h1>Kalıp Hesaplama</h1>
+      <p>SLA, FDM baskılar ve silikon kalıplar için malzeme, elektrik, makine yıpranması ve işçilik dahil parça maliyeti, satış fiyatı ve müşteri teklifi.</p>
+    </div>
+    <div class="hright">
+    <div class="current" id="currentCalc"></div>
+    <button type="button" class="savedbtn" id="openSaved">Kayıtlı hesaplar <b id="savedCount">0</b></button>
+    <div class="tabs" role="tablist">
+      <button id="t-sla" role="tab" aria-selected="true" data-m="sla">SLA</button>
+      <button id="t-fdm" role="tab" aria-selected="false" data-m="fdm">FDM</button>
+      <button id="t-mac" role="tab" aria-selected="false" data-m="mac">Maça</button>
+      <button id="t-sil" role="tab" aria-selected="false" data-m="sil">Silikon kalıp</button>
+    </div>
+    </div>
+  </header>
+  <div class="grid">
+    <div class="groups" id="groups"></div>
+    <aside class="receipt" aria-live="polite">
+      <h2 id="rtitle">SLA maliyet fişi</h2>
+      <div class="rows" id="rows"></div>
+      <div class="bar" id="bar"></div>
+      <div class="tot" id="tot"></div>
+      <div class="info" id="info"></div>
+      <div class="big">
+        <span class="lbl" id="plbl">Adet başı satış (KDV dahil)</span>
+        <span class="val" id="price">–</span>
+        <span class="sub" id="psub"></span>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="openQuote">Teklif hazırla</button>
+      </div>
+      <div class="actions">
+        <button class="btn" id="copy">Özeti kopyala</button>
+        <button class="btn" id="reset">Örnek değerlere dön</button>
+      </div>
+      <div class="toast" id="toast"></div>
+      <p class="note">Değerler otomatik saklanır. Başlangıç değerleri örnektir; kendi fiyatlarınızla güncelleyin.</p>
+    </aside>
+  </div>
+</div>
+
+<div class="overlay" id="savedOverlay" hidden>
+  <div class="sbox">
+    <h2>Kayıtlı hesaplar</h2>
+    <p class="note" style="margin:0">Kayıt; SLA, FDM, Maça ve Silikon kalıp sekmelerindeki bütün değerleri ve model listelerini saklar. Açtığınızda hepsi geri gelir.</p>
+    <div class="snew">
+      <input id="saveName" placeholder="Hesap adı, ör. Vazo kalıbı 20 cm" maxlength="80">
+      <button class="btn primary" id="saveCalc" style="flex:0 0 auto">Şu anki hesabı kaydet</button>
+    </div>
+    <div class="toast" id="stoast" style="margin:0"></div>
+    <div class="slist" id="slist"></div>
+    <div class="bk">
+      <h3>Yedek ve taşıma</h3>
+      <p class="note" style="margin:0">Kayıtlı hesapları, model hafızasını, fiyat ayarlarını ve firma bilgilerinizi tek dosyada yedekler. Başka bir cihaza ya da yeni adrese taşımak için kullanın.</p>
+      <div class="bkrow">
+        <button class="btn" id="bkDown">Yedek dosyası indir</button>
+        <button class="btn" id="bkCopy">Yedeği metin olarak kopyala</button>
+        <button class="btn" id="bkPick">Yedek dosyası yükle</button>
+      </div>
+      <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
+      <label for="bkText" class="note" style="margin:0">Ya da kopyaladığınız yedek metnini buraya yapıştırın:</label>
+      <textarea id="bkText" placeholder="{&quot;chikoKalipYedek&quot;: …"></textarea>
+      <div class="bkrow"><button class="btn primary" id="bkLoadText">Metinden geri yükle</button></div>
+    </div>
+    <div class="actions" style="margin:0"><button class="btn" id="closeSaved" style="flex:0 0 auto">Kapat</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="qbox">
+    <div class="qform">
+      <h2>Fiyat teklifi</h2>
+      <div class="qf"><label for="q-firm">Firma adınız</label><input id="q-firm" data-q="firm"></div>
+      <div class="qf"><label for="q-firminfo">Adres, telefon, e-posta</label><textarea id="q-firminfo" rows="3" data-q="firminfo"></textarea></div>
+      <div class="qf"><label for="q-cust">Müşteri</label><input id="q-cust" data-q="cust"></div>
+      <div class="qsec">
+        <h3>Kayıtlı hesaplardan ekle</h3>
+        <div class="qsaved" id="qsaved"></div>
+      </div>
+      <div class="qsec">
+        <h3>Teklifteki ürünler</h3>
+        <div class="qlines" id="qlines"></div>
+        <div class="qbtns">
+          <button type="button" id="qAddCurrent">+ Şu anki hesap</button>
+          <button type="button" id="qAddEmpty">+ Boş satır</button>
+          <button type="button" id="qClear">Listeyi temizle</button>
+        </div>
+      </div>
+      <div class="qrow">
+        <div class="qf"><label for="q-vat">KDV oranı (%)</label><input id="q-vat" type="number" min="0" step="1" data-q="vat"></div>
+        <div class="qf"><label for="q-lead">Teslim süresi</label><input id="q-lead" data-q="lead"></div>
+      </div>
+      <div class="qrow">
+        <div class="qf"><label for="q-no">Teklif no</label><input id="q-no" data-q="no"></div>
+        <div class="qf"><label for="q-valid">Geçerlilik (gün)</label><input id="q-valid" type="number" min="1" step="1" data-q="valid"></div>
+      </div>
+      <div class="qf"><label for="q-notes">Notlar</label><textarea id="q-notes" rows="3" data-q="notes"></textarea></div>
+      <label class="qcheck"><input type="checkbox" id="q-method" data-q="method"> Üretim yöntemini ürün satırında göster</label>
+      <div class="actions">
+        <button class="btn primary" id="savePdf">PDF olarak kaydet</button>
+        <button class="btn" id="closeQuote">Kapat</button>
+      </div>
+      <p class="note" id="pdfNote">Açılan pencerede yazıcı olarak <b>PDF olarak kaydet</b> veya <b>Microsoft Print to PDF</b> seçin.</p>
+    </div>
+    <div class="qscroll"><div class="sheet" id="sheet"></div></div>
+  </div>
+</div>
+
+<script>
+const LOGO="data:image/png;base64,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";
+document.getElementById("brandLogo").src=LOGO;
+const COLORS=["var(--active)","#7a8c87","#4f7cac","#2f6fae","#9a6bb0","#b5534b","#6f9a3e","#c9a227"];
+const DESKTOP=typeof window.saveSettings==="function";
+// Şema: [anahtar, etiket, birim, örnek, açıklama]
+const SCHEMA={
+ sla:[
+  ["Malzeme",[
+   ["price","Reçine şişe fiyatı","₺",1100,"Water Washable 2.0"],
+   ["bottle","Şişe ağırlığı","g",1000],
+   ["dens","Reçine yoğunluğu","g/ml",1.1],
+   ["vol","Model hacmi","ml",85,"Slicer'daki hacim, destek dahil"],
+   ["waste","Fire / kayıp","%",10,"Tank artığı, filtre, temizlik"]]],
+  ["Makine",[
+   ["hours","Baskı süresi","saat",6],
+   ["parts","Tablada parça sayısı","adet",1,"Aynı baskıdaki parça"],
+   ["watt","Yazıcı gücü","W",150],
+   ["kwh","Elektrik fiyatı","₺/kWh",3.6],
+   ["mach","Yazıcı fiyatı","₺",32000],
+   ["life","Ömür","saat",5000],
+   ["wear","FEP / ekran yıpranması","₺/saat",2,"Sarf payı"]]],
+  ["Yıkama ve kürleme",[
+   ["wash","Yıkama + kür süresi","dk",25],
+   ["wwatt","Wash & Cure gücü","W",90],
+   ["wcons","Sarf (su, eldiven, kağıt)","₺/baskı",15]]],
+  ["İşçilik ve fiyat",[
+   ["labor","İşçilik (hazırlık, destek söküm, zımpara)","dk",30],
+   ["rate","Saatlik işçilik ücreti","₺/saat",250],
+   ["fail","Başarısız baskı riski","%",8],
+   ["margin","Kâr marjı","%",40],
+   ["vat","KDV","%",20]]]
+ ],
+ fdm:[
+  ["Malzeme",[
+   ["price","Filament makara fiyatı","₺",650,"PLA / PETG"],
+   ["spool","Makara ağırlığı","g",1000],
+   ["grams","Model ağırlığı","g",120,"Slicer'daki ağırlık, destek dahil"],
+   ["waste","Fire (purge, kenar)","%",5]]],
+  ["Makine",[
+   ["hours","Baskı süresi","saat",8],
+   ["parts","Tablada parça sayısı","adet",1],
+   ["watt","Ortalama güç","W",120,"Isıtmalı tabla dahil"],
+   ["kwh","Elektrik fiyatı","₺/kWh",3.6],
+   ["mach","Yazıcı fiyatı","₺",25000],
+   ["life","Ömür","saat",6000],
+   ["wear","Nozül / bakım payı","₺/saat",1.5]]],
+  ["Son işlem",[
+   ["post","Sarf (zımpara, yapıştırıcı, boya)","₺/baskı",10]]],
+  ["İşçilik ve fiyat",[
+   ["labor","İşçilik (hazırlık, destek söküm)","dk",20],
+   ["rate","Saatlik işçilik ücreti","₺/saat",250],
+   ["fail","Başarısız baskı riski","%",5],
+   ["margin","Kâr marjı","%",40],
+   ["vat","KDV","%",20]]]
+ ],
+ sil:[
+  ["Sipariş",[
+   ["qty","Kalıp adedi","adet",1,"Müşterinin istediği kalıp sayısı"],
+   ["useMac","Maça","",false,"Bu modelde maça varsa açın","check"]]],
+  ["Silikon",[
+   ["sprice","Silikon fiyatı","₺/kg",900,"A+B karışım"],
+   ["svol","Kalıp silikon hacmi","ml",600,"Kalıp programının hesabı"],
+   ["sdens","Silikon yoğunluğu","g/ml",1.1],
+   ["swaste","Silikon firesi","%",10,"Karıştırma kabı, taşma"]]],
+  ["Baskı parçaları",[
+   ["slaJob","SLA baskı parçaları","₺",0,"SLA sekmesinden otomatik",true],
+   ["fdmJob","FDM baskı parçaları","₺",0,"FDM sekmesinden otomatik",true],
+   ["macJob","Maça","₺",0,"Maça sekmesinden otomatik, her kalıba",true],
+   ["masterX","Ek master maliyeti","₺",0,"Sadece SLA/FDM'e girilmediyse"]]],
+  ["Vakum ve elektrik",[
+   ["pumpw","Vakum pompası gücü","W",250],
+   ["pumpm","Vakum süresi","dk",10],
+   ["kwh","Elektrik fiyatı","₺/kWh",3.6]]],
+  ["İşçilik ve fiyat",[
+   ["labor","İşçilik (silikon hazırlama, döküm, söküm)","dk",20],
+   ["rate","Saatlik işçilik ücreti","₺/saat",250],
+   ["fail","Hatalı kalıp riski","%",5],
+   ["margin","Kâr marjı","%",40],
+   ["vat","KDV","%",20]]]
+ ]};
+SCHEMA.mac=JSON.parse(JSON.stringify(SCHEMA.fdm));
+// FDM: gram ve saat model listesinden toplanır; parça sayısı listeden gelir
+// Model listesi olan sekmeler: miktar ve süre listeden toplanır, parça sayısı kalkar
+const MCFG={sla:{tot:"vol",unit:"ml",lab:"Reçine hacmi",totLab:"Toplam model hacmi",ph:"ör. Master",ex:[{name:"Master",g:85,h:6}]},
+            fdm:{tot:"grams",unit:"g",lab:"Filament",totLab:"Toplam filament",ph:"ör. Ceket sol",ex:[{name:"Ceket sol",g:60,h:4},{name:"Ceket sağ",g:60,h:4}]}};
+Object.keys(MCFG).forEach(m=>SCHEMA[m].forEach(g=>{g[1]=g[1].filter(f=>f[0]!=="parts");g[1].forEach(f=>{
+  if(f[0]===MCFG[m].tot){f[1]=MCFG[m].totLab;f[4]="Model listesinden";f[5]="sum"}
+  if(f[0]==="hours"){f[1]="Toplam baskı süresi";f[4]="Model listesinden";f[5]="sum"}})}));
+const LINK_TITLE={slaJob:"Bu değer SLA sekmesinden otomatik gelir",fdmJob:"Bu değer FDM sekmesinden otomatik gelir",macJob:"Bu değer Maça sekmesinden otomatik gelir",grams:"Model listesindeki gramların toplamı",vol:"Model listesindeki hacimlerin toplamı",hours:"Model listesindeki sürelerin toplamı"};
+function syncModels(md){
+  const ms=vals[md].models, c=MCFG[md];
+  vals[md][c.tot]=Math.round(ms.reduce((a,m)=>a+num(m.g),0)*100)/100;
+  vals[md].hours=Math.round(ms.reduce((a,m)=>a+num(m.h),0)*100)/100;
+  vals[md].parts=1;
+}
+const MODES=["sla","fdm","mac","sil"];
+const MODE_NAME={sla:"SLA",fdm:"FDM",mac:"Maça",sil:"Silikon kalıp"};
+const METHOD={sla:"SLA reçine baskı",fdm:"FDM baskı",mac:"Maça baskı",sil:"Silikon kalıp"};
+const KEY="baski-maliyet-v1";
+let mode="sla", vals={}, quote={}, saved=[], lib={sla:{},fdm:{}}, current="";
+const QDEF={firm:"",firminfo:"",cust:"",lines:[],vat:20,no:"",valid:15,lead:"",notes:"Fiyatlara KDV dahil değildir; KDV ayrıca gösterilmiştir.",method:true};
+function defaults(m){const o={};SCHEMA[m].forEach(g=>g[1].forEach(f=>o[f[0]]=f[3]));
+  return o}
+// SLA / FDM sekmesindeki baskı işinin toplam maliyeti (tablanın tamamı, kâr ve KDV hariç)
+// Model hacmi / ağırlığı 0 ise o yöntemle baskı yok sayılır
+function jobCost(src){
+  if((src==="sla"&&!(vals.sla.vol>0))||((src==="fdm"||src==="mac")&&!(vals[src].grams>0)))return 0;
+  const r=compute(src,vals[src]);return Math.round(r.cost*r.parts*100)/100}
+function silResolved(){return Object.assign({},vals.sil,{slaJob:jobCost("sla"),fdmJob:jobCost("fdm"),macJob:vals.sil.useMac?jobCost("mac"):0})}
+async function loadAll(){
+  try{const raw=DESKTOP&&window.loadSettings?await window.loadSettings():localStorage.getItem(KEY);
+    const s=JSON.parse(raw||"null");if(s&&s.vals){vals=s.vals;mode=MODES.includes(s.mode)?s.mode:"sla";quote=s.quote||{};saved=Array.isArray(s.saved)?s.saved:[];current=s.current||"";if(s.lib)Object.assign(lib,s.lib)}}catch(e){}
+  const had={};Object.keys(MCFG).forEach(m=>had[m]=!!(vals[m]&&Array.isArray(vals[m].models)));
+  MODES.forEach(m=>vals[m]=Object.assign(defaults(m),vals[m]||{}));
+  Object.keys(MCFG).forEach(m=>{if(!had[m])vals[m].models=[{name:"Model 1",g:vals[m][MCFG[m].tot],h:vals[m].hours}];syncModels(m)});
+  quote=Object.assign({},QDEF,quote);if(!Array.isArray(quote.lines))quote.lines=[];
+  // mevcut listelerdeki modelleri hafızaya al
+  Object.keys(MCFG).forEach(m=>{lib[m]=lib[m]||{};vals[m].models.forEach(x=>{const k=String(x.name||"").trim().toLocaleLowerCase("tr-TR");
+    if(k&&!lib[m][k]&&(num(x.g)>0||num(x.h)>0))lib[m][k]={name:x.name.trim(),g:num(x.g),h:num(x.h)}})});
+}
+let saveT;
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>{const d=JSON.stringify({mode,vals,quote,saved,lib,current});
+  try{DESKTOP?window.saveSettings(d):localStorage.setItem(KEY,d)}catch(e){}},300)}
+const tl=n=>(isFinite(n)?n:0).toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2})+" ₺";
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num=x=>{const n=parseFloat(String(x).replace(",","."));return isFinite(n)?n:0};
+
+function buildModels(g){
+  const md=mode, c=MCFG[md], ms=vals[md].models;
+  const fs=document.createElement("fieldset");fs.className="models";
+  fs.innerHTML=`<legend>Modeller</legend>
+   <div style="overflow-x:auto"><table class="mtable"><thead><tr><th></th><th>Model adı</th><th class="n">${c.lab}</th><th class="n">Süre</th><th></th></tr></thead>
+   <tbody>${ms.map((m,i)=>`<tr>
+     <td class="no">${i+1}</td>
+     <td><div class="in"><input class="txt" id="${md}-m${i}-name" aria-label="Model ${i+1} adı" value="${esc(m.name)}" data-mi="${i}" data-mf="name" placeholder="${c.ph}" list="${md}-lib" autocomplete="off"></div></td>
+     <td class="num"><div class="in"><input id="${md}-m${i}-g" aria-label="Model ${i+1} ${c.lab}" type="number" inputmode="decimal" step="any" min="0" value="${m.g}" data-mi="${i}" data-mf="g"><span>${c.unit}</span></div></td>
+     <td class="num"><div class="in"><input id="${md}-m${i}-h" aria-label="Model ${i+1} süre" type="number" inputmode="decimal" step="any" min="0" value="${m.h}" data-mi="${i}" data-mf="h"><span>saat</span></div></td>
+     <td class="del"><button type="button" class="xbtn" data-del="${i}" title="Modeli sil" aria-label="Model ${i+1} sil">×</button></td></tr>`).join("")}</tbody>
+   <tfoot><tr><td></td><td>Toplam · ${ms.length} model</td><td class="n" id="mtg">${vals[md][c.tot]} ${c.unit}</td><td class="n" id="mth">${vals[md].hours} saat</td><td></td></tr></tfoot></table></div>
+   <button type="button" class="addbtn" id="addModel">+ Model ekle</button>
+   <datalist id="${md}-lib">${Object.values(lib[md]||{}).map(x=>`<option value="${esc(x.name)}">${x.g} ${c.unit} · ${x.h} saat</option>`).join("")}</datalist>
+   <p class="libnote">${Object.keys(lib[md]||{}).length?`Hafızada ${Object.keys(lib[md]).length} model var. Daha önce kullandığınız bir model adını yazınca ${c.lab.toLowerCase()} ve süre otomatik gelir.`:"Yazdığınız modeller hafızaya alınır; aynı adı tekrar yazınca değerleri otomatik gelir."}</p>`;
+  g.prepend(fs);
+  fs.querySelectorAll("input[data-mi]").forEach(inp=>inp.addEventListener("input",()=>{
+    const i=+inp.dataset.mi, m=ms[i], f=inp.dataset.mf; m[f]=f==="name"?inp.value:num(inp.value);
+    const key=String(m.name||"").trim().toLocaleLowerCase("tr-TR");
+    if(f==="name"){const hit=key&&lib[md]&&lib[md][key];
+      if(hit&&!(num(m.g)>0)&&!(num(m.h)>0)){m.g=hit.g;m.h=hit.h;
+        document.getElementById(`${md}-m${i}-g`).value=hit.g;document.getElementById(`${md}-m${i}-h`).value=hit.h;
+        toast(`"${hit.name}" hafızadan getirildi.`)}}
+    else if(key&&(num(m.g)>0||num(m.h)>0)){(lib[md]=lib[md]||{})[key]={name:m.name.trim(),g:num(m.g),h:num(m.h)}}
+    syncModels(md);document.getElementById("mtg").textContent=vals[md][c.tot]+" "+c.unit;document.getElementById("mth").textContent=vals[md].hours+" saat";save();render()}));
+  fs.querySelectorAll("input[data-mf='name']").forEach(inp=>inp.addEventListener("change",()=>{
+    const m=ms[+inp.dataset.mi], key=String(m.name||"").trim().toLocaleLowerCase("tr-TR");
+    if(key&&(num(m.g)>0||num(m.h)>0)){(lib[md]=lib[md]||{})[key]={name:m.name.trim(),g:num(m.g),h:num(m.h)};save()}}));
+  fs.querySelectorAll("button[data-del]").forEach(b=>b.addEventListener("click",()=>{
+    ms.splice(+b.dataset.del,1);if(!ms.length)ms.push({name:"",g:0,h:0});syncModels(md);save();build()}));
+  fs.querySelector("#addModel").addEventListener("click",()=>{
+    ms.push({name:"",g:0,h:0});syncModels(md);save();build();
+    const last=document.getElementById(`${md}-m${ms.length-1}-name`);if(last)last.focus()});
+}
+
+function build(){
+  document.body.dataset.mode=mode;
+  document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.m===mode));
+  document.getElementById("rtitle").textContent=MODE_NAME[mode]+" maliyet fişi";
+  const g=document.getElementById("groups");g.innerHTML="";
+  SCHEMA[mode].forEach(([name,fields])=>{
+    const fs=document.createElement("fieldset");fs.innerHTML=`<legend>${name}</legend>`;
+    fields.forEach(([k,lab,unit,,hint,link])=>{
+      const id=`${mode}-${k}`;
+      if(link==="check"){const on=!!vals[mode][k];
+        fs.insertAdjacentHTML("beforeend",`<div class="f"><label for="${id}">${lab}${hint?`<small>${hint}</small>`:""}</label>
+        <div class="sw"><button type="button" id="${id}" role="switch" aria-checked="${on}" data-check="${k}"><i></i><span>${on?"Var":"Yok"}</span></button></div></div>`);
+        return;}
+      fs.insertAdjacentHTML("beforeend",`<div class="f"><label for="${id}">${lab}${hint?`<small>${hint}</small>`:""}</label>
+      <div class="in${link?" linked":""}"><input id="${id}"${link?` readonly title="${LINK_TITLE[k]||""}"`:""} type="number" inputmode="decimal" step="any" min="0" value="${vals[mode][k]}" data-k="${k}"><span>${unit}</span></div></div>`);
+    });
+    g.appendChild(fs);
+  });
+  if(MCFG[mode])buildModels(g);
+  g.querySelectorAll("input[data-k]").forEach(i=>i.addEventListener("input",()=>{if(i.readOnly)return;vals[mode][i.dataset.k]=num(i.value);save();render()}));
+  g.querySelectorAll("button[data-check]").forEach(b=>b.addEventListener("click",()=>{
+    const k=b.dataset.check, on=!vals[mode][k]; vals[mode][k]=on;
+    b.setAttribute("aria-checked",on); b.querySelector("span").textContent=on?"Var":"Yok"; save(); render()}));
+  render();
+}
+
+// Saf hesap fonksiyonu: değerlerden kalemleri ve toplamları çıkarır
+function compute(m,v){
+  const parts=m==="sil"?Math.max(1,Math.round(v.qty||1)):Math.max(1,v.parts||1), items=[], info=[];
+  if(m==="sla"){
+    const gram=v.vol*v.dens*(1+v.waste/100);
+    items.push(["Reçine",gram*v.price/(v.bottle||1),`${gram.toFixed(0)} g`]);
+    items.push(["Yıkama-kür + sarf",(v.wash/60*v.wwatt/1000*v.kwh+v.wcons)/parts]);
+  }else if(m==="fdm"||m==="mac"){
+    const gram=v.grams*(1+v.waste/100);
+    items.push(["Filament",gram*v.price/(v.spool||1),`${gram.toFixed(0)} g`]);
+    items.push(["Son işlem sarfı",v.post/parts]);
+  }else{
+    const sg=v.svol*v.sdens*(1+v.swaste/100);
+    items.push(["Silikon",sg*v.sprice/1000,`${sg.toFixed(0)} g`]);
+    const share=parts>1?`${parts} kalıba bölündü`:"";
+    items.push(["SLA baskı parçaları",v.slaJob/parts,share]);
+    items.push(["FDM baskı parçaları",v.fdmJob/parts,share]);
+    if(v.useMac)items.push(["Maça",v.macJob,parts>1?"her kalıba":""]);
+    if(v.masterX>0)items.push(["Ek master",v.masterX/parts,parts>1?`${parts} kalıba bölündü`:""]);
+    items.push(["Elektrik (vakum)",v.pumpw/1000*v.pumpm/60*v.kwh]);
+  }
+  if(m!=="sil"){
+    items.push(["Elektrik",v.hours*v.watt/1000*v.kwh/parts]);
+    items.push(["Makine amortismanı",(v.life>0?v.mach/v.life:0)*v.hours/parts]);
+    items.push(["Yıpranma payı",v.wear*v.hours/parts]);
+  }
+  items.push(["İşçilik",v.labor/60*v.rate/(m==="sil"?1:parts)]);
+  const base=items.reduce((s,i)=>s+i[1],0);
+  const risk=base*(v.fail/100);
+  items.push([m==="sil"?"Hatalı kalıp payı":"Hatalı baskı payı",risk]);
+  const cost=base+risk, net=cost*(1+v.margin/100), gross=net*(1+v.vat/100);
+  return {items,info,cost,net,gross,parts};
+}
+
+let summary="", last=null;
+// Silikon kalıp fişini üç gruba ayırır (kalıp başı değerler)
+function splitParts(items){
+  const g=n=>items.filter(i=>n.includes(i[0])).reduce((a,i)=>a+i[1],0);
+  const sil=g(["Silikon"]), print=g(["SLA baskı parçaları","FDM baskı parçaları","Ek master"]);
+  const mac=g(["Maça"]), total=items.reduce((a,i)=>a+i[1],0);
+  return {sil,print,mac,other:total-sil-print-mac};
+}
+function silSplit(items,cost,parts){
+  const sp=splitParts(items), note=parts>1?` <small>(${parts} kalıba bölündü)</small>`:"";
+  return `<div class="row"><span>Silikon maliyeti</span><b>${tl(sp.sil)}</b></div>
+    <div class="row"><span>Baskı maliyeti${note}</span><b>${tl(sp.print)}</b></div>
+    ${vals.sil.useMac?`<div class="row"><span>Maça maliyeti</span><b>${tl(sp.mac)}</b></div>`:""}
+    <div class="row"><span>İşçilik, elektrik ve risk</span><b>${tl(sp.other)}</b></div>
+    <div class="row"><span><b style="font-family:var(--body);font-weight:600">Kalıp başı maliyet</b></span><b>${tl(cost)}</b></div>`;
+}
+function render(){
+  const v=mode==="sil"?silResolved():vals[mode], r=compute(mode,v); last=r;
+  if(MCFG[mode])[MCFG[mode].tot,"hours"].forEach(k=>{const inp=document.getElementById(mode+"-"+k);if(inp)inp.value=vals[mode][k]});
+  if(mode==="sil")["slaJob","fdmJob","macJob"].forEach(k=>{const inp=document.getElementById("sil-"+k);if(inp)inp.value=v[k]});
+  {const mi=document.getElementById("sil-macJob");if(mi){mi.parentElement.classList.toggle("off",!vals.sil.useMac);mi.title=vals.sil.useMac?"Bu değer Maça sekmesinden otomatik gelir":"Sipariş bölümünde Maça \"Yok\" seçili"}}
+  const {items,cost,net,gross,parts}=r;
+  document.getElementById("rows").innerHTML=items.map((it,i)=>`<div class="row"><i style="background:${COLORS[i]}"></i><span>${it[0]}${it[2]?` <small>(${it[2]})</small>`:""}</span><b>${tl(it[1])}</b></div>`).join("");
+  document.getElementById("bar").innerHTML=cost>0?items.map((it,i)=>`<span title="${it[0]}" style="width:${Math.max(0,it[1])/cost*100}%;background:${COLORS[i]}"></span>`).join(""):"";
+  document.getElementById("tot").innerHTML=
+   (mode==="sil"?silSplit(items,cost,parts):`<div class="row"><span>Parça maliyeti</span><b>${tl(cost)}</b></div>`)+
+   `
+    <div class="row"><span>Kâr (%${v.margin})</span><b>${tl(net-cost)}</b></div>
+    <div class="row"><span>Satış, KDV hariç</span><b>${tl(net)}</b></div>
+    <div class="row"><span>KDV (%${v.vat})</span><b>${tl(gross-net)}</b></div>`;
+  const infoLines=r.info.slice();
+  if(MCFG[mode])infoLines.push(...vals[mode].models.filter(m=>num(m.g)>0||num(m.h)>0).map((m,i)=>`${m.name||"Model "+(i+1)}: ${num(m.g)} ${MCFG[mode].unit} · ${num(m.h)} saat`));
+  if(mode==="sil"&&parts>1){const sp=splitParts(items);
+    infoLines.push(`${parts} kalıp için toplam:`,
+      `Silikon (${parts} × ${tl(sp.sil)}): ${tl(sp.sil*parts)}`,
+      `Baskı (bir kez): ${tl(sp.print*parts)}`,
+      ...(vals.sil.useMac?[`Maça (${parts} × ${tl(sp.mac)}): ${tl(sp.mac*parts)}`]:[]),
+      `İşçilik, elektrik ve risk: ${tl(sp.other*parts)}`,
+      `Toplam maliyet ${tl(cost*parts)} · KDV hariç satış ${tl(net*parts)} · KDV dahil ${tl(gross*parts)}`);}
+  if(mode!=="sil"){
+    if(jobCost(mode)>0)infoLines.push(mode==="mac"
+      ?(vals.sil.useMac?`Bu maçanın maliyeti (${tl(cost*parts)}) silikon kalıp ekranına her kalıp için ayrı ekleniyor; kalıp adedi ile çarpılır.`
+        :`Silikon kalıp sekmesinde Maça "Yok" seçili; bu maliyet kalıba eklenmiyor.`)
+      :`Bu baskının toplam maliyeti (${tl(cost*parts)}) silikon kalıp ekranına aktarılıyor; kalıp adedine bölünür.`);
+  }
+  document.getElementById("info").innerHTML=infoLines.map(esc).join("<br>");
+  document.getElementById("plbl").textContent=mode==="sil"?"Kalıp başı satış fiyatı (KDV dahil)":MCFG[mode]?"Tüm modeller, satış (KDV dahil)":"Adet başı satış (KDV dahil)";
+  document.getElementById("price").textContent=tl(gross);
+  const unitWord=mode==="sil"?"Sipariş toplamı":"Tablanın tamamı";
+  document.getElementById("psub").textContent=parts>1?`${unitWord}: ${tl(gross*parts)} · ${parts} adet`:`Maliyet ${tl(cost)}`;
+  summary=`${MODE_NAME[mode]} maliyeti\n`+(MCFG[mode]?vals[mode].models.map((m,i)=>`${m.name||"Model "+(i+1)}: ${num(m.g)} ${MCFG[mode].unit}, ${num(m.h)} saat`).join("\n")+"\n":"")+items.map(i=>`${i[0]}: ${tl(i[1])}`).join("\n")+
+   `\nParça maliyeti: ${tl(cost)}\nSatış (KDV hariç): ${tl(net)}\nSatış (KDV dahil): ${tl(gross)}`+(r.info.length?"\n"+r.info.join("\n"):"");
+}
+
+/* ---------- Teklif ---------- */
+const today=()=>new Date();
+const fmtDate=d=>d.toLocaleDateString("tr-TR",{day:"2-digit",month:"2-digit",year:"numeric"});
+function newNo(){const d=today();return `T-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}-${String(d.getHours()).padStart(2,"0")}${String(d.getMinutes()).padStart(2,"0")}`}
+// Kayıtlı bir hesabın silikon kalıp sonucunu, açık hesabı bozmadan hesaplar
+function calcSaved(x,qty){return calcVals(x.vals,qty)}
+// Verilen değerlerle silikon kalıp fiyatını hesaplar; qty verilirse kalıp adedi o kabul edilir
+function calcVals(snap,qty){
+  const keep=vals;
+  try{vals=clone(snap);MODES.forEach(m=>vals[m]=Object.assign(defaults(m),vals[m]||{}));
+    Object.keys(MCFG).forEach(m=>{if(!Array.isArray(vals[m].models))vals[m].models=[{name:"Model 1",g:vals[m][MCFG[m].tot],h:vals[m].hours}];syncModels(m)});
+    if(qty!=null)vals.sil.qty=Math.max(1,Math.round(num(qty)));
+    const r=compute("sil",silResolved());return {net:Math.round(r.net*100)/100,qty:r.parts,vat:num(vals.sil.vat)};
+  }finally{vals=keep}
+}
+function addLine(l){quote.lines.push(l);save();renderLines();renderSheet()}
+function currentLine(){
+  return {prod:current||MODE_NAME[mode],qty:mode==="sil"?last.parts:1,unit:Math.round(last.net*100)/100,method:METHOD[mode],calc:mode==="sil"?clone(vals):null};
+}
+function renderSavedPick(){
+  const box=document.getElementById("qsaved");
+  if(!saved.length){box.innerHTML=`<p class="note" style="margin:0">Henüz kayıtlı hesap yok. Hesapları <b>Kayıtlı hesaplar</b> bölümünden kaydedin.</p>`;return}
+  box.innerHTML=saved.map((x,i)=>{const c=calcSaved(x);
+    return `<div><span style="min-width:0;overflow-wrap:anywhere">${esc(x.name)}<small>${c.qty} kalıp × ${tl(c.net)} (KDV hariç)</small></span><button type="button" data-qadd="${i}">+ Ekle</button></div>`}).join("");
+  box.querySelectorAll("[data-qadd]").forEach(b=>b.onclick=()=>{const x=saved[+b.dataset.qadd],c=calcSaved(x);
+    addLine({prod:x.name,qty:c.qty,unit:c.net,method:"Silikon kalıp",calc:clone(x.vals)});toast(`"${x.name}" teklife eklendi.`)});
+}
+function renderLines(){
+  const box=document.getElementById("qlines"), L=quote.lines;
+  if(!L.length){box.innerHTML=`<p class="note" style="margin:0">Teklifte ürün yok. Kayıtlı hesaplardan ekleyin.</p>`;return}
+  // eski satırları aynı adlı kayda bağla
+  L.forEach(l=>{if(!l.calc){const x=saved.find(s=>s.name===l.prod);if(x)l.calc=clone(x.vals)}});
+  box.innerHTML=L.map((l,i)=>`<div class="qline">
+     <div class="full"><label for="ql${i}p">Ürün ${i+1}</label><input id="ql${i}p" data-li="${i}" data-lf="prod" value="${esc(l.prod)}"></div>
+     <button type="button" class="xbtn" data-ldel="${i}" aria-label="Ürün ${i+1} sil" title="Satırı sil">×</button>
+     <div><label for="ql${i}q">Adet</label><input id="ql${i}q" type="number" min="1" step="1" data-li="${i}" data-lf="qty" value="${l.qty}"></div>
+     <div><label for="ql${i}u">Birim fiyat (₺)</label><input id="ql${i}u" type="number" min="0" step="0.01" data-li="${i}" data-lf="unit" value="${l.unit}"></div>
+     <div class="sub" id="ql${i}s">${l.calc?"Adet değişince fiyat yeniden hesaplanır · ":""}Tutar ${tl(num(l.unit)*Math.max(1,Math.round(num(l.qty))))}</div></div>`).join("");
+  box.querySelectorAll("[data-li]").forEach(inp=>inp.addEventListener("input",()=>{
+    const i=inp.dataset.li,l=L[+i],f=inp.dataset.lf;l[f]=f==="prod"?inp.value:num(inp.value);
+    if(f==="qty"&&l.calc&&num(l.qty)>=1){l.unit=calcVals(l.calc,l.qty).net;document.getElementById(`ql${i}u`).value=l.unit}
+    document.getElementById(`ql${i}s`).textContent=(l.calc?"Adet değişince fiyat yeniden hesaplanır · ":"")+"Tutar "+tl(num(l.unit)*Math.max(1,Math.round(num(l.qty))));save();renderSheet()}));
+  box.querySelectorAll("[data-ldel]").forEach(b=>b.onclick=()=>{L.splice(+b.dataset.ldel,1);save();renderLines();renderSheet()});
+}
+function openQuote(){
+  quote.no=newNo();
+  if(!quote.lines.length)quote.lines.push(currentLine());
+  document.querySelectorAll("[data-q]").forEach(el=>{
+    const k=el.dataset.q; if(el.type==="checkbox")el.checked=!!quote[k]; else el.value=quote[k];
+  });
+  document.getElementById("overlay").hidden=false;
+  document.getElementById("pdfNote").innerHTML=DESKTOP
+   ?"Açılan pencerede yazıcı olarak <b>PDF olarak kaydet</b> veya <b>Microsoft Print to PDF</b> seçin."
+   :"iPhone'da açılan yazdırma ekranında sağ üstteki <b>paylaş</b> simgesine basın, <b>Dosyalara Kaydet</b> ya da WhatsApp'ı seçin.";
+  renderSavedPick();renderLines();renderSheet();
+  document.getElementById("q-firm").focus();
+}
+document.getElementById("qAddCurrent").onclick=()=>addLine(currentLine());
+document.getElementById("qAddEmpty").onclick=()=>{addLine({prod:"",qty:1,unit:0,method:""});const n=document.getElementById(`ql${quote.lines.length-1}p`);if(n)n.focus()};
+{let armed=false;document.getElementById("qClear").onclick=e=>{
+  if(!armed){armed=true;e.target.textContent="Emin misiniz?";setTimeout(()=>{armed=false;e.target.textContent="Listeyi temizle"},3000);return}
+  armed=false;e.target.textContent="Listeyi temizle";quote.lines=[];save();renderLines();renderSheet()}}
+function renderSheet(){
+  const q=quote, rate=num(q.vat), d=today(), until=new Date(d.getTime()+num(q.valid)*864e5);
+  const rows=q.lines.map(l=>{const qty=Math.max(1,Math.round(num(l.qty))),unit=num(l.unit);return {l,qty,unit,tot:qty*unit}});
+  const sub=rows.reduce((a,r)=>a+r.tot,0), vat=sub*rate/100;
+  document.getElementById("sheet").innerHTML=`
+   <div class="sh-top">
+     <div><img class="sh-logo" src="${LOGO}" alt="Chiko Mall"><div class="sh-firm">${esc(q.firm)||"Firma adınız"}</div><div class="sh-firminfo">${esc(q.firminfo)}</div></div>
+     <div class="sh-title"><h3>FİYAT TEKLİFİ</h3>
+       <div class="sh-meta">No: ${esc(q.no)}<br>Tarih: ${fmtDate(d)}<br>Geçerlilik: ${fmtDate(until)}</div></div>
+   </div>
+   <div class="sh-to"><span>Sayın</span><b>${esc(q.cust)||"Müşteri adı"}</b></div>
+   <table class="sh-table">
+     <thead><tr><th></th><th style="width:46%">Ürün / hizmet</th><th class="n">Adet</th><th class="n">Birim fiyat</th><th class="n">Tutar</th></tr></thead>
+     <tbody>${rows.length?rows.map((r,i)=>`<tr><td class="i">${i+1}</td>
+       <td>${esc(r.l.prod)||"Ürün tanımı"}${q.method&&r.l.method?`<small>${esc(r.l.method)}</small>`:""}</td>
+       <td class="n">${r.qty.toLocaleString("tr-TR")}</td><td class="n">${tl(r.unit)}</td><td class="n">${tl(r.tot)}</td></tr>`).join("")
+       :`<tr><td></td><td colspan="4" style="color:var(--ink2)">Ürün eklenmedi</td></tr>`}</tbody>
+   </table>
+   <div class="sh-sum">
+     <div><span>Ara toplam</span><b>${tl(sub)}</b></div>
+     <div><span>KDV (%${rate})</span><b>${tl(vat)}</b></div>
+     <div class="g"><span>Genel toplam</span><b>${tl(sub+vat)}</b></div>
+   </div>
+   ${q.lead?`<div><b>Teslim süresi:</b> ${esc(q.lead)}</div>`:""}
+   ${q.notes?`<div class="sh-notes">${esc(q.notes)}</div>`:""}
+   <div class="sh-foot"><div>Bu teklif ${fmtDate(until)} tarihine kadar geçerlidir.</div>
+     <div class="sh-sign">${esc(q.firm)}<div></div>Kaşe / imza</div></div>`;
+}
+document.querySelectorAll("[data-q]").forEach(el=>el.addEventListener("input",()=>{
+  quote[el.dataset.q]=el.type==="checkbox"?el.checked:el.value; save(); renderSheet();
+}));
+document.getElementById("q-method").addEventListener("change",e=>{quote.method=e.target.checked;save();renderSheet()});
+document.getElementById("openQuote").onclick=openQuote;
+document.getElementById("closeQuote").onclick=()=>{document.getElementById("overlay").hidden=true};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("overlay").hidden=true});
+document.getElementById("savePdf").onclick=()=>{
+  const old=document.title;document.title=`Teklif ${quote.no}${quote.cust?" - "+quote.cust:""}`;
+  window.print();setTimeout(()=>document.title=old,1000);
+};
+
+function toast(t){const e=document.getElementById("toast");e.textContent=t;setTimeout(()=>e.textContent="",2200)}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{mode=b.dataset.m;save();build()});
+document.getElementById("copy").onclick=()=>{
+  const done=ok=>toast(ok?"Özet panoya kopyalandı.":"Kopyalanamadı; değerleri fişten okuyabilirsiniz.");
+  const fallback=()=>{const t=document.createElement("textarea");t.value=summary;document.body.appendChild(t);t.select();
+    let ok=false;try{ok=document.execCommand("copy")}catch(e){}t.remove();done(ok)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(summary).then(()=>done(true),fallback);else fallback();
+};
+let armed=false;
+document.getElementById("reset").onclick=e=>{
+  if(!armed){armed=true;e.target.textContent="Emin misiniz? Tekrar basın";setTimeout(()=>{armed=false;e.target.textContent="Örnek değerlere dön"},3000);return}
+  armed=false;e.target.textContent="Örnek değerlere dön";vals[mode]=defaults(mode);if(MCFG[mode]){vals[mode].models=JSON.parse(JSON.stringify(MCFG[mode].ex));syncModels(mode)}save();build();toast("Örnek değerler yüklendi.");
+};
+/* ---------- Kayıtlı hesaplar ---------- */
+const clone=o=>JSON.parse(JSON.stringify(o));
+function silPrice(){const r=compute("sil",silResolved());return r.gross}
+function updateCurrent(){
+  document.getElementById("savedCount").textContent=saved.length;
+  document.getElementById("currentCalc").innerHTML=current?`Açık hesap: <b>${esc(current)}</b>`:"";
+}
+function stoast(t){const e=document.getElementById("stoast");e.textContent=t;setTimeout(()=>e.textContent="",2600)}
+function renderSaved(){
+  const L=document.getElementById("slist");
+  if(!saved.length){L.innerHTML=`<div class="sempty">Henüz kayıtlı hesap yok. Yukarıya bir ad yazıp <b>Şu anki hesabı kaydet</b>'e basın.</div>`;updateCurrent();return}
+  L.innerHTML=saved.map((x,i)=>{
+    const d=new Date(x.date), q=Math.max(1,Math.round(num(x.vals.sil&&x.vals.sil.qty)||1));
+    return `<div class="sitem${x.name===current?" on":""}"><div style="min-width:0"><div class="nm">${esc(x.name)}</div>
+      <div class="mt">${d.toLocaleDateString("tr-TR")} ${d.toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"})} · ${q} kalıp · kalıp başı ${tl(x.price||0)}</div></div>
+      <div class="ac"><button class="open" data-open="${i}">Aç</button><button data-over="${i}">Güncelle</button><button class="danger" data-delc="${i}">Sil</button></div></div>`}).join("");
+  L.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{const x=saved[+b.dataset.open];
+    vals=clone(x.vals);MODES.forEach(m=>vals[m]=Object.assign(defaults(m),vals[m]||{}));
+    Object.keys(MCFG).forEach(m=>{if(!Array.isArray(vals[m].models))vals[m].models=[{name:"Model 1",g:vals[m][MCFG[m].tot],h:vals[m].hours}];syncModels(m)});
+    current=x.name;mode=x.mode||mode;save();build();updateCurrent();document.getElementById("savedOverlay").hidden=true;toast(`"${x.name}" açıldı.`)});
+  L.querySelectorAll("[data-over]").forEach(b=>{let armed=false;b.onclick=()=>{
+    if(!armed){armed=true;b.textContent="Emin misiniz?";setTimeout(()=>{armed=false;b.textContent="Güncelle"},3000);return}
+    const x=saved[+b.dataset.over];x.vals=clone(vals);x.mode=mode;x.date=Date.now();x.price=silPrice();current=x.name;save();renderSaved();stoast(`"${x.name}" şu anki değerlerle güncellendi.`)}});
+  L.querySelectorAll("[data-delc]").forEach(b=>{let armed=false;b.onclick=()=>{
+    if(!armed){armed=true;b.textContent="Silinsin mi?";setTimeout(()=>{armed=false;b.textContent="Sil"},3000);return}
+    const x=saved.splice(+b.dataset.delc,1)[0];if(x&&x.name===current)current="";save();renderSaved();stoast(`"${x.name}" silindi.`)}});
+  updateCurrent();
+}
+document.getElementById("openSaved").onclick=()=>{renderSaved();document.getElementById("saveName").value=current||"";document.getElementById("savedOverlay").hidden=false;document.getElementById("saveName").focus()};
+document.getElementById("closeSaved").onclick=()=>{document.getElementById("savedOverlay").hidden=true};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("savedOverlay").hidden=true});
+document.getElementById("saveName").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("saveCalc").click()});
+/* ---------- Yedek ---------- */
+function backupText(){return JSON.stringify({chikoKalipYedek:1,tarih:new Date().toISOString(),mode,vals,quote,saved,lib,current})}
+function restore(txt){
+  let b;try{b=JSON.parse(String(txt).trim())}catch(e){stoast("Yedek okunamadı. Metnin tamamını yapıştırdığınızdan emin olun.");return}
+  if(!b||!b.chikoKalipYedek||!b.vals){stoast("Bu bir Kalıp Hesaplama yedeği değil.");return}
+  const before=saved.length;
+  (b.saved||[]).forEach(x=>{const i=saved.findIndex(y=>y.name===x.name);if(i>=0)saved[i]=x;else saved.push(x)});
+  Object.keys(b.lib||{}).forEach(m=>{lib[m]=Object.assign({},lib[m]||{},b.lib[m])});
+  vals=b.vals;MODES.forEach(m=>vals[m]=Object.assign(defaults(m),vals[m]||{}));
+  Object.keys(MCFG).forEach(m=>{if(!Array.isArray(vals[m].models))vals[m].models=[{name:"Model 1",g:vals[m][MCFG[m].tot],h:vals[m].hours}];syncModels(m)});
+  if(b.quote){["firm","firminfo","notes","valid","vat","method"].forEach(k=>{if(b.quote[k]!=null)quote[k]=b.quote[k]})}
+  current=b.current||"";mode=MODES.includes(b.mode)?b.mode:mode;
+  save();build();renderSaved();
+  stoast(`Yedek yüklendi: ${saved.length-before} yeni, toplam ${saved.length} kayıtlı hesap.`);
+}
+document.getElementById("bkDown").onclick=()=>{
+  const d=new Date(),name=`kalip-hesap-yedek-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}.json`;
+  try{const url=URL.createObjectURL(new Blob([backupText()],{type:"application/json"}));
+    const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);stoast("Yedek dosyası indirildi: "+name)}
+  catch(e){stoast("Dosya indirilemedi; 'Yedeği metin olarak kopyala'yı kullanın.")}};
+document.getElementById("bkCopy").onclick=()=>{
+  const t=backupText(),ta=document.getElementById("bkText");
+  const ok=()=>stoast("Yedek metni kopyalandı. Yeni adreste bu kutuya yapıştırın.");
+  const fb=()=>{ta.value=t;ta.focus();ta.select();let r=false;try{r=document.execCommand("copy")}catch(e){}stoast(r?"Yedek metni kopyalandı.":"Metin kutuya yazıldı; seçip kopyalayın.")};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb()};
+document.getElementById("bkPick").onclick=()=>document.getElementById("bkFile").click();
+document.getElementById("bkFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>restore(r.result);r.readAsText(f);e.target.value=""};
+document.getElementById("bkLoadText").onclick=()=>{const t=document.getElementById("bkText").value;if(!t.trim()){stoast("Önce yedek metnini kutuya yapıştırın.");return}restore(t)};
+
+document.getElementById("saveCalc").onclick=()=>{
+  const name=document.getElementById("saveName").value.trim();
+  if(!name){stoast("Kaydetmek için bir hesap adı yazın.");document.getElementById("saveName").focus();return}
+  const ex=saved.find(x=>x.name.toLocaleLowerCase("tr-TR")===name.toLocaleLowerCase("tr-TR"));
+  const rec={name,date:Date.now(),mode,vals:clone(vals),price:silPrice()};
+  if(ex)Object.assign(ex,rec);else saved.unshift(rec);
+  current=name;save();renderSaved();stoast(ex?`"${name}" güncellendi.`:`"${name}" kaydedildi.`)};
+
+loadAll().then(()=>{build();updateCurrent()});
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
