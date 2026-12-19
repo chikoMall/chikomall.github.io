@@ -1,9 +1,9 @@
 {
- "version": "1.10.30",
- "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.30.exe",
- "sha256": "d8698e77da90b2e205cbc379487252b1c0800f35068ce3ac7b76700e5ef39f95",
- "size": 5920368,
+ "version": "1.10.31",
+ "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.31.exe",
+ "sha256": "cb5e0e9918261a478ff83008cfa13ad3e4b2b373b082e508cbc14c1b85662543",
+ "size": 5919782,
  "date": "2026-12-19",
- "notes": "Chiko Molds 1.10.30\n• Yeni: 3MF dosyalarını açabilirsiniz (Aç, sürükle-bırak, toplu üretim)",
- "notes_en": "Chiko Molds 1.10.30"
+ "notes": "Chiko Molds 1.10.31\n• Yuva toleransı eksi girilebiliyor (zımparalanan master için sıkı yuva)",
+ "notes_en": "Chiko Molds 1.10.31"
 }
