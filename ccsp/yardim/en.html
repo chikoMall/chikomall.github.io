@@ -104,6 +104,7 @@ img{max-width:340px;border-radius:8px;border:1px solid #dde1ea;float:right;margi
 <li>Automatic backup can be turned off in <strong>Tools → Settings</strong>.</li>
 </ul>
 <h2 id="history">History and model tree</h2>
+<p><strong>Place at origin:</strong> an opened STL / OBJ / STEP model is placed at the origin automatically (centred in XY, bottom at Z = 0). It shows in the history as <strong>Place at origin</strong>; suppress it to return the model to its original file position. Files opened together (an assembly) get one common shift, so their relative positions are kept. Turn it off in Settings → <em>Place imported model at origin</em>.</p>
 <p>Each part keeps its operations in order: Import, Move-1, Extrude-1, Auto repair-1… Click an operation and change its value; later operations recompute. Right-click → <strong>Suppress</strong> disables an operation temporarily; <strong>Delete</strong> removes it. An operation that cannot be computed is marked with a red ⚠ and suppressed; the rest of the chain keeps working. <strong>Ctrl+Z / Ctrl+Y</strong> undo / redo.</p>
 <h2 id="mesh">Mesh tab – analysis and repair</h2>
 <p><img alt="Mesh analysis" src="../ipuclari/analyze.gif" /></p>
@@ -124,12 +125,14 @@ img{max-width:340px;border-radius:8px;border:1px solid #dde1ea;float:right;margi
 <h2 id="sketch">Sketch tab</h2>
 <p><img alt="Sketch" src="../ipuclari/skline.gif" /></p>
 <ul>
-<li><strong>Sketch:</strong> pick the Top / Front / Right plane, a reference plane or a flat model face; the camera turns normal to it.</li>
-<li><strong>Tools:</strong> Line (L), Rectangle (R), Circle (C), Arc (A), Ellipse (E), Polygon (P), Spline (S), Point (N), Offset (O), Trim (T), Construction.</li>
-<li><strong>Smart dimension (D):</strong> line → length, circle → diameter, arc → radius, two points → distance, two lines → angle. Double-click a dimension to change it; expressions such as <code>=Diameter/2</code> are allowed (shown with Σ).</li>
-<li><strong>Relations:</strong> horizontal, vertical, parallel, perpendicular, equal, collinear, tangent, concentric, coincident, on entity, midpoint, symmetric, fix.</li>
-<li><strong>Colors:</strong> blue under-defined, black fully defined, red over-defined, dashed orange construction.</li>
+<li><strong>Sketch:</strong> as in SolidWorks, click a face on the model (it is outlined in blue) and press <strong>Sketch</strong>; the sketch opens on that face. <strong>Double-clicking</strong> a face does the same. The Top / Front / Right plane or a reference plane can also be chosen; the camera turns normal to it.</li>
+<li><strong>Convert entities (U):</strong> in a sketch started on a face, copies that face's outer edge and holes into the sketch as lines, arcs and circles. Then click other faces to add theirs; slanted or perpendicular faces are projected onto the sketch plane, lines already in the sketch are not added twice.</li>
 </ul>
+<p><img alt="Convert entities" src="../ipuclari/skconvert.gif" />
+- <strong>Tools:</strong> Line (L), Rectangle (R), Circle (C), Arc (A), Ellipse (E), Polygon (P), Spline (S), Point (N), Offset (O), Trim (T), Construction.
+- <strong>Smart dimension (D):</strong> line → length, circle → diameter, arc → radius, two points → distance, two lines → angle. Double-click a dimension to change it; expressions such as <code>=Diameter/2</code> are allowed (shown with Σ).
+- <strong>Relations:</strong> horizontal, vertical, parallel, perpendicular, equal, collinear, tangent, concentric, coincident, on entity, midpoint, symmetric, fix.
+- <strong>Colors:</strong> blue under-defined, black fully defined, red over-defined, dashed orange construction.</p>
 <h2 id="features">Features tab – solid modeling</h2>
 <p><img alt="Extrude" src="../ipuclari/c-extrude.gif" /></p>
 <p>The workflow matches SolidWorks: draw a sketch → pick a command in the Features tab → choose the sketch and values in the panel (orange preview) → <strong>Apply</strong>.</p>

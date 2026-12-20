@@ -104,6 +104,7 @@ img{max-width:340px;border-radius:8px;border:1px solid #dde1ea;float:right;margi
 <li>Otomatik yedek <strong>Araçlar → Ayarlar</strong>'dan kapatılabilir.</li>
 </ul>
 <h2 id="gecmis">İşlem geçmişi ve model ağacı</h2>
+<p><strong>Orijine yerleştirme:</strong> Açılan STL / OBJ / STEP modeli otomatik olarak orijine konur (XY ortada, taban Z = 0). Geçmişte <strong>Orijine yerleştir</strong> adımı olarak görünür; bastırırsanız model dosyadaki özgün konumuna döner. Birlikte seçilip açılan dosyalar (montaj) ortak kaydırılır, birbirine göre konumları korunur. Ayarlar → <em>İçe aktarılan modeli orijine yerleştir</em> ile kapatılabilir.</p>
 <p>Her parçanın altında yapılan işlemler sırayla tutulur: İçe aktar, Taşı-1, Ekstrüzyon-1, Otomatik onar-1… Bir işleme tıklayıp değerini değiştirdiğinizde sonraki işlemler yeniden hesaplanır. Sağ tık → <strong>Bastır</strong> işlemi geçici olarak devre dışı bırakır; <strong>Sil</strong> kaldırır. Hesaplanamayan bir işlem kırmızı ⚠ ile işaretlenip bastırılır, zincirin kalanı çalışmaya devam eder. <strong>Ctrl+Z / Ctrl+Y</strong> geri al / ileri al.</p>
 <h2 id="mesh">Mesh sekmesi – analiz ve onarım</h2>
 <p><img alt="Mesh analizi" src="../ipuclari/analyze.gif" /></p>
@@ -124,12 +125,14 @@ img{max-width:340px;border-radius:8px;border:1px solid #dde1ea;float:right;margi
 <h2 id="eskiz">Eskiz sekmesi</h2>
 <p><img alt="Eskiz" src="../ipuclari/skline.gif" /></p>
 <ul>
-<li><strong>Eskiz çiz:</strong> Üst / Ön / Sağ düzlem, referans düzlem ya da modeldeki düz bir yüz seçilir; kamera düzleme dik döner.</li>
-<li><strong>Araçlar:</strong> Çizgi (L), Dikdörtgen (R), Daire (C), Yay (A), Elips (E), Çokgen (P), Spline (S), Nokta (N), Ofset (O), Buda (T), Yapı çizgisi.</li>
-<li><strong>Akıllı ölçü (D):</strong> çizgi → uzunluk, daire → çap, yay → yarıçap, iki nokta → mesafe, iki çizgi → açı. Ölçüye çift tıklayıp değiştirin; <code>=Çap/2</code> gibi ifade de yazılabilir (Σ işaretli olur).</li>
-<li><strong>İlişkiler:</strong> yatay, dikey, paralel, dik, eşit, eşdoğrusal, teğet, eş merkezli, çakışık, üzerinde, orta nokta, simetrik, sabitle.</li>
-<li><strong>Renkler:</strong> mavi eksik tanımlı, siyah tam tanımlı, kırmızı çelişkili, turuncu kesikli yapı çizgisi.</li>
+<li><strong>Eskiz çiz:</strong> SolidWorks'teki gibi modelde bir yüze tıklayın (yüz mavi kenarla vurgulanır) ve <strong>Eskiz çiz</strong>'e basın; eskiz doğrudan o yüzde açılır. Yüze <strong>çift tıklamak</strong> da aynı işi yapar. Üst / Ön / Sağ düzlem ya da referans düzlem de seçilebilir; kamera düzleme dik döner.</li>
+<li><strong>Objeleri dönüştür (U):</strong> Yüzden açılan eskizde o yüzün dış hattını ve deliklerini çizgi, yay ve daire olarak eskize çizer. Ardından başka yüzlere tıklayarak onların hatlarını da ekleyebilirsiniz; eğik ya da dik yüzler eskiz düzlemine izdüşürülür, eskizde zaten olan çizgiler tekrar eklenmez.</li>
 </ul>
+<p><img alt="Objeleri dönüştür" src="../ipuclari/skconvert.gif" />
+- <strong>Araçlar:</strong> Çizgi (L), Dikdörtgen (R), Daire (C), Yay (A), Elips (E), Çokgen (P), Spline (S), Nokta (N), Ofset (O), Objeleri dönüştür (U), Buda (T), Yapı çizgisi.
+- <strong>Akıllı ölçü (D):</strong> çizgi → uzunluk, daire → çap, yay → yarıçap, iki nokta → mesafe, iki çizgi → açı. Ölçüye çift tıklayıp değiştirin; <code>=Çap/2</code> gibi ifade de yazılabilir (Σ işaretli olur).
+- <strong>İlişkiler:</strong> yatay, dikey, paralel, dik, eşit, eşdoğrusal, teğet, eş merkezli, çakışık, üzerinde, orta nokta, simetrik, sabitle.
+- <strong>Renkler:</strong> mavi eksik tanımlı, siyah tam tanımlı, kırmızı çelişkili, turuncu kesikli yapı çizgisi.</p>
 <h2 id="ozellikler">Özellikler sekmesi – katı modelleme</h2>
 <p><img alt="Ekstrüzyon" src="../ipuclari/c-extrude.gif" /></p>
 <p>Çalışma sırası SolidWorks'teki gibidir: Eskiz çizin → Özellikler sekmesinde komut seçin → panelde eskizi ve değerleri girin (turuncu önizleme) → <strong>Uygula</strong>.</p>

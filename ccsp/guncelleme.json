@@ -1,9 +1,9 @@
 {
- "version": "1.0.0",
- "url": "https://chikomallmold.pages.dev/ccsp/indir/ChikoCADStudioPro-Kurulum-1.0.0.exe",
- "sha256": "8019368c06fe28bd553c710afd9865d8fc27cec58dd63192c3637edaaa84292f",
- "size": 22108816,
- "date": "2026-12-09",
- "notes": "Chiko CAD Studio Pro 1.0.0 – ticari sürüm\n• Üyelik ve lisans (Chiko Molds ile ortak hesap)\n• Otomatik yedek ve çökme kurtarma\n• Otomatik güncelleme ve hata raporlama\n• Türkçe / İngilizce kullanım kılavuzu ve eğitim videoları",
- "notes_en": "Chiko CAD Studio Pro 1.0.0 – commercial release\n• Account and license (shared with Chiko Molds)\n• Automatic backup and crash recovery\n• Automatic updates and error reporting\n• Turkish / English user guide and training videos"
+ "version": "1.0.3",
+ "url": "https://chikomall.github.io/ccsp/indir/ChikoCADStudioPro-Kurulum-1.0.3.exe",
+ "sha256": "d456412be77ce03279b28d0d9e86853f5276c7b659be49bd3f46774d32e0f3c6",
+ "size": 22234053,
+ "date": "2026-12-20",
+ "notes": "Chiko CAD Studio Pro 1.0.3\n• Lisans sunucusu Supabase'e taşındı (Türkiye'den giriş sorunu giderildi)\n• İçe aktarılan model orijine yerleşir\n• Yüze tıklayıp eskiz, Objeleri dönüştür\n• Yüzey desenlerinde tırtıklı kenar düzeltildi",
+ "notes_en": "Chiko CAD Studio Pro 1.0.3\n• License server moved to Supabase\n• Imported models are placed at the origin\n• Sketch on a clicked face, Convert entities\n• Jagged surface textures fixed"
 }
