@@ -1,9 +1,9 @@
 {
- "version": "1.0.3",
- "url": "https://chikomall.github.io/ccsp/indir/ChikoCADStudioPro-Kurulum-1.0.3.exe",
- "sha256": "d456412be77ce03279b28d0d9e86853f5276c7b659be49bd3f46774d32e0f3c6",
- "size": 22234053,
+ "version": "1.1.0",
+ "url": "https://chikomall.github.io/ccsp/indir/ChikoCADStudioPro-Kurulum-1.1.0.exe",
+ "sha256": "20daf87e835672d62641f9818043c97bd0446b0f45251d493b1b691641d36dda",
+ "size": 22779160,
  "date": "2026-12-20",
- "notes": "Chiko CAD Studio Pro 1.0.3\n• Lisans sunucusu Supabase'e taşındı (Türkiye'den giriş sorunu giderildi)\n• İçe aktarılan model orijine yerleşir\n• Yüze tıklayıp eskiz, Objeleri dönüştür\n• Yüzey desenlerinde tırtıklı kenar düzeltildi",
- "notes_en": "Chiko CAD Studio Pro 1.0.3\n• License server moved to Supabase\n• Imported models are placed at the origin\n• Sketch on a clicked face, Convert entities\n• Jagged surface textures fixed"
+ "notes": "Chiko CAD Studio Pro 1.1.0\n• M1–M36 cıvata, somun, vida ve pul\n• Birleştirmeyi ayır\n• Çizerken ölçü ve Değiştir kutusu (SolidWorks gibi)\n• Ekstrüzyonda sürüklenebilir yön oku ve cetvel\n• Ofsette tıklayarak seçim; Unsurlar / Çizim adları",
+ "notes_en": "Chiko CAD Studio Pro 1.1.0\n• M1–M36 bolts, nuts, screws and washers\n• Split union\n• Dimensions while sketching with Modify box\n• Draggable extrude arrow with ruler\n• Click-to-select offset"
 }

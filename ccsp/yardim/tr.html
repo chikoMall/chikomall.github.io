@@ -23,8 +23,8 @@ img{max-width:340px;border-radius:8px;border:1px solid #dde1ea;float:right;margi
 <li><a href="#gecmis">İşlem geçmişi ve model ağacı</a></li>
 <li><a href="#mesh">Mesh sekmesi – analiz ve onarım</a></li>
 <li><a href="#modelleme">Modelleme sekmesi – katı işlemler</a></li>
-<li><a href="#eskiz">Eskiz sekmesi</a></li>
-<li><a href="#ozellikler">Özellikler sekmesi – katı modelleme</a></li>
+<li><a href="#çizim">Çizim sekmesi</a></li>
+<li><a href="#ozellikler">Unsurlar sekmesi – katı modelleme</a></li>
 <li><a href="#yuzey">Yüzey sekmesi – STL yüzey düzenleme</a></li>
 <li><a href="#donustur">Dönüştür sekmesi – STL'den CAD'e</a></li>
 <li><a href="#parametrik">Parametrik sekmesi</a></li>
@@ -54,8 +54,8 @@ img{max-width:340px;border-radius:8px;border:1px solid #dde1ea;float:right;margi
 <h3 id="arayuz">Arayüz</h3>
 <ul>
 <li><strong>Üst çubuk:</strong> menüler (Dosya, Düzenle, Görünüm, Araçlar, Yardım), açık dosya adı, lisans etiketi, dil (TR / EN) ve tema düğmeleri.</li>
-<li><strong>Şerit:</strong> Modelleme, Eskiz, Özellikler, Mesh, Yüzey, Dönüştür, Parametrik, Analiz, Üretim sekmeleri.</li>
-<li><strong>Model ağacı (sol üst):</strong> düzlemler, eskizler, parçalar ve her parçanın işlem geçmişi.</li>
+<li><strong>Şerit:</strong> Modelleme, Çizim, Unsurlar, Mesh, Yüzey, Dönüştür, Parametrik, Analiz, Üretim sekmeleri.</li>
+<li><strong>Model ağacı (sol üst):</strong> düzlemler, çizimler, parçalar ve her parçanın işlem geçmişi.</li>
 <li><strong>Özellik paneli (sol alt):</strong> seçili komutun ayarları ve sonuçları.</li>
 <li><strong>Görünüm:</strong> sol sürükle döndür, orta / sağ sürükle kaydır, tekerlek imlece doğru yakınlaştır. Sağ üstteki küçük çubukta sığdır, görünüm yönleri, görüntü biçimi ve ızgara.</li>
 <li><strong>Durum çubuğu:</strong> işlem durumu, son yedek saati, üçgen sayısı, birim (mm), kamera türü.</li>
@@ -84,7 +84,7 @@ img{max-width:340px;border-radius:8px;border:1px solid #dde1ea;float:right;margi
 </tr>
 <tr>
 <td>Kaydetme</td>
-<td>Proje (.ccsp): modeller, eskizler, işlem geçmişi, değişkenler, konfigürasyonlar tek dosyada</td>
+<td>Proje (.ccsp): modeller, çizimler, işlem geçmişi, değişkenler, konfigürasyonlar tek dosyada</td>
 </tr>
 <tr>
 <td>Dışa aktarma</td>
@@ -119,25 +119,31 @@ img{max-width:340px;border-radius:8px;border:1px solid #dde1ea;float:right;margi
 <ul>
 <li><strong>Temel şekil:</strong> kutu, silindir, koni, küre, prizma, boru. Ağaçtaki "İçe aktar" satırından ölçüler sonradan değiştirilebilir.</li>
 <li><strong>Birleştir / Çıkar / Kesiştir:</strong> Ctrl + tık ile en az iki parça seçin; ilk seçilen hedeftir.</li>
-<li><strong>Kes / Böl:</strong> X / Y / Z ya da referans düzlemle, konum ve eğim açısıyla. Kes bir tarafı siler, Böl iki parça yapar; kesim yüzü kapatılır.</li>
-<li><strong>Aynala</strong>, <strong>Delik aç</strong>, <strong>Doğrusal / Dairesel çoğaltma</strong>, <strong>Yüzeyi yatır (L)</strong>, <strong>Hizala</strong>, <strong>Düzlem</strong>.</li>
+<li><strong>Birleştirmeyi ayır:</strong> Birleştir ile tek gövde yapılmış parçayı istediğiniz zaman yeniden ayrı nesnelere böler; birleştirilen parçalar eski adları ve konumlarıyla geri gelir. Belirli bir birleştirmeyi ayırmak için geçmişte ona sağ tıklayın.</li>
+<li><strong>Bağlantı elemanları (Cıvata, Somun, Vida, Pul):</strong> M1–M36 arası. Ölçüyü seçince ISO değerleri gelir; boy (L), diş boyu (b), diş adımı ve baş ölçülerini kendiniz yazabilirsiniz. Diş gerçek helis olarak modellenir. Vida tipleri: imbus, havşa, mercimek, yuvarlak başlı ve ağaç vidası; yuva: imbus, yıldız, düz. <strong>Baskı boşluğu</strong> basılacak cıvata–somun çiftinin birbirine geçmesi için diş boşluğu verir (reçinede 0,1–0,15 mm, FDM'de 0,2–0,3 mm). Cıvatada "Uygun somunu da ekle" ile somun yanına konur. Oluşturulan elemanın ölçüleri geçmişte ilk adıma tıklayıp değiştirilebilir.</li>
 </ul>
-<h2 id="eskiz">Eskiz sekmesi</h2>
-<p><img alt="Eskiz" src="../ipuclari/skline.gif" /></p>
+<p><img alt="Cıvata" src="../ipuclari/f-bolt.gif" />
+- <strong>Kes / Böl:</strong> X / Y / Z ya da referans düzlemle, konum ve eğim açısıyla. Kes bir tarafı siler, Böl iki parça yapar; kesim yüzü kapatılır.
+- <strong>Aynala</strong>, <strong>Delik aç</strong>, <strong>Doğrusal / Dairesel çoğaltma</strong>, <strong>Yüzeyi yatır (L)</strong>, <strong>Hizala</strong>, <strong>Düzlem</strong>.</p>
+<h2 id="çizim">Çizim sekmesi</h2>
+<p><img alt="Çizim" src="../ipuclari/skline.gif" /></p>
 <ul>
-<li><strong>Eskiz çiz:</strong> SolidWorks'teki gibi modelde bir yüze tıklayın (yüz mavi kenarla vurgulanır) ve <strong>Eskiz çiz</strong>'e basın; eskiz doğrudan o yüzde açılır. Yüze <strong>çift tıklamak</strong> da aynı işi yapar. Üst / Ön / Sağ düzlem ya da referans düzlem de seçilebilir; kamera düzleme dik döner.</li>
-<li><strong>Objeleri dönüştür (U):</strong> Yüzden açılan eskizde o yüzün dış hattını ve deliklerini çizgi, yay ve daire olarak eskize çizer. Ardından başka yüzlere tıklayarak onların hatlarını da ekleyebilirsiniz; eğik ya da dik yüzler eskiz düzlemine izdüşürülür, eskizde zaten olan çizgiler tekrar eklenmez.</li>
+<li><strong>Çizim:</strong> SolidWorks'teki gibi modelde bir yüze tıklayın (yüz mavi kenarla vurgulanır) ve <strong>Çizim</strong>'e basın; çizim doğrudan o yüzde açılır. Yüze <strong>çift tıklamak</strong> da aynı işi yapar. Üst / Ön / Sağ düzlem ya da referans düzlem de seçilebilir; kamera düzleme dik döner.</li>
+<li><strong>Objeleri dönüştür (U):</strong> Yüzden açılan çizimde o yüzün dış hattını ve deliklerini çizgi, yay ve daire olarak çizime çizer. Ardından başka yüzlere tıklayarak onların hatlarını da ekleyebilirsiniz; eğik ya da dik yüzler çizim düzlemine izdüşürülür, çizimde zaten olan çizgiler tekrar eklenmez.</li>
 </ul>
 <p><img alt="Objeleri dönüştür" src="../ipuclari/skconvert.gif" />
 - <strong>Araçlar:</strong> Çizgi (L), Dikdörtgen (R), Daire (C), Yay (A), Elips (E), Çokgen (P), Spline (S), Nokta (N), Ofset (O), Objeleri dönüştür (U), Buda (T), Yapı çizgisi.
+- <strong>Çizerken ölçü:</strong> SolidWorks'teki gibi daire çizince çapı, dikdörtgen çizince eni ve boyu, yay çizince yarıçapı doğrudan şeklin üzerinde ölçü olarak çıkar ve <strong>Değiştir</strong> kutusu açılır: değeri yazıp Enter (✓) deyin, Esc (✕) ile olduğu gibi bırakın. Kutudaki oklarla ya da fare tekerleğiyle değer adım adım değişir ve şekil anında güncellenir. Çizgilerin boyu da ölçü olarak eklenir. İstemezseniz çizim panelinde "Çizerken ölçü ekle" kutusunu kapatın.
+- <strong>Ofset (O):</strong> Ofsetlenecek çizgiye, yaya ya da daireye doğrudan tıklayın; uç uca bağlı zincir birlikte seçilir (tekrar tıklamak seçimi kaldırır). Kesikli önizlemeye bakın, mesafeyi yazın, gerekirse Yönü çevir deyin, Uygula ya da Enter.
 - <strong>Akıllı ölçü (D):</strong> çizgi → uzunluk, daire → çap, yay → yarıçap, iki nokta → mesafe, iki çizgi → açı. Ölçüye çift tıklayıp değiştirin; <code>=Çap/2</code> gibi ifade de yazılabilir (Σ işaretli olur).
 - <strong>İlişkiler:</strong> yatay, dikey, paralel, dik, eşit, eşdoğrusal, teğet, eş merkezli, çakışık, üzerinde, orta nokta, simetrik, sabitle.
 - <strong>Renkler:</strong> mavi eksik tanımlı, siyah tam tanımlı, kırmızı çelişkili, turuncu kesikli yapı çizgisi.</p>
-<h2 id="ozellikler">Özellikler sekmesi – katı modelleme</h2>
+<h2 id="ozellikler">Unsurlar sekmesi – katı modelleme</h2>
 <p><img alt="Ekstrüzyon" src="../ipuclari/c-extrude.gif" /></p>
-<p>Çalışma sırası SolidWorks'teki gibidir: Eskiz çizin → Özellikler sekmesinde komut seçin → panelde eskizi ve değerleri girin (turuncu önizleme) → <strong>Uygula</strong>.</p>
+<p>Çalışma sırası SolidWorks'teki gibidir: Çizimin → Unsurlar sekmesinde komut seçin → panelde çizimi ve değerleri girin (turuncu önizleme) → <strong>Uygula</strong>.</p>
 <ul>
-<li><strong>Ekstrüzyon</strong>, <strong>Döndürme</strong> (vazo, saksı, kase), <strong>Süpürme</strong>, <strong>Loft</strong>, <strong>Ekstrüzyon kes / Döndürerek kes</strong>.</li>
+<li><strong>Ekstrüzyon:</strong> büyük mor ok ekstrüzyonun yönünü gösterir. Okun ucundan tutup sürükleyin: yanında cetvel çıkar, derinlik milimetre adımlarla değişir (Shift ile 0,1 mm). Oku tabanın öbür tarafına çekmek ya da alttaki küçük gri oka tıklamak yönü çevirir.</li>
+<li><strong>Döndürme</strong> (vazo, saksı, kase), <strong>Süpürme</strong>, <strong>Loft</strong>, <strong>Ekstrüzyon kes / Döndürerek kes</strong>.</li>
 <li><strong>Köşe yuvarlat / Pah:</strong> kenarlara tıklayın ya da "Tüm kenarlar". <strong>Kabuk:</strong> açık kalacak yüze tıklayın. <strong>Çıkış açısı</strong>, <strong>Nervür</strong>.</li>
 <li><strong>Delik sihirbazı:</strong> Düz, Havşa düz, Havşa, Kılavuz; ISO M2–M12 ya da özel çap.</li>
 <li><strong>STEP aç / kaydet:</strong> katı gövdeler SolidWorks'te gerçek yüzeyleriyle açılır.</li>
@@ -156,7 +162,7 @@ img{max-width:340px;border-radius:8px;border:1px solid #dde1ea;float:right;margi
 <ul>
 <li><strong>Yüzey tanıma:</strong> üçgenler düz, silindir, koni, küre ve serbest yüzlere ayrılır.</li>
 <li><strong>Delik tespiti:</strong> çap, derinlik, havşa ölçüleri ve en yakın ISO karşılığı.</li>
-<li><strong>Kesitten eskiz:</strong> kesit otomatik olarak doğru, yay, daire ve spline'dan oluşan düzenlenebilir eskize çevrilir.</li>
+<li><strong>Kesitten çizim:</strong> kesit otomatik olarak doğru, yay, daire ve spline'dan oluşan düzenlenebilir çizime çevrilir.</li>
 <li><strong>Katıya / STEP'e dönüştür:</strong> katmanlı ekstrüzyon, döndürme + delikler ya da yüzeyli katı. Rapor: yöntem, hacim farkı, sapma.</li>
 </ul>
 <h2 id="parametrik">Parametrik sekmesi</h2>
@@ -246,7 +252,7 @@ img{max-width:340px;border-radius:8px;border:1px solid #dde1ea;float:right;margi
 <p><strong>Yardım → Eğitim videoları</strong> menüsünden açılır (internet gerekir); kurulum paketindeki <strong>Egitim-Videolari</strong> klasöründe de bulunur.</p>
 <ol>
 <li>Arayüz, dosya açma, görünüm ve ölçme</li>
-<li>Eskiz, kısıtlar ve ekstrüzyon</li>
+<li>Çizim, kısıtlar ve ekstrüzyon</li>
 <li>STL onarım, yüzey düzenleme ve kesme</li>
 <li>Parametrik saksı: denklemler ve konfigürasyonlar</li>
 <li>Baskı hazırlığı: kalınlık, tahliye, pimli bölme, 3MF</li>

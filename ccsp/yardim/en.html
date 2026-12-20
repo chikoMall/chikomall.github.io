@@ -119,6 +119,8 @@ img{max-width:340px;border-radius:8px;border:1px solid #dde1ea;float:right;margi
 <ul>
 <li><strong>Primitive:</strong> box, cylinder, cone, sphere, prism, tube. Change dimensions later from the "Import" row in the tree.</li>
 <li><strong>Union / Subtract / Intersect:</strong> Ctrl + click at least two parts; the first selected is the target.</li>
+<li><strong>Split union:</strong> splits a part made with Union back into separate objects at any time; the joined parts return with their names and positions. Right-click a union in the history to split that one.</li>
+<li><strong>Fasteners (Bolt, Nut, Screw, Washer):</strong> M1–M36. Picking a size fills in ISO values; type your own length (L), thread length (b), pitch and head sizes. Threads are modelled as a real helix. Screws: socket cap, countersunk, button, pan head and wood screw; drives: hex, cross, slot. <strong>Print clearance</strong> adds thread play so printed bolts and nuts fit (0.1–0.15 mm resin, 0.2–0.3 mm FDM).</li>
 <li><strong>Cut / Split:</strong> with X / Y / Z or a reference plane, position and tilt angle. Cut removes one side, Split makes two parts; the cut face is capped.</li>
 <li><strong>Mirror</strong>, <strong>Drill hole</strong>, <strong>Linear / Circular pattern</strong>, <strong>Lay face flat (L)</strong>, <strong>Align</strong>, <strong>Plane</strong>.</li>
 </ul>
@@ -130,6 +132,8 @@ img{max-width:340px;border-radius:8px;border:1px solid #dde1ea;float:right;margi
 </ul>
 <p><img alt="Convert entities" src="../ipuclari/skconvert.gif" />
 - <strong>Tools:</strong> Line (L), Rectangle (R), Circle (C), Arc (A), Ellipse (E), Polygon (P), Spline (S), Point (N), Offset (O), Trim (T), Construction.
+- <strong>Dimensions while sketching:</strong> as in SolidWorks, a circle shows its diameter, a rectangle its width and height, an arc its radius right on the shape, and a <strong>Modify</strong> box opens: type the value and press Enter (✓) or Esc (✕). Arrows or the mouse wheel step the value and the shape updates live. Turn it off with "Add dimensions while sketching" in the sketch panel.
+- <strong>Offset (O):</strong> click the line, arc or circle to offset; the connected chain is selected together. Check the dashed preview, type the distance, flip if needed, then Apply or Enter.
 - <strong>Smart dimension (D):</strong> line → length, circle → diameter, arc → radius, two points → distance, two lines → angle. Double-click a dimension to change it; expressions such as <code>=Diameter/2</code> are allowed (shown with Σ).
 - <strong>Relations:</strong> horizontal, vertical, parallel, perpendicular, equal, collinear, tangent, concentric, coincident, on entity, midpoint, symmetric, fix.
 - <strong>Colors:</strong> blue under-defined, black fully defined, red over-defined, dashed orange construction.</p>
@@ -137,6 +141,7 @@ img{max-width:340px;border-radius:8px;border:1px solid #dde1ea;float:right;margi
 <p><img alt="Extrude" src="../ipuclari/c-extrude.gif" /></p>
 <p>The workflow matches SolidWorks: draw a sketch → pick a command in the Features tab → choose the sketch and values in the panel (orange preview) → <strong>Apply</strong>.</p>
 <ul>
+<li><strong>Extrude arrow:</strong> the big purple arrow shows the extrude direction. Drag its tip: a ruler appears and the depth changes in 1 mm steps (0.1 mm with Shift). Dragging past the base or clicking the small grey arrow flips the direction.</li>
 <li><strong>Extrude</strong>, <strong>Revolve</strong> (vases, pots, bowls), <strong>Sweep</strong>, <strong>Loft</strong>, <strong>Extruded cut / Revolved cut</strong>.</li>
 <li><strong>Fillet / Chamfer:</strong> click edges or "All edges". <strong>Shell:</strong> click the face to open. <strong>Draft</strong>, <strong>Rib</strong>.</li>
 <li><strong>Hole wizard:</strong> simple, counterbore, countersink, tapped; ISO M2–M12 or custom diameter.</li>
