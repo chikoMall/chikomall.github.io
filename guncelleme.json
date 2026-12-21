@@ -1,9 +1,9 @@
 {
- "version": "1.10.33",
- "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.33.exe",
- "sha256": "e62909dc11d9dbe0907a93d8b89939b327f391c42eb8b36592c3ce23c6061b51",
- "size": 5921472,
- "date": "2026-12-20",
- "notes": "Chiko Molds 1.10.33\n• Vazo çekirdeğinin tabanındaki delik kapatıldı\n• Somun saplamaya daha rahat giriyor (diş boşluğu 0,5 mm)",
- "notes_en": "Chiko Molds 1.10.33"
+ "version": "1.10.34",
+ "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.34.exe",
+ "sha256": "31b7f1c63a6dc4241c95f31ec957cb97f926365b5f6b22e040755548246de8f4",
+ "size": 5921555,
+ "date": "2026-12-21",
+ "notes": "Chiko Molds 1.10.34\nSomun artık cıvataya rahat girer; maça kalıpla birlikte otomatik oluşur.",
+ "notes_en": "Chiko Molds 1.10.34"
 }
