@@ -116,6 +116,23 @@ button:focus-visible,textarea:focus-visible{outline:2px solid var(--active);outl
 .overlay{position:fixed;inset:0;background:var(--scrim);z-index:20;overflow:auto;
   padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .hright{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.sbadge{font:600 .76rem var(--body);border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:4px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.sbadge i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.sbadge[data-s="ok"]{color:#2f7d4f}.sbadge[data-s="ok"] i{background:#2f9e5c}
+.sbadge[data-s="busy"] i{background:#d9a21b}
+.sbadge[data-s="offline"],.sbadge[data-s="auth"]{color:#b5534b}.sbadge[data-s="offline"] i,.sbadge[data-s="auth"] i{background:#c4473f}
+.hrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.cloud{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px}
+.cloud h3{font:600 .78rem var(--body);text-transform:uppercase;letter-spacing:.09em;color:var(--active);margin:0}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:560px){.cgrid{grid-template-columns:1fr}}
+.cgrid label{display:grid;gap:3px;font-size:.78rem;color:var(--muted);font-weight:600}
+.cgrid input{font:500 .9rem var(--body);color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:8px 10px;min-width:0}
+.cgrid input:focus{outline:none;border-color:var(--active);box-shadow:0 0 0 2px var(--active-soft)}
+.cinfo{font-size:.85rem;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;gap:3px;overflow-wrap:anywhere}
+.cinfo b{font-weight:600}
+.cmsg{font-size:.82rem;min-height:1.2em;color:var(--active)}
+.cmsg.err{color:#b5534b}
 .savedbtn{font:600 .85rem var(--body);border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:8px;padding:8px 14px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
 .savedbtn:hover{border-color:var(--active)}
 .savedbtn b{font:600 .78rem var(--mono);background:var(--active-soft);color:var(--active);border-radius:999px;padding:1px 8px}
@@ -248,7 +265,10 @@ button:focus-visible,textarea:focus-visible{outline:2px solid var(--active);outl
     </div>
     <div class="hright">
     <div class="current" id="currentCalc"></div>
-    <button type="button" class="savedbtn" id="openSaved">Kayıtlı hesaplar <b id="savedCount">0</b></button>
+    <div class="hrow">
+      <button type="button" class="sbadge" id="syncBadge" data-s="off" title="Bulut eşitleme"><i></i><span>Bulut bağlı değil</span></button>
+      <button type="button" class="savedbtn" id="openSaved">Kayıtlı hesaplar <b id="savedCount">0</b></button>
+    </div>
     <div class="tabs" role="tablist">
       <button id="t-sla" role="tab" aria-selected="true" data-m="sla">SLA</button>
       <button id="t-fdm" role="tab" aria-selected="false" data-m="fdm">FDM</button>
@@ -293,6 +313,24 @@ button:focus-visible,textarea:focus-visible{outline:2px solid var(--active);outl
     </div>
     <div class="toast" id="stoast" style="margin:0"></div>
     <div class="slist" id="slist"></div>
+    <div class="cloud" id="cloudBox">
+      <h3>Bulut eşitleme · PC ve telefon ortak</h3>
+      <div id="cloudOn" hidden>
+        <div class="cinfo"><span>Bağlı hesap: <b id="cEmailShow"></b></span><span>Son eşitleme: <b id="cLast">–</b></span></div>
+        <div class="bkrow" style="margin-top:8px"><button class="btn primary" id="cSyncNow">Şimdi eşitle</button><button class="btn" id="cLogout">Bağlantıyı kes</button></div>
+      </div>
+      <div id="cloudOff">
+        <p class="note" style="margin:0">Kayıtlı hesaplar, model hafızası ve firma bilgileri Supabase'de saklanır; bilgisayarda ve telefonda aynı kayıtları görürsünüz. Chiko Hesap'ta kullandığınız proje adresi, anahtar ve e-posta/şifreyle bağlanabilirsiniz.</p>
+        <div class="cgrid">
+          <label>Proje adresi (Project URL)<input id="cUrl" placeholder="https://xxxx.supabase.co" autocomplete="off" spellcheck="false"></label>
+          <label>anon public anahtar<input id="cKey" placeholder="eyJhbGciOi…" autocomplete="off" spellcheck="false"></label>
+          <label>E-posta<input id="cEmail" type="email" autocomplete="username"></label>
+          <label>Şifre<input id="cPass" type="password" autocomplete="current-password"></label>
+        </div>
+        <div class="bkrow" style="margin-top:8px"><button class="btn primary" id="cLogin">Bağlan ve eşitle</button></div>
+      </div>
+      <div class="cmsg" id="cMsg"></div>
+    </div>
     <div class="bk">
       <h3>Yedek ve taşıma</h3>
       <p class="note" style="margin:0">Kayıtlı hesapları, model hafızasını, fiyat ayarlarını ve firma bilgilerinizi tek dosyada yedekler. Başka bir cihaza ya da yeni adrese taşımak için kullanın.</p>
@@ -450,7 +488,7 @@ const MODES=["sla","fdm","mac","sil"];
 const MODE_NAME={sla:"SLA",fdm:"FDM",mac:"Maça",sil:"Silikon kalıp"};
 const METHOD={sla:"SLA reçine baskı",fdm:"FDM baskı",mac:"Maça baskı",sil:"Silikon kalıp"};
 const KEY="baski-maliyet-v1";
-let mode="sla", vals={}, quote={}, saved=[], lib={sla:{},fdm:{}}, current="";
+let mode="sla", vals={}, quote={}, saved=[], lib={sla:{},fdm:{}}, current="", tomb={}, sync={url:"",key:"",email:"",refresh:"",uid:"",lastPull:"",lastOk:0,pushed:{}};
 const QDEF={firm:"",firminfo:"",cust:"",lines:[],vat:20,no:"",valid:15,lead:"",notes:"Fiyatlara KDV dahil değildir; KDV ayrıca gösterilmiştir.",method:true};
 function defaults(m){const o={};SCHEMA[m].forEach(g=>g[1].forEach(f=>o[f[0]]=f[3]));
   return o}
@@ -462,18 +500,26 @@ function jobCost(src){
 function silResolved(){return Object.assign({},vals.sil,{slaJob:jobCost("sla"),fdmJob:jobCost("fdm"),macJob:vals.sil.useMac?jobCost("mac"):0})}
 async function loadAll(){
   try{const raw=DESKTOP&&window.loadSettings?await window.loadSettings():localStorage.getItem(KEY);
-    const s=JSON.parse(raw||"null");if(s&&s.vals){vals=s.vals;mode=MODES.includes(s.mode)?s.mode:"sla";quote=s.quote||{};saved=Array.isArray(s.saved)?s.saved:[];current=s.current||"";if(s.lib)Object.assign(lib,s.lib)}}catch(e){}
+    const s=JSON.parse(raw||"null");if(s&&s.vals){vals=s.vals;mode=MODES.includes(s.mode)?s.mode:"sla";quote=s.quote||{};saved=Array.isArray(s.saved)?s.saved:[];current=s.current||"";if(s.lib)Object.assign(lib,s.lib);if(s.tomb)tomb=s.tomb;if(s.sync)sync=Object.assign(sync,s.sync)}}catch(e){}
   const had={};Object.keys(MCFG).forEach(m=>had[m]=!!(vals[m]&&Array.isArray(vals[m].models)));
   MODES.forEach(m=>vals[m]=Object.assign(defaults(m),vals[m]||{}));
   Object.keys(MCFG).forEach(m=>{if(!had[m])vals[m].models=[{name:"Model 1",g:vals[m][MCFG[m].tot],h:vals[m].hours}];syncModels(m)});
   quote=Object.assign({},QDEF,quote);if(!Array.isArray(quote.lines))quote.lines=[];
   // mevcut listelerdeki modelleri hafızaya al
   Object.keys(MCFG).forEach(m=>{lib[m]=lib[m]||{};vals[m].models.forEach(x=>{const k=String(x.name||"").trim().toLocaleLowerCase("tr-TR");
-    if(k&&!lib[m][k]&&(num(x.g)>0||num(x.h)>0))lib[m][k]={name:x.name.trim(),g:num(x.g),h:num(x.h)}})});
+    if(k&&!lib[m][k]&&(num(x.g)>0||num(x.h)>0))lib[m][k]={name:x.name.trim(),g:num(x.g),h:num(x.h),ts:1}})});
+  ensureIds();
+}
+// Her kayda kalıcı kimlik ve değişiklik zamanı (eşitleme için)
+function newId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function ensureIds(){
+  saved.forEach(x=>{if(!x.id)x.id=newId();if(!x.ts)x.ts=x.date||1});
+  Object.keys(lib).forEach(m=>Object.values(lib[m]||{}).forEach(e=>{if(!e.ts)e.ts=1}));
 }
 let saveT;
-function save(){clearTimeout(saveT);saveT=setTimeout(()=>{const d=JSON.stringify({mode,vals,quote,saved,lib,current});
+function persist(){clearTimeout(saveT);saveT=setTimeout(()=>{const d=JSON.stringify({mode,vals,quote,saved,lib,current,tomb,sync});
   try{DESKTOP?window.saveSettings(d):localStorage.setItem(KEY,d)}catch(e){}},300)}
+function save(){persist();scheduleSync()}
 const tl=n=>(isFinite(n)?n:0).toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2})+" ₺";
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const num=x=>{const n=parseFloat(String(x).replace(",","."));return isFinite(n)?n:0};
@@ -501,11 +547,11 @@ function buildModels(g){
       if(hit&&!(num(m.g)>0)&&!(num(m.h)>0)){m.g=hit.g;m.h=hit.h;
         document.getElementById(`${md}-m${i}-g`).value=hit.g;document.getElementById(`${md}-m${i}-h`).value=hit.h;
         toast(`"${hit.name}" hafızadan getirildi.`)}}
-    else if(key&&(num(m.g)>0||num(m.h)>0)){(lib[md]=lib[md]||{})[key]={name:m.name.trim(),g:num(m.g),h:num(m.h)}}
+    else if(key&&(num(m.g)>0||num(m.h)>0)){(lib[md]=lib[md]||{})[key]={name:m.name.trim(),g:num(m.g),h:num(m.h),ts:Date.now()}}
     syncModels(md);document.getElementById("mtg").textContent=vals[md][c.tot]+" "+c.unit;document.getElementById("mth").textContent=vals[md].hours+" saat";save();render()}));
   fs.querySelectorAll("input[data-mf='name']").forEach(inp=>inp.addEventListener("change",()=>{
     const m=ms[+inp.dataset.mi], key=String(m.name||"").trim().toLocaleLowerCase("tr-TR");
-    if(key&&(num(m.g)>0||num(m.h)>0)){(lib[md]=lib[md]||{})[key]={name:m.name.trim(),g:num(m.g),h:num(m.h)};save()}}));
+    if(key&&(num(m.g)>0||num(m.h)>0)){(lib[md]=lib[md]||{})[key]={name:m.name.trim(),g:num(m.g),h:num(m.h),ts:Date.now()};save()}}));
   fs.querySelectorAll("button[data-del]").forEach(b=>b.addEventListener("click",()=>{
     ms.splice(+b.dataset.del,1);if(!ms.length)ms.push({name:"",g:0,h:0});syncModels(md);save();build()}));
   fs.querySelector("#addModel").addEventListener("click",()=>{
@@ -718,7 +764,7 @@ function renderSheet(){
      <div class="sh-sign">${esc(q.firm)}<div></div>Kaşe / imza</div></div>`;
 }
 document.querySelectorAll("[data-q]").forEach(el=>el.addEventListener("input",()=>{
-  quote[el.dataset.q]=el.type==="checkbox"?el.checked:el.value; save(); renderSheet();
+  quote[el.dataset.q]=el.type==="checkbox"?el.checked:el.value; if(FIRM_KEYS.includes(el.dataset.q))quote.firmTs=Date.now(); save(); renderSheet();
 }));
 document.getElementById("q-method").addEventListener("change",e=>{quote.method=e.target.checked;save();renderSheet()});
 document.getElementById("openQuote").onclick=openQuote;
@@ -764,10 +810,10 @@ function renderSaved(){
     current=x.name;mode=x.mode||mode;save();build();updateCurrent();document.getElementById("savedOverlay").hidden=true;toast(`"${x.name}" açıldı.`)});
   L.querySelectorAll("[data-over]").forEach(b=>{let armed=false;b.onclick=()=>{
     if(!armed){armed=true;b.textContent="Emin misiniz?";setTimeout(()=>{armed=false;b.textContent="Güncelle"},3000);return}
-    const x=saved[+b.dataset.over];x.vals=clone(vals);x.mode=mode;x.date=Date.now();x.price=silPrice();current=x.name;save();renderSaved();stoast(`"${x.name}" şu anki değerlerle güncellendi.`)}});
+    const x=saved[+b.dataset.over];x.vals=clone(vals);x.mode=mode;x.date=Date.now();x.ts=Date.now();x.price=silPrice();current=x.name;save();renderSaved();stoast(`"${x.name}" şu anki değerlerle güncellendi.`)}});
   L.querySelectorAll("[data-delc]").forEach(b=>{let armed=false;b.onclick=()=>{
     if(!armed){armed=true;b.textContent="Silinsin mi?";setTimeout(()=>{armed=false;b.textContent="Sil"},3000);return}
-    const x=saved.splice(+b.dataset.delc,1)[0];if(x&&x.name===current)current="";save();renderSaved();stoast(`"${x.name}" silindi.`)}});
+    const x=saved.splice(+b.dataset.delc,1)[0];if(x&&x.id)tomb[x.id]=Date.now();if(x&&x.name===current)current="";save();renderSaved();stoast(`"${x.name}" silindi.`)}});
   updateCurrent();
 }
 document.getElementById("openSaved").onclick=()=>{renderSaved();document.getElementById("saveName").value=current||"";document.getElementById("savedOverlay").hidden=false;document.getElementById("saveName").focus()};
@@ -780,11 +826,14 @@ function restore(txt){
   let b;try{b=JSON.parse(String(txt).trim())}catch(e){stoast("Yedek okunamadı. Metnin tamamını yapıştırdığınızdan emin olun.");return}
   if(!b||!b.chikoKalipYedek||!b.vals){stoast("Bu bir Kalıp Hesaplama yedeği değil.");return}
   const before=saved.length;
-  (b.saved||[]).forEach(x=>{const i=saved.findIndex(y=>y.name===x.name);if(i>=0)saved[i]=x;else saved.push(x)});
+  (b.saved||[]).forEach(x=>{const i=saved.findIndex(y=>y.name===x.name);x=Object.assign({},x,{ts:Date.now()});
+    if(i>=0){x.id=saved[i].id;saved[i]=x}else{if(!x.id||saved.some(y=>y.id===x.id))x.id=newId();saved.push(x)}});
+  Object.keys(b.lib||{}).forEach(m=>Object.values(b.lib[m]||{}).forEach(e=>{e.ts=Date.now()}));
   Object.keys(b.lib||{}).forEach(m=>{lib[m]=Object.assign({},lib[m]||{},b.lib[m])});
   vals=b.vals;MODES.forEach(m=>vals[m]=Object.assign(defaults(m),vals[m]||{}));
   Object.keys(MCFG).forEach(m=>{if(!Array.isArray(vals[m].models))vals[m].models=[{name:"Model 1",g:vals[m][MCFG[m].tot],h:vals[m].hours}];syncModels(m)});
-  if(b.quote){["firm","firminfo","notes","valid","vat","method"].forEach(k=>{if(b.quote[k]!=null)quote[k]=b.quote[k]})}
+  if(b.quote){["firm","firminfo","notes","valid","vat","method"].forEach(k=>{if(b.quote[k]!=null)quote[k]=b.quote[k]});quote.firmTs=Date.now()}
+  ensureIds();
   current=b.current||"";mode=MODES.includes(b.mode)?b.mode:mode;
   save();build();renderSaved();
   stoast(`Yedek yüklendi: ${saved.length-before} yeni, toplam ${saved.length} kayıtlı hesap.`);
@@ -808,11 +857,134 @@ document.getElementById("saveCalc").onclick=()=>{
   const name=document.getElementById("saveName").value.trim();
   if(!name){stoast("Kaydetmek için bir hesap adı yazın.");document.getElementById("saveName").focus();return}
   const ex=saved.find(x=>x.name.toLocaleLowerCase("tr-TR")===name.toLocaleLowerCase("tr-TR"));
-  const rec={name,date:Date.now(),mode,vals:clone(vals),price:silPrice()};
-  if(ex)Object.assign(ex,rec);else saved.unshift(rec);
+  const rec={name,date:Date.now(),ts:Date.now(),mode,vals:clone(vals),price:silPrice()};
+  if(ex)Object.assign(ex,rec);else saved.unshift(Object.assign({id:newId()},rec));
   current=name;save();renderSaved();stoast(ex?`"${name}" güncellendi.`:`"${name}" kaydedildi.`)};
 
-loadAll().then(()=>{build();updateCurrent()});
+/* ---------- Bulut eşitleme (Supabase) ---------- */
+const SB_TABLE="kalip_kayitlar";
+const FIRM_KEYS=["firm","firminfo","notes","valid","vat","method"];
+let accessTok="",accessExp=0,syncBusy=false,syncAgain=false,syncSchedT=null,syncState="off";
+function syncOn(){return !!(sync.url&&sync.key&&sync.refresh)}
+function base(){return sync.url.trim().replace(/\/+$/,"")}
+function sbFetch(path,opt={}){return fetch(base()+path,Object.assign({},opt,{headers:Object.assign({apikey:sync.key.trim(),"Content-Type":"application/json"},opt.headers||{})}))}
+function applySession(j){accessTok=j.access_token;accessExp=Date.now()+(j.expires_in||3600)*1000;if(j.refresh_token)sync.refresh=j.refresh_token;if(j.user&&j.user.id)sync.uid=j.user.id;persist()}
+async function getToken(){
+  if(accessTok&&Date.now()<accessExp-60000)return accessTok;
+  let r;try{r=await sbFetch("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:JSON.stringify({refresh_token:sync.refresh})})}
+  catch(e){throw Object.assign(new Error("Sunucuya ulaşılamadı"),{offline:true})}
+  if(!r.ok){if(r.status===400||r.status===401||r.status===403){sync.refresh="";accessTok="";persist();throw Object.assign(new Error("Oturum süresi doldu; yeniden bağlanın."),{auth:true})}
+    throw Object.assign(new Error("Sunucu hatası ("+r.status+")"),{offline:true})}
+  applySession(await r.json());return accessTok;
+}
+function localItems(){
+  const out=[];
+  saved.forEach(x=>out.push({id:"calc:"+x.id,ts:x.ts||1,deleted:false,data:{name:x.name,date:x.date,mode:x.mode,vals:x.vals,price:x.price}}));
+  Object.entries(tomb).forEach(([id,ts])=>out.push({id:"calc:"+id,ts,deleted:true,data:null}));
+  Object.keys(lib).forEach(m=>Object.entries(lib[m]||{}).forEach(([k,e])=>out.push({id:"lib:"+m+":"+k,ts:e.ts||1,deleted:false,data:e})));
+  if(quote.firmTs){const d={};FIRM_KEYS.forEach(k=>d[k]=quote[k]);out.push({id:"firma",ts:quote.firmTs,deleted:false,data:d})}
+  return out;
+}
+function pendingCount(){return localItems().filter(i=>i.ts>(sync.pushed[i.id]||0)).length}
+function applyRemote(r){
+  const id=r.id,ts=+r.ts;
+  if(id.startsWith("calc:")){
+    const cid=id.slice(5),i=saved.findIndex(x=>x.id===cid),lts=i>=0?(saved[i].ts||0):(tomb[cid]||0);
+    if(ts<=lts)return false;
+    if(r.deleted){if(i>=0){const n=saved[i].name;saved.splice(i,1);if(n===current)current=""}tomb[cid]=ts}
+    else{const x=Object.assign({},r.data||{},{id:cid,ts});delete tomb[cid];if(i>=0)saved[i]=x;else saved.unshift(x)}
+    return true;
+  }
+  if(id.startsWith("lib:")){
+    const rest=id.slice(4),c=rest.indexOf(":"),m=rest.slice(0,c),k=rest.slice(c+1);
+    lib[m]=lib[m]||{};const cur=lib[m][k];if(cur&&(cur.ts||0)>=ts)return false;
+    if(r.deleted)delete lib[m][k];else lib[m][k]=Object.assign({},r.data,{ts});return true;
+  }
+  if(id==="firma"){if((quote.firmTs||0)>=ts||!r.data)return false;FIRM_KEYS.forEach(k=>{if(r.data[k]!=null)quote[k]=r.data[k]});quote.firmTs=ts;return true}
+  return false;
+}
+async function doSync(){
+  if(!syncOn()){setSyncState("off");return}
+  if(syncBusy){syncAgain=true;return}
+  syncBusy=true;setSyncState("busy");
+  try{
+    const H={Authorization:"Bearer "+await getToken()};
+    // 1) buluttaki yeni değişiklikleri al
+    let q=`/rest/v1/${SB_TABLE}?select=id,ts,deleted,data,updated_at&order=updated_at.asc`;
+    // 2 dakikalık örtüşme: aynı anda yazan cihazların kayıtları kaçmasın (tekrar gelen kayıt zararsızdır)
+    if(sync.lastPull){const t=Date.parse(String(sync.lastPull).replace(/(\.\d{3})\d+/,"$1"));if(isFinite(t))q+="&updated_at=gt."+encodeURIComponent(new Date(t-120000).toISOString())}
+    let r;try{r=await sbFetch(q,{headers:H})}catch(e){throw Object.assign(new Error("Sunucuya ulaşılamadı"),{offline:true})}
+    if(!r.ok)throw await httpErr(r);
+    const rows=await r.json();let changed=false;
+    rows.forEach(row=>{if(applyRemote(row))changed=true;sync.pushed[row.id]=Math.max(sync.pushed[row.id]||0,+row.ts);
+      if(!sync.lastPull||row.updated_at>sync.lastPull)sync.lastPull=row.updated_at});
+    // 2) bu cihazdaki değişiklikleri gönder
+    const out=localItems().filter(i=>i.ts>(sync.pushed[i.id]||0));
+    for(let s0=0;s0<out.length;s0+=100){
+      const part=out.slice(s0,s0+100);
+      let w;try{w=await sbFetch(`/rest/v1/${SB_TABLE}?on_conflict=user_id,id`,{method:"POST",
+        headers:Object.assign({Prefer:"resolution=merge-duplicates,return=minimal"},H),
+        body:JSON.stringify(part.map(i=>({user_id:sync.uid,id:i.id,ts:i.ts,deleted:i.deleted,data:i.data})))})}
+      catch(e){throw Object.assign(new Error("Sunucuya ulaşılamadı"),{offline:true})}
+      if(!w.ok)throw await httpErr(w);
+      part.forEach(i=>{sync.pushed[i.id]=i.ts});
+    }
+    sync.lastOk=Date.now();persist();
+    if(changed){updateCurrent();
+      if(!document.getElementById("savedOverlay").hidden)renderSaved();
+      if(!document.getElementById("overlay").hidden){renderSavedPick();FIRM_KEYS.forEach(k=>{const el=document.getElementById("q-"+k);if(el&&document.activeElement!==el){if(el.type==="checkbox")el.checked=!!quote[k];else el.value=quote[k]}});renderSheet()}}
+    setSyncState("ok");return {ok:true,changed,sent:out.length,got:rows.length};
+  }catch(e){setSyncState(e.auth?"auth":"offline",e.message);return {ok:false,error:e}}
+  finally{syncBusy=false;if(syncAgain){syncAgain=false;setTimeout(doSync,400)}}
+}
+async function httpErr(r){let m="";try{const j=await r.json();m=j.message||j.error_description||j.hint||""}catch(e){}
+  if(r.status===401||r.status===403){accessTok="";return Object.assign(new Error("Yetki hatası: "+(m||r.status)),{auth:r.status===401})}
+  if(r.status===404||/relation|does not exist/i.test(m))return new Error("Bulutta kalip_kayitlar tablosu yok. Kurulum SQL'ini çalıştırın.");
+  return Object.assign(new Error("Sunucu hatası ("+r.status+") "+m),{offline:true})}
+function scheduleSync(){if(!syncOn())return;clearTimeout(syncSchedT);syncSchedT=setTimeout(()=>{if(pendingCount())doSync();else setSyncState(syncState==="busy"?"busy":syncState)},1500)}
+function ago(t){if(!t)return "–";const s=Math.round((Date.now()-t)/1000);if(s<60)return "az önce";if(s<3600)return Math.round(s/60)+" dk önce";
+  return new Date(t).toLocaleString("tr-TR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
+function setSyncState(st,msg){
+  syncState=st;const b=document.getElementById("syncBadge");if(!b)return;b.dataset.s=st;
+  const n=syncOn()?pendingCount():0;
+  b.querySelector("span").textContent=st==="off"?"Bulut bağlı değil":st==="busy"?"Eşitleniyor…":st==="ok"?(n?`Bulut · ${n} bekliyor`:"Bulut eşit ✓"):st==="auth"?"Bulut: yeniden bağlanın":`Çevrimdışı${n?` · ${n} bekliyor`:""}`;
+  b.title=msg||"Bulut eşitleme";
+  renderCloud(msg);
+}
+function renderCloud(msg){
+  const on=syncOn();document.getElementById("cloudOn").hidden=!on;document.getElementById("cloudOff").hidden=on;
+  document.getElementById("cEmailShow").textContent=sync.email||"";document.getElementById("cLast").textContent=ago(sync.lastOk);
+  const m=document.getElementById("cMsg");
+  if(msg!==undefined){m.textContent=(syncState==="offline"||syncState==="auth")?msg:"";m.classList.toggle("err",syncState==="offline"||syncState==="auth")}
+}
+document.getElementById("syncBadge").onclick=()=>{document.getElementById("openSaved").click();setTimeout(()=>document.getElementById("cloudBox").scrollIntoView({behavior:"smooth",block:"center"}),50)};
+document.getElementById("cLogin").onclick=async()=>{
+  const url=document.getElementById("cUrl").value.trim(),key=document.getElementById("cKey").value.trim(),email=document.getElementById("cEmail").value.trim(),pass=document.getElementById("cPass").value;
+  const m=document.getElementById("cMsg");m.classList.remove("err");
+  if(!/^(https:\/\/.+|http:\/\/(localhost|127\.0\.0\.1)[:\/].*)/.test(url)||!key||!email||!pass){m.classList.add("err");m.textContent="Proje adresi (https://…), anahtar, e-posta ve şifrenin hepsini girin.";return}
+  sync.url=url;sync.key=key;m.textContent="Bağlanılıyor…";
+  let r;try{r=await sbFetch("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email,password:pass})})}
+  catch(e){m.classList.add("err");m.textContent="Sunucuya ulaşılamadı. Proje adresini ve interneti kontrol edin.";return}
+  if(!r.ok){let t="";try{const j=await r.json();t=j.error_description||j.msg||j.message||""}catch(e){}
+    m.classList.add("err");m.textContent=/invalid login|credentials/i.test(t)?"E-posta veya şifre hatalı.":/api key|apikey|jwt/i.test(t)||r.status===401?"Anahtar hatalı. anon public anahtarı girin.":"Giriş başarısız: "+(t||r.status);return}
+  sync.email=email;sync.lastPull="";sync.pushed={};applySession(await r.json());
+  document.getElementById("cPass").value="";
+  const res=await doSync();
+  if(res&&res.ok){m.classList.remove("err");m.textContent=`Bağlandı. Buluttan ${res.got} kayıt alındı, ${res.sent} kayıt gönderildi.`}
+};
+document.getElementById("cSyncNow").onclick=async()=>{const res=await doSync();if(res&&res.ok){const m=document.getElementById("cMsg");m.classList.remove("err");m.textContent=res.changed?"Eşitlendi; yeni kayıtlar alındı.":"Eşitlendi; her şey güncel."}};
+{let armed=false;document.getElementById("cLogout").onclick=e=>{
+  if(!armed){armed=true;e.target.textContent="Emin misiniz?";setTimeout(()=>{armed=false;e.target.textContent="Bağlantıyı kes"},3000);return}
+  armed=false;e.target.textContent="Bağlantıyı kes";sync.refresh="";sync.pushed={};sync.lastPull="";accessTok="";persist();setSyncState("off","");
+  document.getElementById("cUrl").value=sync.url;document.getElementById("cKey").value=sync.key;document.getElementById("cEmail").value=sync.email}}
+setInterval(()=>{if(syncOn()&&document.visibilityState!=="hidden")doSync()},60000);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&syncOn())doSync()});
+window.addEventListener("online",()=>{if(syncOn())doSync()});
+window.addEventListener("focus",()=>{if(syncOn()&&Date.now()-(sync.lastOk||0)>15000)doSync()});
+
+loadAll().then(()=>{build();updateCurrent();
+  document.getElementById("cUrl").value=sync.url||"";document.getElementById("cKey").value=sync.key||"";document.getElementById("cEmail").value=sync.email||"";
+  setSyncState(syncOn()?"ok":"off");if(syncOn())doSync()});
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
