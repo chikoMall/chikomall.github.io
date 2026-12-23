@@ -1,0 +1,8 @@
+{
+ "version": "1.0.0",
+ "url": "https://chikomall.github.io/form3d/indir/ChikoForm3D-Kurulum-1.0.0.exe",
+ "sha256": "84e470e955df17d4be94590727a4e00dc24b0e0851ae48255ab619214be5206d",
+ "size": 89435360,
+ "date": "2026-12-24",
+ "notes": "Chiko Form3D 1.0.0\n• Düz bir yüze 8 desen: paralel çizgi, kare karo, petek, elmas, nokta, dalga, eş merkezli halka, zikzak.\n• Kabartma ya da oyma; hücre/aralık, çizgi genişliği, derinlik ve açı ayarlanır; desen yüz sınırında otomatik kırpılır.\n• Sınır ile Katı: bir ya da daha çok kesit bir kılavuz eğri boyunca birbirine geçer (kavisli kulp, kıvrık boru).\n• Kalınlaştır: düz bir yüzü dışa / içe / iki yöne kalınlaştırır.\n• Yüzeyle Kes: gövdeyi seçilen yüzün (düz yüzde sonsuz düzlemin) bir tarafında keser.\n• Üretim Analizi: Anycubic M7 Max ve Creality Hi Combo tablasına sığma, sarkma oranı, reçine / PLA / silikon miktarı ve TL maliyeti (fiyatlar sizin), beton ürün ağırlığı.\n• Sarkmaları Göster: destek gerektiren yüzeyler kırmızı.\n• Figür Hazırla (STL): hayvan/karakter figürünü hedef yüksekliğe ölçekle, döndür, aynala, tabana oturt; kaide ekleyip katıya çevir (en çok 80.000 üçgen); Chiko Molds'a gönder.\n• Chiko"
+}

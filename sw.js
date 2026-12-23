@@ -6,6 +6,6 @@ self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Pr
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
-  if (url.origin !== location.origin || url.pathname.startsWith('/api/') || url.pathname.startsWith('/ccsp/') || url.pathname.startsWith('/egitim/') || url.pathname.startsWith('/harc-hesabi/') || url.pathname.startsWith('/kalip-hesaplama/')) return; // CAD Studio sayfaları ve büyük indirmeler önbelleğe alınmaz
+  if (url.origin !== location.origin || url.pathname.startsWith('/api/') || url.pathname.startsWith('/ccsp/') || url.pathname.startsWith('/form3d/') || url.pathname.startsWith('/egitim/') || url.pathname.startsWith('/harc-hesabi/') || url.pathname.startsWith('/kalip-hesaplama/')) return; // CAD Studio sayfaları ve büyük indirmeler önbelleğe alınmaz
   e.respondWith(fetch(e.request).then(r => { const cp = r.clone(); caches.open(CACHE).then(c => c.put(e.request, cp)); return r; }).catch(() => caches.match(e.request).then(r => r || caches.match('./index.html'))));
 });

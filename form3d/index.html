@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chiko Form3D v1.0.0</title>
+<meta name="claude:search" content="Chiko Form3D is a parametric solid modeling CAD program in the browser, similar to SolidWorks. You draw 2D sketches on planes or model faces and turn them into solids with extrude, revolve and cut features listed in an editable feature tree. It has a dark ribbon toolbar, a 3D viewport with a view cube, and exports STL and STEP files.">
+<link rel="icon" href="icon.png">
+<style>
+:root{--bg:#1e2228;--panel:#262b33;--panel2:#2d333c;--line:#3a414c;--txt:#e3e7ec;--mut:#9aa4b1;--acc:#3d8bfd;--acc2:#f0a030;--err:#e5484d;--ok:#3fb950;--vp:#2a2f37;--btnh:#353c47}
+body.light{--bg:#e9edf2;--panel:#f7f8fa;--panel2:#eef1f5;--line:#cfd6df;--txt:#1d232b;--mut:#5e6a78;--acc:#1f6fe0;--acc2:#d9820f;--vp:#dfe5ec;--btnh:#e2e8ef}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:13px/1.35 "Segoe UI",system-ui,sans-serif;user-select:none}
+#app{display:grid;grid-template-rows:auto auto 1fr 24px;height:100%}
+#top{display:flex;align-items:center;gap:6px;padding:4px 8px;background:var(--panel);border-bottom:1px solid var(--line)}
+#brand{display:flex;align-items:center;gap:7px;font-weight:600;margin-right:10px;white-space:nowrap}
+#brand img{width:22px;height:22px}
+#brand .ver{font-weight:500;color:var(--acc2);font-size:12px;border:1px solid var(--acc2);border-radius:4px;padding:0 5px}
+.qb{display:flex;align-items:center;gap:4px;background:none;border:1px solid transparent;color:var(--txt);padding:3px 7px;border-radius:4px;cursor:pointer;font:inherit}
+.qb:hover{background:var(--btnh);border-color:var(--line)}
+.qb svg{width:17px;height:17px}
+.sep{width:1px;height:20px;background:var(--line);margin:0 4px}
+#docname{margin-left:auto;color:var(--mut);white-space:nowrap}
+#ribbon{background:var(--panel);border-bottom:1px solid var(--line)}
+#rbody{display:flex;gap:2px;padding:4px 6px;height:86px;overflow-x:auto;overflow-y:hidden;max-width:100vw;box-sizing:border-box;scrollbar-width:thin}
+#rbody::-webkit-scrollbar{height:5px}#rbody::-webkit-scrollbar-thumb{background:#5c6e8588;border-radius:3px}
+.grp{display:flex;gap:1px;padding-right:6px;margin-right:4px;border-right:1px solid var(--line);align-items:flex-start}
+.grp:last-child{border-right:none}
+.rb{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;width:70px;min-height:68px;padding:4px 2px;background:none;border:1px solid transparent;border-radius:4px;color:var(--txt);cursor:pointer;font:11.5px/1.15 "Segoe UI",system-ui,sans-serif;text-align:center;position:relative}
+.rb:hover:not(:disabled){background:var(--btnh);border-color:var(--line)}
+.rb.on{background:color-mix(in srgb,var(--acc) 22%,transparent);border-color:var(--acc)}
+.rb:disabled{opacity:.38;cursor:default}
+.rb svg{width:30px;height:30px;margin-bottom:3px;flex:none}
+.rb .soon{position:absolute;top:1px;right:2px;font-size:9px;color:var(--mut)}
+#tabs{display:flex;gap:2px;padding:0 6px;background:var(--panel2);border-top:1px solid var(--line)}
+.tab{padding:3px 14px;cursor:pointer;color:var(--mut);border:1px solid transparent;border-top:none;border-radius:0 0 4px 4px}
+.tab.on{background:var(--panel);color:var(--txt);border-color:var(--line);font-weight:600}
+#main{display:grid;grid-template-columns:250px 1fr 270px;min-height:0}
+#left,#right{background:var(--panel);overflow:auto;min-height:0}
+#left{border-right:1px solid var(--line)}
+#right{border-left:1px solid var(--line)}
+.ph{padding:7px 10px;font-weight:600;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;background:var(--panel2)}
+#tree{padding:4px 0}
+.ti{display:flex;align-items:center;gap:6px;padding:3px 8px;cursor:pointer;white-space:nowrap}
+.ti:hover{background:var(--btnh)}
+.ti.sel{background:color-mix(in srgb,var(--acc) 28%,transparent)}
+.ti.err .nm{color:var(--err)}
+.ti.sup .nm{color:var(--mut);text-decoration:line-through}
+.ti.child{padding-left:28px}
+.ti svg{width:16px;height:16px;flex:none}
+.ti .warn{color:var(--err);font-weight:700;margin-left:auto}
+#vp{position:relative;background:var(--vp);min-height:0;overflow:hidden}
+#vp canvas{display:block}
+#cube{position:absolute;top:8px;right:8px;width:120px;height:120px;cursor:pointer}
+#viewbtns{position:absolute;top:132px;right:10px;display:flex;flex-direction:column;gap:3px}
+#viewbtns button{background:var(--panel);border:1px solid var(--line);color:var(--txt);border-radius:4px;font:11px "Segoe UI",sans-serif;padding:3px 6px;cursor:pointer}
+#sketchbar{position:absolute;top:52px;left:10px;display:none;gap:6px;align-items:center;background:var(--panel);border:1px solid var(--acc);border-radius:6px;padding:4px 10px;box-shadow:0 2px 10px #0005}
+#sketchbar.on{display:flex}
+#sketchbar b{color:var(--acc)}
+#confirm{position:absolute;top:8px;right:140px;display:none;gap:4px}
+#confirm.on{display:flex}
+#confirm button{width:34px;height:34px;border-radius:6px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:18px;color:var(--txt)}
+#confirm .y{color:var(--ok)} #confirm .n{color:var(--err)}
+#hint{position:absolute;left:10px;bottom:10px;color:var(--mut);font-size:12px;pointer-events:none;max-width:60%}
+#triad{position:absolute;left:6px;bottom:28px;width:70px;height:70px;pointer-events:none}
+#status{display:flex;gap:16px;align-items:center;padding:0 10px;background:var(--panel2);border-top:1px solid var(--line);color:var(--mut);font-size:12px}
+#status .r{margin-left:auto}
+.pp{padding:10px}
+.pp h3{margin:0 0 8px;font-size:13px;display:flex;align-items:center;gap:6px}
+.pp h3 svg{width:18px;height:18px;flex:none}
+.fld{display:grid;grid-template-columns:1fr 110px;gap:6px;align-items:center;margin:6px 0}
+.fld label{color:var(--mut)}
+input[type=number],input[type=text],select{width:100%;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:4px;padding:4px 6px;font:inherit}
+input:focus,select:focus{outline:none;border-color:var(--acc)}
+.btn{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:4px;padding:5px 10px;cursor:pointer;font:inherit}
+.btn:hover{background:var(--btnh)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.full{width:100%;margin-top:6px}
+.row{display:flex;gap:6px;margin-top:10px}
+.row .btn{flex:1}
+.note{color:var(--mut);font-size:12px;margin:8px 0}
+.errbox{background:color-mix(in srgb,var(--err) 18%,transparent);border:1px solid var(--err);border-radius:4px;padding:6px 8px;margin:8px 0;font-size:12px}
+.seg{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.seg button{flex:1;background:var(--bg);color:var(--txt);border:none;padding:4px;cursor:pointer;font:12px "Segoe UI",sans-serif}
+.seg button.on{background:var(--acc);color:#fff}
+#ctx{position:fixed;display:none;background:var(--panel);border:1px solid var(--line);border-radius:5px;box-shadow:0 4px 16px #0006;z-index:50;min-width:170px;padding:3px 0}
+#ctx div{padding:5px 14px;cursor:pointer}
+#ctx div:hover{background:var(--btnh)}
+#ctx hr{border:none;border-top:1px solid var(--line);margin:3px 0}
+#toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 14px;display:none;z-index:60;box-shadow:0 4px 16px #0006;max-width:70%}
+#toast.err{border-color:var(--err)}
+#modal{position:fixed;inset:0;background:#0007;display:none;align-items:center;justify-content:center;z-index:70}
+#modal.on{display:flex}
+#mbox{background:var(--panel);border:1px solid var(--line);border-radius:8px;min-width:360px;max-width:520px;padding:16px;box-shadow:0 8px 30px #0008}
+#mbox h2{margin:0 0 10px;font-size:15px}
+#mbox.wide{max-width:min(860px,94vw);width:min(860px,94vw);max-height:92vh;overflow:auto}
+.eqt{width:100%;border-collapse:collapse;margin:6px 0}
+.eqt th{font-weight:600;color:var(--mut);text-align:left;padding:3px 4px;font-size:11px}
+.eqt td{padding:2px 4px;border-top:1px solid var(--line)}
+.eqt td.bad{color:#e5484d}
+.eqt input{width:100%;box-sizing:border-box}
+.eqt.dt input{min-width:70px}
+.eqt tr.base td{color:var(--mut)}
+.btn.sm{padding:2px 7px;font-size:11px}
+.pill{display:inline-block;background:#58a6ff22;color:#58a6ff;border:1px solid #58a6ff66;border-radius:10px;padding:0 8px;font-size:11px;vertical-align:middle}
+.an2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:700px){.an2{grid-template-columns:1fr}}
+input.nx.eq{background:#3fb95018;border-color:#3fb95088;color:#7ee2a0}
+input.nx.bad{border-color:#e5484d;background:#e5484d18}
+.dimlbl.eq{color:#7ee2a0}
+.ti.cfgrow b{color:#58a6ff}
+table.kv{width:100%;border-collapse:collapse}
+table.kv td{padding:4px 2px;border-bottom:1px solid var(--line)}
+table.kv td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+#loading{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:100}
+#loading img{width:72px}
+#loading .bar{width:260px;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+#loading .bar i{display:block;height:100%;width:30%;background:var(--acc);animation:ld 1.2s infinite ease-in-out}
+@keyframes ld{0%{margin-left:-30%}100%{margin-left:100%}}
+
+.grp.sm{display:grid;grid-template-rows:repeat(3,24px);grid-auto-flow:column;gap:2px 2px;align-content:start}
+.rb.s{flex-direction:row;width:auto;min-height:0;height:24px;padding:1px 6px 1px 3px;gap:4px;justify-content:flex-start;white-space:nowrap;font-size:11.5px}
+.rb.s svg{width:18px;height:18px;margin:0}
+.rb.s .soon{position:static}
+#dimLayer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.dimlbl{position:absolute;transform:translate(-50%,-50%);background:var(--vp);color:var(--txt);border:1px solid transparent;border-radius:3px;padding:0 4px;font:600 12px/18px "Segoe UI",sans-serif;pointer-events:auto;cursor:pointer;white-space:nowrap}
+.dimlbl:hover{border-color:var(--acc)}
+.dimlbl.sel{color:#fff;background:var(--acc2)}
+.dimlbl.ref{color:var(--mut);font-weight:500}
+.dimlbl.over{color:#fff;background:var(--err)}
+.rel{position:absolute;min-width:15px;height:15px;padding:0 2px;background:#2f5d33;color:#d9f5dc;border-radius:3px;font:700 10px/15px "Segoe UI",sans-serif;text-align:center;pointer-events:auto;cursor:pointer}
+body.light .rel{background:#d4f0d8;color:#1d5a26}
+.rel.sel{background:var(--acc2);color:#fff}
+.rel.over{background:var(--err);color:#fff}
+.dimedit{position:absolute;transform:translate(-50%,-50%);width:90px;z-index:5;font:600 13px "Segoe UI",sans-serif;padding:3px 6px;border:2px solid var(--acc2);border-radius:4px;background:var(--bg);color:var(--txt)}
+#selBox{position:absolute;display:none;pointer-events:none;z-index:4}
+#selBox.win{border:1px solid #4a90d9;background:rgba(150,195,235,.38)}
+#selBox.cross{border:1px dashed #4a90d9;background:rgba(150,215,170,.32)}
+.defst{border-radius:4px;padding:5px 8px;margin:4px 0 8px;font-weight:600;font-size:12px}
+.defst.ok{background:color-mix(in srgb,var(--ok) 20%,transparent);color:var(--ok)}
+.defst.free{background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc)}
+.defst.over{background:color-mix(in srgb,var(--err) 20%,transparent);color:var(--err)}
+.relbtns{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:8px}
+.relbtns .btn{padding:4px 6px;text-align:left;font-size:12px}
+.g{display:inline-block;width:16px;text-align:center;margin-right:4px;font-weight:700;color:var(--ok)}
+.rellist div{display:flex;align-items:center;padding:3px 4px;border-bottom:1px solid var(--line);font-size:12px}
+.rellist div.over{color:var(--err)}
+.rellist button{margin-left:auto;background:none;border:none;color:var(--mut);cursor:pointer;font-size:12px}
+.rellist button:hover{color:var(--err)}
+
+#viewbar{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:1px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:2px 4px;box-shadow:0 2px 8px #0004;z-index:6}
+#viewbar button{width:30px;height:28px;display:flex;align-items:center;justify-content:center;background:none;border:1px solid transparent;border-radius:4px;cursor:pointer;padding:0}
+#viewbar button:hover{background:var(--btnh);border-color:var(--line)}
+#viewbar button.on{background:color-mix(in srgb,var(--acc) 25%,transparent);border-color:var(--acc)}
+#viewbar .vs{width:1px;height:20px;background:var(--line);margin:0 3px}
+#orient{position:absolute;left:20px;top:110px;width:236px;background:var(--panel);border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 22px #0007;z-index:8;display:none;padding:0 6px 8px;font-size:12px}
+#orient.on{display:block}
+#orient .oh{display:flex;align-items:center;gap:4px;padding:5px 2px;cursor:move;border-bottom:1px solid var(--line);margin:0 -6px 6px;padding-left:8px;padding-right:6px;background:var(--panel2);border-radius:6px 6px 0 0}
+#orient .oh b{flex:1}
+#orient .oh button{background:none;border:none;color:var(--mut);cursor:pointer;font-size:12px;padding:1px 4px;border-radius:3px}
+#orient .oh .cls:hover{background:#e5484d;color:#fff}
+#orient .oh .pin.on{background:var(--acc);color:#fff}
+#orient .og{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:4px}
+#orient .og3{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
+#orient .og button,#orient .og3 button,#orient .otop button{display:flex;flex-direction:column;align-items:center;gap:1px;background:none;border:1px solid transparent;border-radius:4px;color:var(--txt);cursor:pointer;padding:3px 0;font:11px "Segoe UI",sans-serif}
+#orient .otop button{flex-direction:row;gap:6px;padding:3px 6px}
+#orient button:hover{background:var(--btnh);border-color:var(--line)}
+.dimbox{position:absolute;z-index:9;background:var(--panel);border:2px solid var(--acc2);border-radius:6px;padding:6px 8px;box-shadow:0 6px 20px #0008;width:220px}
+.dimbox .dt{font-size:11px;color:var(--mut);margin-bottom:4px}
+.dimbox .dr{display:flex;align-items:center;gap:4px}
+.dimbox input{flex:1;font:600 14px "Segoe UI",sans-serif;padding:4px 6px;min-width:0}
+.dimbox span{color:var(--mut);font-size:12px}
+.dimbox button{width:28px;height:28px;border-radius:4px;border:1px solid var(--line);background:var(--panel2);cursor:pointer;font-size:15px}
+.dimbox .ok{color:var(--ok)} .dimbox .no{color:var(--err)}
+.dimbox .dh{font-size:10.5px;color:var(--mut);margin-top:4px}
+.cb{display:flex;align-items:center;gap:6px;padding:3px 2px;font-size:12px;cursor:pointer}
+.cb input{width:auto}
+.ti.child2{padding-left:44px}
+.ti .tw{margin-left:auto;color:var(--mut)}
+.ti .eye{margin-left:auto;color:var(--mut);font-size:11px;padding:0 4px;border-radius:3px}
+.ti .eye:hover{background:var(--line);color:var(--txt)}
+
+.pick{background:var(--panel2);border:1px dashed var(--line);border-radius:4px;padding:6px 8px;margin:6px 0;font-size:12px;display:flex;align-items:center;gap:6px}
+.pick .btn{margin-left:auto;padding:2px 8px;font-size:11px}
+.ptrow{display:grid;grid-template-columns:18px 1fr 1fr 24px;gap:4px;align-items:center;margin:3px 0}
+.ptrow span{color:var(--mut);font-size:11px}
+.ptrow button{background:none;border:none;color:var(--mut);cursor:pointer}
+.ptrow button:hover{color:var(--err)}
+
+#tip{position:fixed;z-index:90;display:none;width:250px;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 26px #0008;padding:9px 12px 10px;font-size:12px;pointer-events:none}
+#tip.on{display:block}
+#tip b{display:block;font-size:13px;margin-bottom:6px}
+#tip .ts{background:#1f242b;border-radius:6px;margin:0 -2px 8px;display:flex;justify-content:center}
+body.light #tip .ts{background:#2a2f37}
+#tip .kbd{float:right;font-weight:600;font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--mut)}
+.vsvg{margin:6px 0}
+.vsec{display:flex;justify-content:center;margin:6px 0 2px}
+.vdet{margin:8px 0;border:1px solid var(--line);border-radius:6px;padding:4px 8px}.vdet summary{cursor:pointer;font-size:12px;color:var(--mut)}
+.vgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.vcard{background:var(--panel2,#262b33);border:1px solid var(--line);border-radius:8px;padding:6px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--fg)}
+.vcard:hover{border-color:#58a6ff;background:#58a6ff14}.vcard span{font-size:11px;text-align:center;line-height:1.2}
+img.vimg{width:104px;height:104px;border-radius:6px;object-fit:cover}
+.vimg{position:relative}.vtop{position:absolute;right:-14px;bottom:-4px;background:#1f242bcc;border-radius:50%}
+#tip .td{color:var(--mut);line-height:1.4}
+#recover{display:none;margin:8px;padding:8px;border:1px solid var(--acc2);border-radius:5px;font-size:12px}
+</style>
+</head>
+<body>
+<div id="loading"><img src="icon.png" alt=""><div style="font-size:18px;font-weight:600">Chiko Form3D <span style="color:var(--acc2)">v1.0.0</span></div><div class="bar"><i></i></div><div id="ldmsg" style="color:var(--mut)">Katı modelleme motoru yükleniyor…</div></div>
+<div id="app">
+  <div id="top">
+    <div id="brand"><img src="icon.png" alt=""><span>Chiko Form3D</span><span class="ver">v1.0.0</span></div>
+    <button class="qb" data-cmd="new" title="Yeni (Ctrl+N)"></button>
+    <button class="qb" data-cmd="open" title="Aç (Ctrl+O): .cf3d, STEP, STL"></button>
+    <button class="qb" data-cmd="save" title="Kaydet (Ctrl+S)"></button>
+    <div class="sep"></div>
+    <button class="qb" data-cmd="undo" title="Geri al (Ctrl+Z)"></button>
+    <button class="qb" data-cmd="redo" title="İleri al (Ctrl+Y)"></button>
+    <div class="sep"></div>
+    <button class="qb" data-cmd="exportSTL" title="STL olarak kaydet">STL</button>
+    <button class="qb" data-cmd="exportSTEP" title="STEP olarak kaydet">STEP</button>
+    <div class="sep"></div>
+    <button class="qb" data-cmd="examples" title="Örnek projeler">Örnekler</button>
+    <button class="qb" data-cmd="theme" title="Açık / koyu tema"></button>
+    <button class="qb" id="updbtn" style="display:none" title="Güncellemeleri denetle (chikomall.github.io/form3d)">Güncellemeler</button>
+    <span id="updinfo" style="display:none;color:#ffb35a;font-size:12px;margin-left:4px"></span>
+    <span id="docname"></span>
+  </div>
+  <div id="ribbon"><div id="rbody"></div><div id="tabs"></div></div>
+  <div id="main">
+    <div id="left"><div class="ph">Model ağacı</div><div id="recover"></div><div id="tree"></div></div>
+    <div id="vp">
+      <canvas id="cube" width="240" height="240"></canvas>
+      <div id="viewbtns"><button data-view="iso">İzometrik</button><button data-view="fit">Sığdır (F)</button><button data-view="normal" title="Ctrl+Space · ikinci basışta arka taraftan">Buna dik</button></div>
+      <div id="sketchbar"><span>Çizim düzenleniyor: <b id="skname"></b></span></div>
+      <div id="confirm"><button class="y" title="Çizimden çık">✓</button><button class="n" title="Çizimi iptal et">✕</button></div>
+      <canvas id="triad" width="140" height="140"></canvas>
+      <div id="hint"></div>
+    </div>
+    <div id="right"><div class="ph" id="rph">Özellikler</div><div id="props"></div></div>
+  </div>
+  <div id="status"><span id="st1">Hazır</span><span id="st2"></span><span class="r">MMGS · mm</span></div>
+</div>
+<div id="ctx"></div>
+<div id="toast"></div>
+<div id="modal"><div id="mbox"></div></div>
+<input type="file" id="fileIn" accept=".cf3d,.step,.stp,.stl" style="display:none">
+<script type="module" src="app.js"></script>
+</body>
+</html>
