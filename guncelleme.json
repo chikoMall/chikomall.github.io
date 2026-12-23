@@ -1,9 +1,9 @@
 {
- "version": "1.10.37",
- "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.37.exe",
- "sha256": "843f52887bb6b3dcac6238e9eba3f1346ffce013532d13d14bb3d05a0eddea0c",
- "size": 5935089,
+ "version": "1.10.38",
+ "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.38.exe",
+ "sha256": "fcc901c5ef16c552bd04f82a5a59462f42b4da3dfed6679350a7440ac4221ce1",
+ "size": 5934743,
  "date": "2026-12-23",
- "notes": "Chiko Molds 1.10.37\nYeni hızlı motor (Turbo): çok çekirdek + C++. Kalıplar aynı, çok daha hızlı.",
- "notes_en": "Chiko Molds 1.10.37"
+ "notes": "Chiko Molds 1.10.38\nKalıp ve maça süreleri ayrı ayrı görünür.",
+ "notes_en": "Chiko Molds 1.10.38"
 }
