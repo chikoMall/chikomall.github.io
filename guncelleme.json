@@ -1,9 +1,9 @@
 {
- "version": "1.10.38",
- "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.38.exe",
- "sha256": "fcc901c5ef16c552bd04f82a5a59462f42b4da3dfed6679350a7440ac4221ce1",
- "size": 5934743,
+ "version": "1.10.39",
+ "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.39.exe",
+ "sha256": "88f22b489b41c0994211ec03d17bbe0ab6f45e1416178780364643d43f6cd486",
+ "size": 5941579,
  "date": "2026-12-23",
- "notes": "Chiko Molds 1.10.38\nKalıp ve maça süreleri ayrı ayrı görünür.",
- "notes_en": "Chiko Molds 1.10.38"
+ "notes": "Chiko Molds 1.10.39\nKaide düzeltmesi (geometrik modeller) + daha hızlı motor.",
+ "notes_en": "Chiko Molds 1.10.39"
 }
