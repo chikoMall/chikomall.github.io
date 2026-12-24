@@ -1,9 +1,9 @@
 {
- "version": "1.10.43",
- "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.43.exe",
- "sha256": "2484913087321105ccd0007264322198ffdbceaafd1796feb9bcb6d9d379cbbe",
- "size": 5945689,
+ "version": "1.10.44",
+ "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.44.exe",
+ "sha256": "17570a7e7e6aeaf58f8bf662a8aa8115c6ccfe4d000ee231db0e9c7c6728f5c5",
+ "size": 5947836,
  "date": "2026-12-24",
- "notes": "Chiko Molds 1.10.43\nSomun düzeltmesi: iri diş, kılavuz uç, 0,7 mm boşluk. Çekirdek ve somunu birlikte yeniden basın.",
- "notes_en": "Chiko Molds 1.10.43"
+ "notes": "Chiko Molds 1.10.44\nAnimasyon: ceketler yukarıdan, somun vidalanarak, sonda 360° dönüş.",
+ "notes_en": "Chiko Molds 1.10.44"
 }
