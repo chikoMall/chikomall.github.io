@@ -19,6 +19,7 @@ img{max-width:340px;border-radius:8px;border:1px solid #dde1ea;float:right;margi
 </li>
 <li><a href="#license">License and account</a></li>
 <li><a href="#files">Files</a></li>
+<li><a href="#section">Section view</a></li>
 <li><a href="#backup">Automatic backup and recovery</a></li>
 <li><a href="#history">History and model tree</a></li>
 <li><a href="#mesh">Mesh tab – analysis and repair</a></li>
@@ -39,7 +40,7 @@ img{max-width:340px;border-radius:8px;border:1px solid #dde1ea;float:right;margi
 <h2 id="start">Getting started</h2>
 <h3 id="installation">Installation</h3>
 <ul>
-<li>Run <code>ChikoCADStudioPro-Kurulum-1.0.0.exe</code>. Windows 10 and 11 (64-bit) are supported. Desktop and Start menu shortcuts are created.</li>
+<li>Run <code>ChikoCADStudioPro-Kurulum-….exe</code>. Windows 10 and 11 (64-bit) are supported. Desktop and Start menu shortcuts are created.</li>
 <li>The program uses the Microsoft Edge <strong>WebView2</strong> component. It ships with Windows 11; on Windows 10 setup downloads and installs it if missing (internet required).</li>
 <li><code>.ccsp</code> project files are associated with the program. Right-click → <strong>Open with</strong> lists it for STL, OBJ, 3MF, STEP and IGES files.</li>
 <li>No installation needed? Run the EXE in the <strong>Tasinabilir</strong> (portable) folder.</li>
@@ -56,8 +57,9 @@ img{max-width:340px;border-radius:8px;border:1px solid #dde1ea;float:right;margi
 <li><strong>Title bar:</strong> menus (File, Edit, View, Tools, Help), the open file name, license badge, language (TR / EN) and theme buttons.</li>
 <li><strong>Ribbon:</strong> Modeling, Sketch, Features, Mesh, Surface, Convert, Parametric, Analysis, Production tabs.</li>
 <li><strong>Model tree (top left):</strong> planes, sketches, parts and each part's operation history.</li>
-<li><strong>Property panel (bottom left):</strong> settings and results of the active command.</li>
-<li><strong>Viewport:</strong> left-drag rotates, middle / right-drag pans, the wheel zooms toward the cursor. The small bar at the top right has fit, view directions, display style and grid.</li>
+<li><strong>Property panel (bottom left):</strong> settings and results of the active command. <strong>Enter</strong> applies, <strong>Esc</strong> cancels. Drag the edge of the left panel to make it wider.</li>
+<li><strong>Viewport:</strong> left-drag rotates, middle / right-drag pans, the wheel zooms toward the cursor. The small bar at the top has fit, view directions, perspective, display style, <strong>section view</strong> and grid.</li>
+<li><strong>Long operations:</strong> computations that take longer than 1.5 seconds show a <strong>Stop</strong> button in the progress bar; pressing it stops the work and leaves the model as it was.</li>
 <li><strong>Status bar:</strong> state, last backup time, triangle count, unit (mm), camera type.</li>
 </ul>
 <h2 id="license">License and account</h2>
@@ -93,8 +95,19 @@ img{max-width:340px;border-radius:8px;border:1px solid #dde1ea;float:right;margi
 </tbody>
 </table>
 <ul>
+<li><strong>Open (Ctrl+O)</strong> shows the Windows file dialog; you can select several files at once. Recently opened files are listed in the <strong>File</strong> menu.</li>
+<li>With unsaved work, the program asks <strong>Save / Do not save / Cancel</strong> before a new project, opening another project, updating or closing the window. If saving fails (disk full, file open elsewhere) the old file stays intact.</li>
 <li>Units are millimetres. A part without operations is exported with exactly the same coordinates.</li>
 <li><strong>Measure (M):</strong> click two points; points snap to nearby vertices. Distance and ΔX / ΔY / ΔZ are shown.</li>
+</ul>
+<h2 id="section">Section view</h2>
+<p><img alt="Section view" src="../ipuclari/secview.gif" /></p>
+<p>Cuts the model with a plane to show the inside: use it to check wall thickness, cavities and pockets. Open it with <strong>K</strong>, the section button in the view bar or <strong>Analysis → Section view</strong>. It is only a view; the model and exported files do not change.</p>
+<ul>
+<li>Choose the <strong>X / Y / Z</strong> axis and move the section with the slider or by typing millimetres. The half facing you is removed; <strong>Show the other side</strong> flips it.</li>
+<li>The cut face is filled with hatching; turn off <strong>Fill the cut face</strong> for models that are not closed.</li>
+<li>While the section is on, use <strong>Measure (M)</strong> and click the edges of the cut face: points snap to the section outline, so you read the wall thickness directly.</li>
+<li>The section stays on when the panel is closed; press <strong>K</strong> and choose <strong>Turn section off</strong> (or press K again while the panel is open).</li>
 </ul>
 <h2 id="backup">Automatic backup and recovery</h2>
 <ul>
@@ -105,7 +118,8 @@ img{max-width:340px;border-radius:8px;border:1px solid #dde1ea;float:right;margi
 </ul>
 <h2 id="history">History and model tree</h2>
 <p><strong>Place at origin:</strong> an opened STL / OBJ / STEP model is placed at the origin automatically (centred in XY, bottom at Z = 0). It shows in the history as <strong>Place at origin</strong>; suppress it to return the model to its original file position. Files opened together (an assembly) get one common shift, so their relative positions are kept. Turn it off in Settings → <em>Place imported model at origin</em>.</p>
-<p>Each part keeps its operations in order: Import, Move-1, Extrude-1, Auto repair-1… Click an operation and change its value; later operations recompute. Right-click → <strong>Suppress</strong> disables an operation temporarily; <strong>Delete</strong> removes it. An operation that cannot be computed is marked with a red ⚠ and suppressed; the rest of the chain keeps working. <strong>Ctrl+Z / Ctrl+Y</strong> undo / redo.</p>
+<p>Each part keeps its operations in order: Import, Move-1, Extrude-1, Auto repair-1… Click an operation and change its value; later operations recompute. Right-click → <strong>Suppress</strong> disables an operation temporarily; <strong>Delete</strong> removes it. <strong>Ctrl+Z / Ctrl+Y</strong> undo / redo.</p>
+<p><strong>When a dimension changes:</strong> if you change an earlier value (e.g. extrude depth 20 → 30), later fillets, chamfers, shells, sketches drawn on faces and holes follow their own edge or face. A new operation that cannot be computed (e.g. too large a radius) is not added; the reason is shown and the panel stays open with the same values. If an existing operation can no longer be computed, only that one is marked with a red ⚠ and suppressed; the rest of the chain keeps working.</p>
 <h2 id="mesh">Mesh tab – analysis and repair</h2>
 <p><img alt="Mesh analysis" src="../ipuclari/analyze.gif" /></p>
 <ul>
@@ -117,9 +131,9 @@ img{max-width:340px;border-radius:8px;border:1px solid #dde1ea;float:right;margi
 </ul>
 <h2 id="modeling">Modeling tab – solid operations</h2>
 <ul>
-<li><strong>Primitive:</strong> box, cylinder, cone, sphere, prism, tube. Change dimensions later from the "Import" row in the tree.</li>
+<li><strong>Primitive:</strong> box, cylinder, cone, sphere, prism, tube. Change dimensions later from the first row in the tree. Fillet, Chamfer, Shell, Draft and STEP export turn a primitive into a real solid automatically.</li>
 <li><strong>Union / Subtract / Intersect:</strong> Ctrl + click at least two parts; the first selected is the target.</li>
-<li><strong>Split union:</strong> splits a part made with Union back into separate objects at any time; the joined parts return with their names and positions. Right-click a union in the history to split that one.</li>
+<li><strong>Split union:</strong> splits a part made with Union back into separate objects at any time; the joined parts return with their names, colors and positions; solid bodies and primitives come back with editable dimensions. If you moved the part after the union, it splits at its new place. Right-click a union in the history to split that one.</li>
 <li><strong>Fasteners (Bolt, Nut, Screw, Washer):</strong> M1–M36. Picking a size fills in ISO values; type your own length (L), thread length (b), pitch and head sizes. Threads are modelled as a real helix. Screws: socket cap, countersunk, button, pan head and wood screw; drives: hex, cross, slot. <strong>Print clearance</strong> adds thread play so printed bolts and nuts fit (0.1–0.15 mm resin, 0.2–0.3 mm FDM).</li>
 <li><strong>Cut / Split:</strong> with X / Y / Z or a reference plane, position and tilt angle. Cut removes one side, Split makes two parts; the cut face is capped.</li>
 <li><strong>Mirror</strong>, <strong>Drill hole</strong>, <strong>Linear / Circular pattern</strong>, <strong>Lay face flat (L)</strong>, <strong>Align</strong>, <strong>Plane</strong>.</li>
@@ -134,16 +148,18 @@ img{max-width:340px;border-radius:8px;border:1px solid #dde1ea;float:right;margi
 - <strong>Tools:</strong> Line (L), Rectangle (R), Circle (C), Arc (A), Ellipse (E), Polygon (P), Spline (S), Point (N), Offset (O), Trim (T), Construction.
 - <strong>Dimensions while sketching:</strong> as in SolidWorks, a circle shows its diameter, a rectangle its width and height, an arc its radius right on the shape, and a <strong>Modify</strong> box opens: type the value and press Enter (✓) or Esc (✕). Arrows or the mouse wheel step the value and the shape updates live. Turn it off with "Add dimensions while sketching" in the sketch panel.
 - <strong>Offset (O):</strong> click the line, arc or circle to offset; the connected chain is selected together. Check the dashed preview, type the distance, flip if needed, then Apply or Enter.
-- <strong>Smart dimension (D):</strong> line → length, circle → diameter, arc → radius, two points → distance, two lines → angle. Double-click a dimension to change it; expressions such as <code>=Diameter/2</code> are allowed (shown with Σ).
+- <strong>Smart dimension (D):</strong> as in SolidWorks, click an item (and a second one if you like); the dimension follows the pointer, is placed where you click, and the <strong>Modify</strong> box opens. Line → length, circle → diameter, arc → radius, ellipse → semi-axis, two points or two circles → distance, point / circle + line → perpendicular distance, two lines → angle, two parallel lines → spacing. For a slanted line or two points, move the pointer above or below for a <strong>horizontal</strong>, to the side for a <strong>vertical</strong>, and diagonally for a <strong>direct</strong> distance.
+- <strong>Changing and moving dimensions:</strong> double-click a dimension to type a new value; expressions such as <code>=Diameter/2</code> are allowed (shown with Σ). Drag the dimension text to move it.
 - <strong>Relations:</strong> horizontal, vertical, parallel, perpendicular, equal, collinear, tangent, concentric, coincident, on entity, midpoint, symmetric, fix.
 - <strong>Colors:</strong> blue under-defined, black fully defined, red over-defined, dashed orange construction.</p>
 <h2 id="features">Features tab – solid modeling</h2>
 <p><img alt="Extrude" src="../ipuclari/c-extrude.gif" /></p>
-<p>The workflow matches SolidWorks: draw a sketch → pick a command in the Features tab → choose the sketch and values in the panel (orange preview) → <strong>Apply</strong>.</p>
+<p>The workflow matches SolidWorks: draw a sketch → pick a command in the Features tab → choose the sketch and values in the panel (orange preview) → <strong>Apply</strong> or Enter.</p>
 <ul>
-<li><strong>Extrude arrow:</strong> the big purple arrow shows the extrude direction. Drag its tip: a ruler appears and the depth changes in 1 mm steps (0.1 mm with Shift). Dragging past the base or clicking the small grey arrow flips the direction.</li>
+<li><strong>Extrude arrow:</strong> the big purple arrow shows the extrude direction. Drag its tip: a ruler appears and the depth changes in 1 mm steps (0.1 mm with Shift). Dragging past the base or clicking the small grey arrow flips the direction. <strong>Extend in the second direction</strong> gives the other side of the sketch its own depth.</li>
 <li><strong>Extrude</strong>, <strong>Revolve</strong> (vases, pots, bowls), <strong>Sweep</strong>, <strong>Loft</strong>, <strong>Extruded cut / Revolved cut</strong>.</li>
-<li><strong>Fillet / Chamfer:</strong> click edges or "All edges". <strong>Shell:</strong> click the face to open. <strong>Draft</strong>, <strong>Rib</strong>.</li>
+<li><strong>Fillet / Chamfer:</strong> click edges or "All edges". <strong>Shell:</strong> click the face to open. <strong>Draft</strong>, <strong>Rib</strong>. For fillet, chamfer, shell and draft the real result is shown on the model before you apply, with changed faces in orange; if a value cannot work, the panel says why.</li>
+<li>On an STL part, Fillet and Shell open their Surface tab equivalents (Mesh fillet, Hollow).</li>
 <li><strong>Hole wizard:</strong> simple, counterbore, countersink, tapped; ISO M2–M12 or custom diameter.</li>
 <li><strong>STEP open / save:</strong> solid bodies open in SolidWorks with real surfaces.</li>
 <li>Extrude, cut, revolve, sweep, loft, rib and hole also work on STL parts.</li>
@@ -224,8 +240,12 @@ img{max-width:340px;border-radius:8px;border:1px solid #dde1ea;float:right;margi
 <td>Fit / Front, back, left, right, top, bottom, isometric</td>
 </tr>
 <tr>
-<td>P / D / W / G</td>
-<td>Perspective–orthographic / Display style / Wireframe / Grid</td>
+<td>P / D / W / G / K</td>
+<td>Perspective–orthographic / Display style / Wireframe / Grid / Section view</td>
+</tr>
+<tr>
+<td>Enter / Esc</td>
+<td>Apply the open command / Cancel</td>
 </tr>
 <tr>
 <td>Ctrl+B</td>
@@ -245,7 +265,8 @@ img{max-width:340px;border-radius:8px;border:1px solid #dde1ea;float:right;margi
 <li>Use <strong>Help → Report a problem / support</strong> any time for questions, problems or suggestions.</li>
 <li>If a model looks broken, try <strong>Mesh → Mesh analysis</strong> and <strong>Auto repair</strong> first.</li>
 <li>For very large models (over 5 million triangles) reduce the count with <strong>Decimate</strong> first. <strong>Tools → Performance test</strong> measures your computer.</li>
-<li>If a solid command fails (e.g. too large a fillet radius) the feature is marked ⚠; reduce the value.</li>
+<li>If a solid command fails (e.g. too large a fillet radius) the panel says why; reduce the value and press <strong>Apply</strong> again.</li>
+<li>If the display engine (WebView2) or the graphics driver crashes, the program reloads its interface or offers to restart; the last backup is offered at start. If it happens often, update your graphics driver.</li>
 </ul>
 <h2 id="videos">Training videos</h2>
 <p>Open them from <strong>Help → Training videos</strong> (internet needed); they are also in the <strong>Egitim-Videolari</strong> folder of the package.</p>

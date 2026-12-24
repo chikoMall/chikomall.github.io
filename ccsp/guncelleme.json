@@ -1,9 +1,9 @@
 {
- "version": "1.1.0",
- "url": "https://chikomall.github.io/ccsp/indir/ChikoCADStudioPro-Kurulum-1.1.0.exe",
- "sha256": "20daf87e835672d62641f9818043c97bd0446b0f45251d493b1b691641d36dda",
- "size": 22779160,
- "date": "2026-12-20",
- "notes": "Chiko CAD Studio Pro 1.1.0\n• M1–M36 cıvata, somun, vida ve pul\n• Birleştirmeyi ayır\n• Çizerken ölçü ve Değiştir kutusu (SolidWorks gibi)\n• Ekstrüzyonda sürüklenebilir yön oku ve cetvel\n• Ofsette tıklayarak seçim; Unsurlar / Çizim adları",
- "notes_en": "Chiko CAD Studio Pro 1.1.0\n• M1–M36 bolts, nuts, screws and washers\n• Split union\n• Dimensions while sketching with Modify box\n• Draggable extrude arrow with ruler\n• Click-to-select offset"
+ "version": "1.2.0",
+ "url": "https://chikomall.github.io/ccsp/indir/ChikoCADStudioPro-Kurulum-1.2.0.exe",
+ "sha256": "1bc2bdf50403cda154a6d3c1f9266631f959259a66f720b1f345a94ad90c950c",
+ "size": 22887652,
+ "date": "2026-12-25",
+ "notes": "Chiko CAD Studio Pro 1.2.0\n• Kesit görünümü (K): modelin içini görün, et kalınlığını ölçün\n• Bir ölçü değişince yuvarlatma, pah, kabuk, delik ve yüzdeki çizimler yerini korur\n• Köşe yuvarlat, Pah, Kabuk ve Çıkış açısında gerçek önizleme; temel şekillerde de çalışır\n• Akıllı ölçü SolidWorks'teki gibi: ölçü imleçle gezer, yatay / dikey / doğrudan\n• Aç düğmesi Windows dosya penceresini kullanır; son dosyalar listesi\n• Kaydedilmemiş çalışma sorulmadan kapanmaz; çökmede son yedek önerilir\n• Çok delikli parçalarda çok daha hızlı; birçok düzeltme",
+ "notes_en": "Chiko CAD Studio Pro 1.2.0\n• Section view (K): see inside the model and measure wall thickness\n• Fillets, chamfers, shells, holes and sketches on faces stay in place when a dimension changes\n• Real preview for Fillet, Chamfer, Shell and Draft; they also work on primitives\n• Smart dimension works like SolidWorks: it follows the pointer, horizontal / vertical / direct\n• Open uses the Windows file dialog; recent files list\n• Unsaved work is never closed without asking; the last backup is offered after a crash\n• Much faster on parts with many holes; many fixes"
 }

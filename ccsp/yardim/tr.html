@@ -19,6 +19,7 @@ img{max-width:340px;border-radius:8px;border:1px solid #dde1ea;float:right;margi
 </li>
 <li><a href="#lisans">Lisans ve üyelik</a></li>
 <li><a href="#dosyalar">Dosyalar</a></li>
+<li><a href="#kesit">Kesit görünümü</a></li>
 <li><a href="#yedek">Otomatik yedek ve kurtarma</a></li>
 <li><a href="#gecmis">İşlem geçmişi ve model ağacı</a></li>
 <li><a href="#mesh">Mesh sekmesi – analiz ve onarım</a></li>
@@ -39,7 +40,7 @@ img{max-width:340px;border-radius:8px;border:1px solid #dde1ea;float:right;margi
 <h2 id="baslarken">Başlarken</h2>
 <h3 id="kurulum">Kurulum</h3>
 <ul>
-<li><code>ChikoCADStudioPro-Kurulum-1.0.0.exe</code> dosyasını çalıştırın. Windows 10 ve 11 (64 bit) desteklenir. Masaüstü ve Başlat menüsü kısayolu oluşur.</li>
+<li><code>ChikoCADStudioPro-Kurulum-….exe</code> dosyasını çalıştırın. Windows 10 ve 11 (64 bit) desteklenir. Masaüstü ve Başlat menüsü kısayolu oluşur.</li>
 <li>Program Microsoft Edge <strong>WebView2</strong> bileşenini kullanır. Windows 11'de hazırdır; Windows 10'da yoksa kurulum otomatik indirip kurar (internet gerekir).</li>
 <li><code>.ccsp</code> proje dosyaları programla ilişkilendirilir. STL, OBJ, 3MF, STEP ve IGES dosyalarında sağ tık → <strong>Birlikte aç</strong> listesinde program görünür.</li>
 <li>Kurulum istemiyorsanız paketteki <strong>Tasinabilir</strong> klasöründeki EXE doğrudan çalışır.</li>
@@ -56,8 +57,9 @@ img{max-width:340px;border-radius:8px;border:1px solid #dde1ea;float:right;margi
 <li><strong>Üst çubuk:</strong> menüler (Dosya, Düzenle, Görünüm, Araçlar, Yardım), açık dosya adı, lisans etiketi, dil (TR / EN) ve tema düğmeleri.</li>
 <li><strong>Şerit:</strong> Modelleme, Çizim, Unsurlar, Mesh, Yüzey, Dönüştür, Parametrik, Analiz, Üretim sekmeleri.</li>
 <li><strong>Model ağacı (sol üst):</strong> düzlemler, çizimler, parçalar ve her parçanın işlem geçmişi.</li>
-<li><strong>Özellik paneli (sol alt):</strong> seçili komutun ayarları ve sonuçları.</li>
-<li><strong>Görünüm:</strong> sol sürükle döndür, orta / sağ sürükle kaydır, tekerlek imlece doğru yakınlaştır. Sağ üstteki küçük çubukta sığdır, görünüm yönleri, görüntü biçimi ve ızgara.</li>
+<li><strong>Özellik paneli (sol alt):</strong> seçili komutun ayarları ve sonuçları. <strong>Enter</strong> Uygula, <strong>Esc</strong> Vazgeç yerine geçer. Sol panelin kenarını sürükleyerek genişletebilirsiniz.</li>
+<li><strong>Görünüm:</strong> sol sürükle döndür, orta / sağ sürükle kaydır, tekerlek imlece doğru yakınlaştır. Üstteki küçük çubukta sığdır, görünüm yönleri, perspektif, görüntü biçimi, <strong>kesit görünümü</strong> ve ızgara.</li>
+<li><strong>Uzun işlemler:</strong> 1,5 saniyeden uzun süren hesaplamalarda ilerleme çubuğunda <strong>Vazgeç</strong> çıkar; basınca işlem durur, model önceki hâlinde kalır.</li>
 <li><strong>Durum çubuğu:</strong> işlem durumu, son yedek saati, üçgen sayısı, birim (mm), kamera türü.</li>
 </ul>
 <h2 id="lisans">Lisans ve üyelik</h2>
@@ -93,8 +95,19 @@ img{max-width:340px;border-radius:8px;border:1px solid #dde1ea;float:right;margi
 </tbody>
 </table>
 <ul>
+<li><strong>Aç (Ctrl+O)</strong> Windows'un dosya seçme penceresini açar; birden çok dosyayı birlikte seçebilirsiniz. Son açılan dosyalar <strong>Dosya</strong> menüsünün altında listelenir.</li>
+<li>Kaydedilmemiş çalışma varken yeni proje, başka proje açma, güncelleme ya da pencereyi kapatma sırasında program <strong>Kaydet / Kaydetme / Vazgeç</strong> diye sorar. Kaydetme sırasında hata olursa (disk dolu, dosya başka programda açık) eski dosya bozulmaz.</li>
 <li>Birim milimetredir. Hiç işlem yapılmamış bir parça birebir aynı koordinatlarla dışa aktarılır.</li>
 <li><strong>Ölç (M):</strong> iki noktaya tıklayın; köşelere yaklaşınca nokta köşeye yapışır. Mesafe ve ΔX / ΔY / ΔZ gösterilir.</li>
+</ul>
+<h2 id="kesit">Kesit görünümü</h2>
+<p><img alt="Kesit görünümü" src="../ipuclari/secview.gif" /></p>
+<p>Modeli bir düzlemle kesip içini gösterir: et kalınlığını, iç boşluğu, yuvaları kontrol etmek için. <strong>K</strong> tuşu, görünüm çubuğundaki kesit düğmesi ya da <strong>Analiz → Kesit görünümü</strong> ile açılır. Yalnız görünümdür; model ve dışa aktarılan dosya değişmez.</p>
+<ul>
+<li><strong>X / Y / Z</strong> eksenini seçin, kaydırıcıyla ya da milimetre yazarak kesitin yerini değiştirin. Size bakan yarı atılır; <strong>Diğer tarafı göster</strong> tersine çevirir.</li>
+<li>Kesilen yüz taranmış olarak doldurulur; kapalı olmayan modellerde <strong>Kesilen yüzü doldur</strong>'u kapatabilirsiniz.</li>
+<li>Kesit açıkken <strong>Ölç (M)</strong> ile kesilen yüzün kenarlarına tıklayın: nokta kesit çizgisine yapışır, et kalınlığını doğrudan okursunuz.</li>
+<li>Panel kapansa da kesit açık kalır; <strong>K</strong>'ye basıp <strong>Kesiti kapat</strong> deyin (ya da panel açıkken yeniden K).</li>
 </ul>
 <h2 id="yedek">Otomatik yedek ve kurtarma</h2>
 <ul>
@@ -105,7 +118,8 @@ img{max-width:340px;border-radius:8px;border:1px solid #dde1ea;float:right;margi
 </ul>
 <h2 id="gecmis">İşlem geçmişi ve model ağacı</h2>
 <p><strong>Orijine yerleştirme:</strong> Açılan STL / OBJ / STEP modeli otomatik olarak orijine konur (XY ortada, taban Z = 0). Geçmişte <strong>Orijine yerleştir</strong> adımı olarak görünür; bastırırsanız model dosyadaki özgün konumuna döner. Birlikte seçilip açılan dosyalar (montaj) ortak kaydırılır, birbirine göre konumları korunur. Ayarlar → <em>İçe aktarılan modeli orijine yerleştir</em> ile kapatılabilir.</p>
-<p>Her parçanın altında yapılan işlemler sırayla tutulur: İçe aktar, Taşı-1, Ekstrüzyon-1, Otomatik onar-1… Bir işleme tıklayıp değerini değiştirdiğinizde sonraki işlemler yeniden hesaplanır. Sağ tık → <strong>Bastır</strong> işlemi geçici olarak devre dışı bırakır; <strong>Sil</strong> kaldırır. Hesaplanamayan bir işlem kırmızı ⚠ ile işaretlenip bastırılır, zincirin kalanı çalışmaya devam eder. <strong>Ctrl+Z / Ctrl+Y</strong> geri al / ileri al.</p>
+<p>Her parçanın altında yapılan işlemler sırayla tutulur: İçe aktar, Taşı-1, Ekstrüzyon-1, Otomatik onar-1… Bir işleme tıklayıp değerini değiştirdiğinizde sonraki işlemler yeniden hesaplanır. Sağ tık → <strong>Bastır</strong> işlemi geçici olarak devre dışı bırakır; <strong>Sil</strong> kaldırır. <strong>Ctrl+Z / Ctrl+Y</strong> geri al / ileri al.</p>
+<p><strong>Ölçü değişince:</strong> önceki bir ölçüyü değiştirdiğinizde (ör. ekstrüzyon derinliği 20 → 30) sonraki köşe yuvarlatma, pah, kabuk, yüze çizilmiş çizimler ve delikler kendi kenarını / yüzünü izler. Yeni eklenen bir işlem hesaplanamazsa (ör. çok büyük yarıçap) hiç eklenmez, nedeni yazılır ve panel aynı değerlerle açık kalır. Eski bir işlem yeni ölçüyle hesaplanamaz olursa yalnız o işlem kırmızı ⚠ ile işaretlenip bastırılır, zincirin kalanı çalışmaya devam eder.</p>
 <h2 id="mesh">Mesh sekmesi – analiz ve onarım</h2>
 <p><img alt="Mesh analizi" src="../ipuclari/analyze.gif" /></p>
 <ul>
@@ -117,9 +131,9 @@ img{max-width:340px;border-radius:8px;border:1px solid #dde1ea;float:right;margi
 </ul>
 <h2 id="modelleme">Modelleme sekmesi – katı işlemler</h2>
 <ul>
-<li><strong>Temel şekil:</strong> kutu, silindir, koni, küre, prizma, boru. Ağaçtaki "İçe aktar" satırından ölçüler sonradan değiştirilebilir.</li>
+<li><strong>Temel şekil:</strong> kutu, silindir, koni, küre, prizma, boru. Ağaçtaki ilk satırdan ölçüler sonradan değiştirilebilir. Köşe yuvarlat, Pah, Kabuk, Çıkış açısı ya da STEP kaydı kullanınca şekil kendiliğinden gerçek katıya çevrilir.</li>
 <li><strong>Birleştir / Çıkar / Kesiştir:</strong> Ctrl + tık ile en az iki parça seçin; ilk seçilen hedeftir.</li>
-<li><strong>Birleştirmeyi ayır:</strong> Birleştir ile tek gövde yapılmış parçayı istediğiniz zaman yeniden ayrı nesnelere böler; birleştirilen parçalar eski adları ve konumlarıyla geri gelir. Belirli bir birleştirmeyi ayırmak için geçmişte ona sağ tıklayın.</li>
+<li><strong>Birleştirmeyi ayır:</strong> Birleştir ile tek gövde yapılmış parçayı istediğiniz zaman yeniden ayrı nesnelere böler; birleştirilen parçalar eski adları, renkleri ve yerleriyle geri gelir; katı gövdeler ve temel şekiller ölçüleri değiştirilebilir hâlde döner. Birleştirdikten sonra taşıdıysanız yeni yerinde ayrılır. Belirli bir birleştirmeyi ayırmak için geçmişte ona sağ tıklayın.</li>
 <li><strong>Bağlantı elemanları (Cıvata, Somun, Vida, Pul):</strong> M1–M36 arası. Ölçüyü seçince ISO değerleri gelir; boy (L), diş boyu (b), diş adımı ve baş ölçülerini kendiniz yazabilirsiniz. Diş gerçek helis olarak modellenir. Vida tipleri: imbus, havşa, mercimek, yuvarlak başlı ve ağaç vidası; yuva: imbus, yıldız, düz. <strong>Baskı boşluğu</strong> basılacak cıvata–somun çiftinin birbirine geçmesi için diş boşluğu verir (reçinede 0,1–0,15 mm, FDM'de 0,2–0,3 mm). Cıvatada "Uygun somunu da ekle" ile somun yanına konur. Oluşturulan elemanın ölçüleri geçmişte ilk adıma tıklayıp değiştirilebilir.</li>
 </ul>
 <p><img alt="Cıvata" src="../ipuclari/f-bolt.gif" />
@@ -135,16 +149,18 @@ img{max-width:340px;border-radius:8px;border:1px solid #dde1ea;float:right;margi
 - <strong>Araçlar:</strong> Çizgi (L), Dikdörtgen (R), Daire (C), Yay (A), Elips (E), Çokgen (P), Spline (S), Nokta (N), Ofset (O), Objeleri dönüştür (U), Buda (T), Yapı çizgisi.
 - <strong>Çizerken ölçü:</strong> SolidWorks'teki gibi daire çizince çapı, dikdörtgen çizince eni ve boyu, yay çizince yarıçapı doğrudan şeklin üzerinde ölçü olarak çıkar ve <strong>Değiştir</strong> kutusu açılır: değeri yazıp Enter (✓) deyin, Esc (✕) ile olduğu gibi bırakın. Kutudaki oklarla ya da fare tekerleğiyle değer adım adım değişir ve şekil anında güncellenir. Çizgilerin boyu da ölçü olarak eklenir. İstemezseniz çizim panelinde "Çizerken ölçü ekle" kutusunu kapatın.
 - <strong>Ofset (O):</strong> Ofsetlenecek çizgiye, yaya ya da daireye doğrudan tıklayın; uç uca bağlı zincir birlikte seçilir (tekrar tıklamak seçimi kaldırır). Kesikli önizlemeye bakın, mesafeyi yazın, gerekirse Yönü çevir deyin, Uygula ya da Enter.
-- <strong>Akıllı ölçü (D):</strong> çizgi → uzunluk, daire → çap, yay → yarıçap, iki nokta → mesafe, iki çizgi → açı. Ölçüye çift tıklayıp değiştirin; <code>=Çap/2</code> gibi ifade de yazılabilir (Σ işaretli olur).
+- <strong>Akıllı ölçü (D):</strong> SolidWorks'teki gibi önce öğeye (isterseniz ikinci öğeye de) tıklayın; ölçü imleçle birlikte gezer, tıkladığınız yere yerleşir ve <strong>Değiştir</strong> kutusu açılır. Çizgi → uzunluk, daire → çap, yay → yarıçap, elips → yarı eksen, iki nokta ya da iki daire → mesafe, nokta / daire + çizgi → dik mesafe, iki çizgi → açı, paralel iki çizgi → aralık. Eğik çizgide ve iki noktada imleci üste ya da alta çekerseniz <strong>yatay</strong>, yana çekerseniz <strong>dikey</strong>, çapraza çekerseniz <strong>doğrudan</strong> mesafe verilir.
+- <strong>Ölçüyü değiştirme ve taşıma:</strong> ölçüye çift tıklayıp yeni değeri yazın; <code>=Çap/2</code> gibi ifade de yazılabilir (Σ işaretli olur). Ölçü yazısını fareyle sürükleyerek yerini değiştirebilirsiniz.
 - <strong>İlişkiler:</strong> yatay, dikey, paralel, dik, eşit, eşdoğrusal, teğet, eş merkezli, çakışık, üzerinde, orta nokta, simetrik, sabitle.
 - <strong>Renkler:</strong> mavi eksik tanımlı, siyah tam tanımlı, kırmızı çelişkili, turuncu kesikli yapı çizgisi.</p>
 <h2 id="ozellikler">Unsurlar sekmesi – katı modelleme</h2>
 <p><img alt="Ekstrüzyon" src="../ipuclari/c-extrude.gif" /></p>
-<p>Çalışma sırası SolidWorks'teki gibidir: Çizimin → Unsurlar sekmesinde komut seçin → panelde çizimi ve değerleri girin (turuncu önizleme) → <strong>Uygula</strong>.</p>
+<p>Çalışma sırası SolidWorks'teki gibidir: çizimi yapın → Unsurlar sekmesinde komut seçin → panelde çizimi ve değerleri girin (turuncu önizleme) → <strong>Uygula</strong> ya da Enter.</p>
 <ul>
-<li><strong>Ekstrüzyon:</strong> büyük mor ok ekstrüzyonun yönünü gösterir. Okun ucundan tutup sürükleyin: yanında cetvel çıkar, derinlik milimetre adımlarla değişir (Shift ile 0,1 mm). Oku tabanın öbür tarafına çekmek ya da alttaki küçük gri oka tıklamak yönü çevirir.</li>
+<li><strong>Ekstrüzyon:</strong> büyük mor ok ekstrüzyonun yönünü gösterir. Okun ucundan tutup sürükleyin: yanında cetvel çıkar, derinlik milimetre adımlarla değişir (Shift ile 0,1 mm). Oku tabanın öbür tarafına çekmek ya da alttaki küçük gri oka tıklamak yönü çevirir. <strong>İkinci yöne de uzat</strong> ile çizimin öbür yanına ayrı bir derinlik verilir.</li>
 <li><strong>Döndürme</strong> (vazo, saksı, kase), <strong>Süpürme</strong>, <strong>Loft</strong>, <strong>Ekstrüzyon kes / Döndürerek kes</strong>.</li>
-<li><strong>Köşe yuvarlat / Pah:</strong> kenarlara tıklayın ya da "Tüm kenarlar". <strong>Kabuk:</strong> açık kalacak yüze tıklayın. <strong>Çıkış açısı</strong>, <strong>Nervür</strong>.</li>
+<li><strong>Köşe yuvarlat / Pah:</strong> kenarlara tıklayın ya da "Tüm kenarlar". <strong>Kabuk:</strong> açık kalacak yüze tıklayın. <strong>Çıkış açısı</strong>, <strong>Nervür</strong>. Yuvarlatma, pah, kabuk ve çıkış açısında sonuç uygulamadan önce modelin üzerinde gerçek hâliyle görünür, değişen yüzler turuncudur; değer olmuyorsa nedeni panelde yazar.</li>
+<li>STL parçada Köşe yuvarlat ve Kabuk, Yüzey sekmesindeki karşılığını (Kenar yuvarlat, Et kalınlığı) açar.</li>
 <li><strong>Delik sihirbazı:</strong> Düz, Havşa düz, Havşa, Kılavuz; ISO M2–M12 ya da özel çap.</li>
 <li><strong>STEP aç / kaydet:</strong> katı gövdeler SolidWorks'te gerçek yüzeyleriyle açılır.</li>
 <li>Ekstrüzyon, kesme, döndürme, süpürme, loft, nervür ve delik STL parçalarda da çalışır.</li>
@@ -172,7 +188,7 @@ img{max-width:340px;border-radius:8px;border:1px solid #dde1ea;float:right;margi
 <li><strong>Denklemler:</strong> global değişkenler ve modeldeki bütün ölçüler tek tabloda. Değer yerine <code>=</code> ile ilişki yazın: <code>=Çap/2</code>, <code>=Yükseklik-Duvar*2</code>, <code>=max(3; Çap*0,05)</code>, <code>=if(Çap&gt;120; 8; 5)</code>. Hatalı ifade ya da döngüsel başvuru ⚠ ile gösterilir, model bozulmaz.</li>
 <li><strong>Varsayılan ölçülere dön</strong> / <strong>Şimdikini varsayılan yap</strong>.</li>
 <li><strong>Konfigürasyonlar:</strong> aynı modelin Küçük / Orta / Büyük gibi ölçü takımları; bastırma durumları da konfigürasyona göre saklanır.</li>
-<li><strong>Geri sar / İleri sar:</strong> geri sarma çubuğunu taşır; araya özellik eklenebilir. <strong>Bağımlılıklar</strong>, <strong>Yeniden oluştur (Ctrl+B)</strong>.</li>
+<li><strong>Geri sar / İleri sar:</strong> geri sarma çubuğunu taşır; araya unsur eklenebilir. <strong>Bağımlılıklar</strong>, <strong>Yeniden oluştur (Ctrl+B)</strong>.</li>
 </ul>
 <h2 id="uretim">Üretim sekmesi – 3D baskı ve üretim</h2>
 <p><img alt="Duvar kalınlığı" src="../ipuclari/pr-thick.gif" /></p>
@@ -225,8 +241,12 @@ img{max-width:340px;border-radius:8px;border:1px solid #dde1ea;float:right;margi
 <td>Sığdır / Ön, arka, sol, sağ, üst, alt, izometrik</td>
 </tr>
 <tr>
-<td>P / D / W / G</td>
-<td>Perspektif–ortografik / Görüntü biçimi / Tel kafes / Izgara</td>
+<td>P / D / W / G / K</td>
+<td>Perspektif–ortografik / Görüntü biçimi / Tel kafes / Izgara / Kesit görünümü</td>
+</tr>
+<tr>
+<td>Enter / Esc</td>
+<td>Açık komutu uygula / Vazgeç</td>
 </tr>
 <tr>
 <td>Ctrl+B</td>
@@ -246,7 +266,8 @@ img{max-width:340px;border-radius:8px;border:1px solid #dde1ea;float:right;margi
 <li><strong>Yardım → Hata bildir / destek</strong> ile istediğiniz zaman soru, sorun ya da öneri gönderebilirsiniz.</li>
 <li>Model bozuk görünüyorsa önce <strong>Mesh → Mesh analizi</strong> ve <strong>Otomatik onar</strong> deneyin.</li>
 <li>Çok büyük modellerde (5 milyon üçgen üzeri) önce <strong>Basitleştir</strong> ile üçgen sayısını azaltın. <strong>Araçlar → Performans testi</strong> bilgisayarınızın hızını ölçer.</li>
-<li>Katı komutu hata verirse (ör. çok büyük köşe yarıçapı) özellik ⚠ ile işaretlenir; değeri küçültün.</li>
+<li>Katı komutu hata verirse (ör. çok büyük köşe yarıçapı) nedeni panelde yazar; değeri küçültüp yeniden <strong>Uygula</strong> deyin.</li>
+<li>Görüntü motoru (WebView2) ya da ekran kartı sürücüsü çökerse program arayüzü yeniden yükler ya da yeniden başlatmayı önerir; son yedek açılışta sunulur. Sık oluyorsa ekran kartı sürücüsünü güncelleyin.</li>
 </ul>
 <h2 id="videolar">Eğitim videoları</h2>
 <p><strong>Yardım → Eğitim videoları</strong> menüsünden açılır (internet gerekir); kurulum paketindeki <strong>Egitim-Videolari</strong> klasöründe de bulunur.</p>
