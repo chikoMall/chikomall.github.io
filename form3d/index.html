@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chiko Form3D v1.0.0</title>
+<title>Chiko Form3D v1.1.0</title>
 <meta name="claude:search" content="Chiko Form3D is a parametric solid modeling CAD program in the browser, similar to SolidWorks. You draw 2D sketches on planes or model faces and turn them into solids with extrude, revolve and cut features listed in an editable feature tree. It has a dark ribbon toolbar, a 3D viewport with a view cube, and exports STL and STEP files.">
 <link rel="icon" href="icon.png">
 <style>
@@ -197,22 +197,39 @@ body.light #tip .ts{background:#2a2f37}
 .vsec{display:flex;justify-content:center;margin:6px 0 2px}
 .vdet{margin:8px 0;border:1px solid var(--line);border-radius:6px;padding:4px 8px}.vdet summary{cursor:pointer;font-size:12px;color:var(--mut)}
 .vgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
-.vcard{background:var(--panel2,#262b33);border:1px solid var(--line);border-radius:8px;padding:6px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--fg)}
+.vcard{background:var(--panel2,#262b33);border:1px solid var(--line);border-radius:8px;padding:6px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--txt)}
 .vcard:hover{border-color:#58a6ff;background:#58a6ff14}.vcard span{font-size:11px;text-align:center;line-height:1.2}
 img.vimg{width:104px;height:104px;border-radius:6px;object-fit:cover}
 .vimg{position:relative}.vtop{position:absolute;right:-14px;bottom:-4px;background:#1f242bcc;border-radius:50%}
 #tip .td{color:var(--mut);line-height:1.4}
+#secbar{position:absolute;left:50%;top:50px;width:max-content;transform:translateX(-50%);display:none;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px;box-shadow:0 4px 16px #0006;z-index:7;flex-wrap:wrap;justify-content:center;max-width:94%}
+#secbar.on{display:flex}
+#secbar .seg button{min-width:28px}
+#secbar input[type=range]{width:220px;accent-color:var(--acc2)}
+#secbar input[type=text]{width:64px;text-align:right}
+#secbar span{color:var(--mut);font-size:12px}
+#secI{flex-basis:100%;text-align:center;font-size:11.5px;color:var(--mut)}
+#measlbl{position:absolute;display:none;transform:translate(-50%,-50%);background:#e5484d;color:#fff;border-radius:4px;padding:1px 7px;font:600 12px/18px "Segoe UI",sans-serif;pointer-events:none;white-space:nowrap;z-index:6}
+.ti .warn2{color:var(--acc2);font-weight:700;margin-left:auto}
+.ti.rolled{opacity:.42}
+.ti.dropb{box-shadow:inset 0 2px 0 var(--acc)}.ti.dropa{box-shadow:inset 0 -2px 0 var(--acc)}
+.rollbar{margin:3px 6px;padding:3px 8px;border-radius:4px;background:color-mix(in srgb,var(--acc2) 30%,transparent);border:1px solid var(--acc2);font-size:12px;cursor:pointer}
+.rollbar b{color:var(--acc2)}
+.recent{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:4px;color:var(--txt);padding:4px 6px;cursor:pointer;font:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.recent:hover{background:var(--btnh);border-color:var(--line)}
+.recent small{color:var(--mut);display:block;overflow:hidden;text-overflow:ellipsis}
 #recover{display:none;margin:8px;padding:8px;border:1px solid var(--acc2);border-radius:5px;font-size:12px}
 </style>
 </head>
 <body>
-<div id="loading"><img src="icon.png" alt=""><div style="font-size:18px;font-weight:600">Chiko Form3D <span style="color:var(--acc2)">v1.0.0</span></div><div class="bar"><i></i></div><div id="ldmsg" style="color:var(--mut)">Katı modelleme motoru yükleniyor…</div></div>
+<div id="loading"><img src="icon.png" alt=""><div style="font-size:18px;font-weight:600">Chiko Form3D <span style="color:var(--acc2)">v1.1.0</span></div><div class="bar"><i></i></div><div id="ldmsg" style="color:var(--mut)">Katı modelleme motoru yükleniyor…</div></div>
 <div id="app">
   <div id="top">
-    <div id="brand"><img src="icon.png" alt=""><span>Chiko Form3D</span><span class="ver">v1.0.0</span></div>
+    <div id="brand"><img src="icon.png" alt=""><span>Chiko Form3D</span><span class="ver">v1.1.0</span></div>
     <button class="qb" data-cmd="new" title="Yeni (Ctrl+N)"></button>
     <button class="qb" data-cmd="open" title="Aç (Ctrl+O): .cf3d, STEP, STL"></button>
-    <button class="qb" data-cmd="save" title="Kaydet (Ctrl+S)"></button>
+    <button class="qb" data-cmd="save" title="Kaydet (Ctrl+S): açık dosyanın üzerine yazar"></button>
+    <button class="qb" data-cmd="saveAs" title="Farklı kaydet (Ctrl+Shift+S)"></button>
     <div class="sep"></div>
     <button class="qb" data-cmd="undo" title="Geri al (Ctrl+Z)"></button>
     <button class="qb" data-cmd="redo" title="İleri al (Ctrl+Y)"></button>
