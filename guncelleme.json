@@ -1,9 +1,9 @@
 {
- "version": "1.10.45",
- "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.45.exe",
- "sha256": "6ce87f122f6ada5304be3be36d5fa7c9b927a12ab3a25b4464e1f820519ded40",
- "size": 5949432,
+ "version": "1.10.46",
+ "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.46.exe",
+ "sha256": "4e58f183136cf0ccd94ada10ae63b533e5ae62829d582d9465518570c94c347b",
+ "size": 5963958,
  "date": "2026-12-24",
- "notes": "Chiko Molds 1.10.45\nÇekirdek vidasının dibi güçlendirildi, M4 ve M6 eklendi. Çekirdek, kol ve somunu birlikte yeniden basın.",
- "notes_en": "Chiko Molds 1.10.45"
+ "notes": "Chiko Molds 1.10.46\nÇekirdekte vida direğinin dibi güçlendirildi. Yeni: animasyonu video olarak kaydet.",
+ "notes_en": "Chiko Molds 1.10.46"
 }
