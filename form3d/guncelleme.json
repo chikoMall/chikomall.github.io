@@ -1,8 +1,8 @@
 {
- "version": "1.1.0",
- "url": "https://chikomall.github.io/form3d/indir/ChikoForm3D-Kurulum-1.1.0.exe",
- "sha256": "96dffd82e3c0ccff879f1befa13357b77061f6cb8af81c63457956162905e6c5",
- "size": 89493072,
+ "version": "1.1.1",
+ "url": "https://chikomall.github.io/form3d/indir/ChikoForm3D-Kurulum-1.1.1.exe",
+ "sha256": "0482063d17fcaabe4ea59dd92411f211609572a1c3842419207ee6923fe684ae",
+ "size": 89479099,
  "date": "2026-12-25",
- "notes": "Chiko Form3D 1.1.0\n• Hacim, ağırlık ve malzeme hesabı: halkalı, dalgalı ve serbest eğrili ürünlerde yanlıştı (örn. yatay halkalı vazo 333 cm³ görünüyordu, doğrusu 229 cm³; dalgalı disk 150 yerine 195 cm³). Artık hata binde birin altında. Bu ürünler için daha önce aldığınız harç / maliyet değerlerini yeniden hesaplayın. STL dosyaları doğruydu.\n• Ölçü değiştirince radyus, pah, kabuk, delik ve yüz üstü çizimler yerini kaybediyordu; artık modelle birlikte hareket ediyor (S / M / L konfigürasyonları dahil).\n• Vazo ölçüsü yazarken program donabiliyordu (\"220\" yazarken aradaki \"22\" hesaplanıyordu). Düzeltildi; uygunsuz ölçüde ne yapılacağını söyleyen uyarı çıkıyor.\n• Draft (kalıp açısı) yuvarlak yüzeylerde hiç çalışmıyor, köşesi yuvarlak kutularda şekli çarpıtıyordu. Düzeltildi.\n• Metinde ç, Ç, ş, Ş harflerinin üst yüzü çıkmıyordu. Düzeltildi.\n• Otomatik güncelleme Windows'ta indirdiği kurulumu başlatamıyordu. Ku"
+ "notes": "Chiko Form3D 1.1.1\n• Hacim, ağırlık ve malzeme hesabı: halkalı, dalgalı ve serbest eğrili ürünlerde yanlıştı (örn. yatay halkalı vazo 333 cm³ görünüyordu, doğrusu 229 cm³; dalgalı disk 150 yerine 195 cm³). Artık hata binde birin altında. Bu ürünler için daha önce aldığınız harç / maliyet değerlerini yeniden hesaplayın. STL dosyaları doğruydu.\n• Ölçü değiştirince radyus, pah, kabuk, delik ve yüz üstü çizimler yerini kaybediyordu; artık modelle birlikte hareket ediyor (S / M / L konfigürasyonları dahil).\n• Vazo ölçüsü yazarken program donabiliyordu (\"220\" yazarken aradaki \"22\" hesaplanıyordu). Düzeltildi; uygunsuz ölçüde ne yapılacağını söyleyen uyarı çıkıyor.\n• Draft (kalıp açısı) yuvarlak yüzeylerde hiç çalışmıyor, köşesi yuvarlak kutularda şekli çarpıtıyordu. Düzeltildi.\n• Metinde ç, Ç, ş, Ş harflerinin üst yüzü çıkmıyordu. Düzeltildi.\n• Otomatik güncelleme Windows'ta indirdiği kurulumu başlatamıyordu. Ku"
 }
