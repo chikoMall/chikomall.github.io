@@ -1,9 +1,9 @@
 {
- "version": "1.10.41",
- "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.41.exe",
- "sha256": "83e655fcdb9498981c3953290808cf6a10a7aa017fc814b3db3d9fd1116f1ab8",
- "size": 5942668,
+ "version": "1.10.42",
+ "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.42.exe",
+ "sha256": "fb16bcc0fb7d5767bd5a38865583053e4ef3aa740aae14c65a748296eb10fd88",
+ "size": 5947305,
  "date": "2026-12-24",
- "notes": "Chiko Molds 1.10.41\nÇekirdekte reçine tahliye delikleri, kapalı kalıplarda ceket düzeltmesi, bellek hatasında otomatik yeniden deneme.",
- "notes_en": "Chiko Molds 1.10.41"
+ "notes": "Chiko Molds 1.10.42\nYeni: kalıbın toplanma animasyonu (Kalıp → Animasyon).",
+ "notes_en": "Chiko Molds 1.10.42"
 }
