@@ -1,9 +1,9 @@
 {
- "version": "1.10.47",
- "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.47.exe",
- "sha256": "f6dcd1b40bf7c1c2e118d809fe8b39734dbda00798d9c3e4a32f882e88de7c02",
- "size": 5965063,
- "date": "2026-12-24",
- "notes": "Chiko Molds 1.10.47\nVazo çekirdeğinin orta direğindeki yan delikler kaldırıldı.",
- "notes_en": "Chiko Molds 1.10.47"
+ "version": "1.10.48",
+ "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.48.exe",
+ "sha256": "823050d08b3fd923082cb09a823ff3a001fc3e793875159dab3611ec53b24e14",
+ "size": 5964705,
+ "date": "2026-12-25",
+ "notes": "Chiko Molds 1.10.48\nVazo çekirdeğinin yanı artık dipten tepeye tek düz çizgi; ağızdaki genişleme kaldırıldı.",
+ "notes_en": "Chiko Molds 1.10.48"
 }
