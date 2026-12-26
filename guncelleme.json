@@ -1,9 +1,9 @@
 {
- "version": "1.10.49",
- "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.49.exe",
- "sha256": "6a22735784e5e648b4437bd8fc35d219d5ba2071cec275073f2f463ee4015ed8",
- "size": 5965089,
+ "version": "1.10.50",
+ "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.50.exe",
+ "sha256": "6ae075f9fab6c76c31b7dfc489fffb1d22aaf12473f91db567f82d3771854e6e",
+ "size": 5987070,
  "date": "2026-12-26",
- "notes": "Chiko Molds 1.10.49\nMaça ve şişe ceketinde, bardak ve vazo gibi içi boş ürünlerin dibinde oluşan yarık giderildi.",
- "notes_en": "Chiko Molds 1.10.49"
+ "notes": "Chiko Molds 1.10.50\nCanlı ön izleme eklendi: ölçüyü yazınca sonucu kalıp oluşturmadan modelin üstünde görürsünüz.",
+ "notes_en": "Chiko Molds 1.10.50"
 }
