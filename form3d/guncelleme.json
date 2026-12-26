@@ -1,8 +1,8 @@
 {
- "version": "1.1.1",
- "url": "https://chikomall.github.io/form3d/indir/ChikoForm3D-Kurulum-1.1.1.exe",
- "sha256": "0482063d17fcaabe4ea59dd92411f211609572a1c3842419207ee6923fe684ae",
- "size": 89479099,
- "date": "2026-12-25",
- "notes": "Chiko Form3D 1.1.1\n• Hacim, ağırlık ve malzeme hesabı: halkalı, dalgalı ve serbest eğrili ürünlerde yanlıştı (örn. yatay halkalı vazo 333 cm³ görünüyordu, doğrusu 229 cm³; dalgalı disk 150 yerine 195 cm³). Artık hata binde birin altında. Bu ürünler için daha önce aldığınız harç / maliyet değerlerini yeniden hesaplayın. STL dosyaları doğruydu.\n• Ölçü değiştirince radyus, pah, kabuk, delik ve yüz üstü çizimler yerini kaybediyordu; artık modelle birlikte hareket ediyor (S / M / L konfigürasyonları dahil).\n• Vazo ölçüsü yazarken program donabiliyordu (\"220\" yazarken aradaki \"22\" hesaplanıyordu). Düzeltildi; uygunsuz ölçüde ne yapılacağını söyleyen uyarı çıkıyor.\n• Draft (kalıp açısı) yuvarlak yüzeylerde hiç çalışmıyor, köşesi yuvarlak kutularda şekli çarpıtıyordu. Düzeltildi.\n• Metinde ç, Ç, ş, Ş harflerinin üst yüzü çıkmıyordu. Düzeltildi.\n• Otomatik güncelleme Windows'ta indirdiği kurulumu başlatamıyordu. Ku"
+ "version": "1.2.0",
+ "url": "https://chikomall.github.io/form3d/indir/ChikoForm3D-Kurulum-1.2.0.exe",
+ "sha256": "fb43460053ebe68ae74c0a1dbcb5bd425697de4c4f2d4acdbe8481d5c90919e3",
+ "size": 93056586,
+ "date": "2026-12-26",
+ "notes": "Chiko Form3D 1.2.0\n• Ayar açıklamaları: bir ayarın üzerinde durunca ne işe yaradığını görselle anlatan kutu açılır. Sağ paneldeki, çizim araçlarındaki ve pencerelerdeki bütün ayarlarda (yaklaşık 540) vardır.\n• Kutuda ayarın düşük, orta ve yüksek değerdeki görüntüsü yan yana durur; yazdığınız değere denk gelen görüntü çerçeveyle işaretlenir.\n• Altında ne işe yaradığı, artırınca ve azaltınca ne olduğu, beton döküm için önerilen değer yazar.\n• Görseller programın kendi motoruyla üretildi; gördüğünüz şekil programın gerçekten vereceği şekildir.\n• Görünüm > Ayar Açıklamaları ile kapatıp açabilirsiniz. Kapalıyken bir kutuya tıklayıp F1'e basarsanız o ayarın açıklaması gelir.\n• Biblo sihirbazında yazdığınız genişlik, derinlik, yükseklik ve cep derinliği artık bitmiş ürünün ölçüsüdür. Önceden taban ve cep kesilince ürün yazılandan küçük çıkabiliyordu (örn. fasetli kürede 90 yazınca 72,5 mm)."
 }
