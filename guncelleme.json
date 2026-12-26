@@ -1,9 +1,9 @@
 {
- "version": "1.10.48",
- "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.48.exe",
- "sha256": "823050d08b3fd923082cb09a823ff3a001fc3e793875159dab3611ec53b24e14",
- "size": 5964705,
- "date": "2026-12-25",
- "notes": "Chiko Molds 1.10.48\nVazo çekirdeğinin yanı artık dipten tepeye tek düz çizgi; ağızdaki genişleme kaldırıldı.",
- "notes_en": "Chiko Molds 1.10.48"
+ "version": "1.10.49",
+ "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.49.exe",
+ "sha256": "6a22735784e5e648b4437bd8fc35d219d5ba2071cec275073f2f463ee4015ed8",
+ "size": 5965089,
+ "date": "2026-12-26",
+ "notes": "Chiko Molds 1.10.49\nMaça ve şişe ceketinde, bardak ve vazo gibi içi boş ürünlerin dibinde oluşan yarık giderildi.",
+ "notes_en": "Chiko Molds 1.10.49"
 }
