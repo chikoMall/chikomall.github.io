@@ -1,0 +1,8 @@
+{
+ "version": "1.2.0",
+ "url": "https://chikomall.github.io/form3d/indir/ChikoForm3D-Kurulum-1.2.0.exe",
+ "sha256": "fb43460053ebe68ae74c0a1dbcb5bd425697de4c4f2d4acdbe8481d5c90919e3",
+ "size": 93056586,
+ "date": "2026-12-26",
+ "notes": "Chiko Form3D 1.2.0\n• Ayar açıklamaları: bir ayarın üzerinde durunca ne işe yaradığını görselle anlatan kutu açılır. Sağ paneldeki, çizim araçlarındaki ve pencerelerdeki bütün ayarlarda (yaklaşık 540) vardır.\n• Kutuda ayarın düşük, orta ve yüksek değerdeki görüntüsü yan yana durur; yazdığınız değere denk gelen görüntü çerçeveyle işaretlenir.\n• Altında ne işe yaradığı, artırınca ve azaltınca ne olduğu, beton döküm için önerilen değer yazar.\n• Görseller programın kendi motoruyla üretildi; gördüğünüz şekil programın gerçekten vereceği şekildir.\n• Görünüm > Ayar Açıklamaları ile kapatıp açabilirsiniz. Kapalıyken bir kutuya tıklayıp F1'e basarsanız o ayarın açıklaması gelir.\n• Biblo sihirbazında yazdığınız genişlik, derinlik, yükseklik ve cep derinliği artık bitmiş ürünün ölçüsüdür. Önceden taban ve cep kesilince ürün yazılandan küçük çıkabiliyordu (örn. fasetli kürede 90 yazınca 72,5 mm)."
+}
