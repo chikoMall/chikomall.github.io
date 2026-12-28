@@ -1,9 +1,9 @@
 {
- "version": "1.10.60",
- "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.60.exe",
- "sha256": "ab8d4abbbd0af3b73b20207d338c75f469a682cd39d8fedabe7eb6f367cebfd1",
- "size": 6005518,
+ "version": "1.10.61",
+ "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.61.exe",
+ "sha256": "bd3cf00dd4ff85619e1b8c617fa6ce933551a63c2ca062fb47b0ba3a1d90cb56",
+ "size": 6008242,
  "date": "2026-12-28",
- "notes": "Chiko Molds 1.10.60\nKalıp bitince uyarı sesi çalar. Göbekli modellerde maçaya kalın destek eklendi, ceket ve maça kenarları pürüzsüzleştirildi.",
- "notes_en": "Chiko Molds 1.10.60"
+ "notes": "Chiko Molds 1.10.61\nMaçanın ve silikon ön izlemesinin ağız kenarları pürüzsüzleştirildi; duvardaki ince çizgiler giderildi.",
+ "notes_en": "Chiko Molds 1.10.61"
 }
