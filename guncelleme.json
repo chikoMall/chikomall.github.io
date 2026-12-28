@@ -1,9 +1,9 @@
 {
- "version": "1.10.59",
- "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.59.exe",
- "sha256": "f9e4845dfab9f51565c4a560df1d3d592c37a4100e73a9e2f5e67f3d7f41d22b",
- "size": 6003235,
+ "version": "1.10.60",
+ "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.60.exe",
+ "sha256": "ab8d4abbbd0af3b73b20207d338c75f469a682cd39d8fedabe7eb6f367cebfd1",
+ "size": 6005518,
  "date": "2026-12-28",
- "notes": "Chiko Molds 1.10.59\nSaksı/vazo tipinde ortası göbekli modellere çekirdek yapılır. Ceket birleşimleri pürüzsüz, şişe/figürde incelen duvar düzeltildi, maça daha hızlı hesaplanır.",
- "notes_en": "Chiko Molds 1.10.59"
+ "notes": "Chiko Molds 1.10.60\nKalıp bitince uyarı sesi çalar. Göbekli modellerde maçaya kalın destek eklendi, ceket ve maça kenarları pürüzsüzleştirildi.",
+ "notes_en": "Chiko Molds 1.10.60"
 }
