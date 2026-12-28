@@ -1,9 +1,9 @@
 {
- "version": "1.10.61",
- "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.61.exe",
- "sha256": "bd3cf00dd4ff85619e1b8c617fa6ce933551a63c2ca062fb47b0ba3a1d90cb56",
- "size": 6008242,
- "date": "2026-12-28",
- "notes": "Chiko Molds 1.10.61\nMaçanın ve silikon ön izlemesinin ağız kenarları pürüzsüzleştirildi; duvardaki ince çizgiler giderildi.",
- "notes_en": "Chiko Molds 1.10.61"
+ "version": "1.10.62",
+ "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.62.exe",
+ "sha256": "1d9c2cf548d1b564543204fbebdd22cac6eb1666f463b64bc75f4769627c0342",
+ "size": 6007214,
+ "date": "2026-12-29",
+ "notes": "Chiko Molds 1.10.62\nYeni: Ceket formu > Düz çerçeve. Kalıp ceketi de maça gibi dik ve düz yapılabilir.",
+ "notes_en": "Chiko Molds 1.10.62"
 }
