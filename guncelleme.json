@@ -1,9 +1,9 @@
 {
- "version": "1.10.62",
- "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.62.exe",
- "sha256": "1d9c2cf548d1b564543204fbebdd22cac6eb1666f463b64bc75f4769627c0342",
- "size": 6007214,
+ "version": "1.10.63",
+ "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.63.exe",
+ "sha256": "724b8e2fbe8af09c1526b21e7a0d50e555e50937568763907e1920bd714dc98a",
+ "size": 6011157,
  "date": "2026-12-29",
- "notes": "Chiko Molds 1.10.62\nYeni: Ceket formu > Düz çerçeve. Kalıp ceketi de maça gibi dik ve düz yapılabilir.",
- "notes_en": "Chiko Molds 1.10.62"
+ "notes": "Chiko Molds 1.10.63\nProje artık kaldığınız yerden açılıyor: oluşturulmuş kalıp, maça ve silikon da kaydedilir. Parçalı cekette maça, ceket formunu kendiliğinden alır.",
+ "notes_en": "Chiko Molds 1.10.63"
 }
