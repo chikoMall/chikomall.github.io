@@ -1,9 +1,9 @@
 {
- "version": "1.10.66",
- "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.66.exe",
- "sha256": "e2ce57201ac7eea85e240b1920b4dd53ba687c7b31123c690e3acac73d0be50f",
- "size": 6015223,
+ "version": "1.10.67",
+ "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.67.exe",
+ "sha256": "2c5455a1fb4786361b3c2073c8c2f1e8f91bb1b96b2973bb416d2d0e1a466288",
+ "size": 6015085,
  "date": "2026-12-30",
- "notes": "Chiko Molds 1.10.66\nYeni kalıp tipi: Kapak. Forma uyan cekette silikona isteğe bağlı alt destek eklenir, kalıp dökümde devrilmez.",
- "notes_en": "Chiko Molds 1.10.66"
+ "notes": "Chiko Molds 1.10.67\nKapak kalıbında boğaz açıkken alt destek artık boğazın en dış kenarından yere kadar dik iniyor.",
+ "notes_en": "Chiko Molds 1.10.67"
 }
