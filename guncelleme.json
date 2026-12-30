@@ -1,9 +1,9 @@
 {
- "version": "1.10.67",
- "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.67.exe",
- "sha256": "2c5455a1fb4786361b3c2073c8c2f1e8f91bb1b96b2973bb416d2d0e1a466288",
- "size": 6015085,
+ "version": "1.10.69",
+ "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.69.exe",
+ "sha256": "7d489f0df398b1440e2ffc1c76c16ecb97660fc6e546c17272ba65dd6188d1e0",
+ "size": 6016479,
  "date": "2026-12-30",
- "notes": "Chiko Molds 1.10.67\nKapak kalıbında boğaz açıkken alt destek artık boğazın en dış kenarından yere kadar dik iniyor.",
- "notes_en": "Chiko Molds 1.10.67"
+ "notes": "Chiko Molds 1.10.69\nMaçanın iç yüzüne yazı eklenmez; dış yazı maça takılınca düz okunur.",
+ "notes_en": "Chiko Molds 1.10.69"
 }
