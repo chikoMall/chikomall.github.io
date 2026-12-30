@@ -1,9 +1,9 @@
 {
- "version": "1.10.65",
- "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.65.exe",
- "sha256": "99c127450ff1bd66599b29309165fe9dc378660d8c3d3f93ff7f425d7406ecf6",
- "size": 6011834,
- "date": "2026-12-29",
- "notes": "Chiko Molds 1.10.65\nYarım maça artık iki parçalı: kulaklı ve pimli, yalnız yüksekliği yarım. Boğazın silikon görüntüsü pürüzsüz.",
- "notes_en": "Chiko Molds 1.10.65"
+ "version": "1.10.66",
+ "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.66.exe",
+ "sha256": "e2ce57201ac7eea85e240b1920b4dd53ba687c7b31123c690e3acac73d0be50f",
+ "size": 6015223,
+ "date": "2026-12-30",
+ "notes": "Chiko Molds 1.10.66\nYeni kalıp tipi: Kapak. Forma uyan cekette silikona isteğe bağlı alt destek eklenir, kalıp dökümde devrilmez.",
+ "notes_en": "Chiko Molds 1.10.66"
 }
