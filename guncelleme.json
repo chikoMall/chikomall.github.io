@@ -1,9 +1,9 @@
 {
- "version": "1.10.69",
- "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.69.exe",
- "sha256": "7d489f0df398b1440e2ffc1c76c16ecb97660fc6e546c17272ba65dd6188d1e0",
- "size": 6016479,
- "date": "2026-12-30",
- "notes": "Chiko Molds 1.10.69\nMaçanın iç yüzüne yazı eklenmez; dış yazı maça takılınca düz okunur.",
- "notes_en": "Chiko Molds 1.10.69"
+ "version": "1.10.70",
+ "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.70.exe",
+ "sha256": "d9d1640f7a867cc551c544c8a5a8db53b887d2b59be431d9eabdec3a6702c333",
+ "size": 6016447,
+ "date": "2026-12-31",
+ "notes": "Chiko Molds 1.10.70\nÜst çubuğa kırmızı ÜYE OL düğmesi eklendi.",
+ "notes_en": "Chiko Molds 1.10.70"
 }
