@@ -1,9 +1,9 @@
 {
- "version": "1.10.78",
- "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.78.exe",
- "sha256": "5ad647a866a2c2fa88bc73b414f2a1a59a83670092318b8484bccdbfd397e1d3",
- "size": 6307297,
- "date": "2027-01-01",
- "notes": "Chiko Molds 1.10.78\nKarşılaştır Kalıp sekmesinde; döküm standı ve esneme kontrolü eklendi.",
- "notes_en": "Chiko Molds 1.10.78"
+ "version": "1.10.79",
+ "url": "https://chikomall.github.io/indir/ChikoMolds-Kurulum-1.10.79.exe",
+ "sha256": "d57343fb2a2a14cd5f21eda6b88232992055ddf036e1ad58a41fe58125c12694",
+ "size": 6308814,
+ "date": "2027-01-02",
+ "notes": "Chiko Molds 1.10.79\nKaybolan görüntü artık kendiliğinden geri gelir.",
+ "notes_en": "Chiko Molds 1.10.79"
 }
